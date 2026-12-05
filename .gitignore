@@ -1,5 +1,6 @@
 *.json
 !/data.json
+!/episodes.json
 *.jsonl
 *.csv
 *.tsv

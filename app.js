@@ -90,7 +90,7 @@ function drawDetail(){
  $('detailtext').textContent=selected
    ?(selected.precision==='County anchor'?'County-only placement, not an incident location.':selected.type==='marker'?'Approximate town center, not an incident address.':'Present-day jurisdiction used for orientation.')
    :'Select a marker or county for its counts and location precision.';
- for(const [k,v] of [['Episodes',c.episodes],['Target rows',c.targets],['Speech or writing',list(rows.filter(r=>r.kind&1),'episodes')],['Direct mob action',list(rows.filter(r=>r.kind&4),'episodes')]]){
+ for(const [k,v] of [['Episodes',c.episodes],['People targeted',c.targets],['Speech or writing',list(rows.filter(r=>r.kind&1),'episodes')],['Direct mob action',list(rows.filter(r=>r.kind&4),'episodes')]]){
    const d=el('div');d.append(el('dt',k),el('dd',num.format(v)));p.append(d);
  }
  $('clear').hidden=!selected;
@@ -98,8 +98,10 @@ function drawDetail(){
 function metrics(a){
  const c=totals(a),mapped=list(a.filter(r=>r.xy),'episodes');
  const t=$('totals');t.replaceChildren();
- for(const [label,value] of [['Documented episodes',c.episodes],['Target rows',c.targets],['Mappable locations',mapped],['No mapped location',c.episodes-mapped]]){const box=el('div');box.append(el('b',num.format(value)),el('span',label));t.append(box);}
+ for(const [label,value] of [['Documented episodes',c.episodes],['People targeted',c.targets],['Mappable locations',mapped],['No mapped location',c.episodes-mapped]]){const box=el('div');box.append(el('b',num.format(value)),el('span',label));t.append(box);}
  const tr=(id,list)=>{const z=$(id);z.replaceChildren();for(const [k,v] of list){const row=el('tr'),h=el('th',k);h.scope='row';row.append(h,el('td',num.format(v)));z.append(row);}};
+ const sources=['Dot','Muse','Claude','Direct primary-source review'];
+ tr('discovery-counts',sources.map(k=>[k,a.reduce((n,r)=>n+(r.discovery?.[k]||0),0)]));
  tr('signals',[...bits,0].map(k=>[labels[k],list(a.filter(x=>k?x.kind&k:x.kind===0),'episodes')]));
  tr('outcomes',[['Lynched by a mob',c.mob],['Executed by the state',c.state],['No matched fatal outcome',c.targets-c.mob-c.state]]);
 }
@@ -235,3 +237,46 @@ async function start() {
   }
 }
 start();
+
+let publicRecords=[],recordPage=0;
+const recordCap=24;
+function recordMatch(){
+ const needle=$('record-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ const by=$('record-discovery').value, status=$('record-status').value;
+ const order=$('record-sort').value;
+ const filtered=publicRecords.filter(r=>{
+   if(by&&!r.discovery.includes(by)||status&&r.status!==status)return false;
+   const hay=[r.year,r.area,...r.signals,r.status,...r.discovery].join(' ').toLowerCase();
+   return needle.every(w=>hay.includes(w));
+ });
+ const area=(a,b)=>a.area.localeCompare(b.area);
+ return filtered.sort((a,b)=>order==='area'?area(a,b)||a.year-b.year:order==='desc'?b.year-a.year||area(a,b):a.year-b.year||area(a,b));
+}
+function drawRecords(){
+ const rows=recordMatch(), total=rows.length, body=$('record-body');
+ recordPage=Math.min(recordPage,Math.max(0,Math.ceil(total/recordCap)-1));
+ const start=recordPage*recordCap;
+ body.replaceChildren();
+ for(const r of rows.slice(start,start+recordCap)){
+   const tr=el('tr'),head=el('th',String(r.year));head.scope='row';tr.append(head);
+   for(const v of [r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; ')])tr.append(el('td',v));
+   body.append(tr);
+ }
+ $('record-summary').textContent=total?'Showing '+num.format(start+1)+'–'+num.format(Math.min(start+recordCap,total))+' of '+num.format(total)+' episodes':'No episodes match those filters.';
+ $('record-prev').disabled=recordPage===0;
+ $('record-next').disabled=start+recordCap>=total;
+}
+async function startRecords(){
+ try{
+   const a=await fetch('./episodes.json',{credentials:'omit'});
+   if(!a.ok)throw Error('The episode table could not be loaded. Try refreshing this page.');
+   publicRecords=await a.json();
+   if(!Array.isArray(publicRecords))throw Error('The episode table is not ready.');
+   $('record-query').oninput=()=>{recordPage=0;drawRecords();};
+   for(const id of ['record-sort','record-status','record-discovery'])$(id).onchange=()=>{recordPage=0;drawRecords();};
+   $('record-prev').onclick=()=>{recordPage--;drawRecords();};
+   $('record-next').onclick=()=>{recordPage++;drawRecords();};
+   drawRecords();
+ }catch(e){$('record-summary').textContent=e.message;}
+}
+startRecords();

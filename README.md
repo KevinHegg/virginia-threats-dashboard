@@ -5,3 +5,5 @@
 The site uses a December 2026 snapshot of independently sourced research. It is not a complete count of historical incidence. Provisional episodes can be excluded; unresolved Review candidates are not counted. Target counts are person-within-episode records, not necessarily unique people.
 
 `data.json` contains only the counts and map geometry needed by the charts. The repository does not contain the underlying workbook, names, source identifiers, source notes, or citations. Map locations are approximate. Geography: U.S. Census Bureau 2024 Cartographic Boundary Files.
+
+The public episode table adds year, jurisdiction, threat signals, people targeted, review status, and discovery credit. Search terms can span fields, and the table can be filtered by credit and status. `episodes.json` has no names, notes, case IDs or private source material. Dot, Muse and Claude assisted discovery or compilation; direct primary-source review is labeled separately. Discovery credits are not historical sources, and multiple credits can apply to one episode.
