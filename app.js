@@ -209,12 +209,12 @@ function loadSnapshot(next) {
      r.state+r.mob<=r.targets;
    if(next?.schema!=='virginia-threats-dashboard-v1'||!Array.isArray(next.base)||!Array.isArray(next.wide)||
        !Array.isArray(next.counties)||![...next.base,...next.wide].every(validRow))
-      throw Error('This file is not a compatible dashboard snapshot.');
+      throw Error('The chart data is not ready. Try refreshing this page.');
    D=next;
    pause();selected=null;all=true;geoIndex={};featureNodes={};chartCache='';
    for(const id of ['county','chartyear'])while($(id).children.length>1)$(id).lastElementChild.remove();
    for(const y of years){const o=el('option',String(y));o.value=String(y);$('chartyear').append(o);}
-   setupGeos();legend();$('load').textContent='Snapshot loaded in this browser.';$('dash').hidden=false;draw();
+   setupGeos();legend();$('load').hidden=true;$('dash').hidden=false;draw();
    $('play').onclick=play;$('all').onclick=()=>{if(all){all=false;draw();}else showAll();};
    $('year').oninput=()=>{pause();all=false;draw();};
    $('width').onchange=()=>{const val=$('width').value;if(val==='all'){showAll();return;}pause();windowYears=Number(val);all=false;draw();};
@@ -225,11 +225,13 @@ function loadSnapshot(next) {
    $('clear').onclick=()=>{selected=null;drawDetail();drawOutline();};
 }
 document.addEventListener('visibilitychange',()=>{if(D&&document.hidden)pause();});
-$('snapshot').addEventListener('change',async (event)=>{
-  const file=event.target.files?.[0];
-  if(!file)return;
-  try{
-    if(file.size>5000000)throw Error('That file is too large for a chart snapshot.');
-    loadSnapshot(JSON.parse(await file.text()));
-  }catch(e){$('load').textContent='Could not load snapshot: '+e.message;}
-});
+async function start() {
+  try {
+    const response=await fetch('./data.json',{credentials:'omit'});
+    if(!response.ok)throw Error('Chart data could not be loaded. Try refreshing this page.');
+    loadSnapshot(await response.json());
+  } catch (e) {
+    $('load').textContent=e.message;
+  }
+}
+start();

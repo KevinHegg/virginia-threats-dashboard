@@ -1,4 +1,5 @@
 *.json
+!/data.json
 *.jsonl
 *.csv
 *.tsv

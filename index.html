@@ -12,17 +12,12 @@
 </head>
 <body>
 <header>
-  <div class="mast"><span>VIRGINIA RESEARCH DESK</span><span>Independent research view</span></div>
+  <div class="mast"><span>VIRGINIA RESEARCH DESK</span><span>Independent research view · December 2026</span></div>
   <div class="intro"><p class="kicker">DOCUMENTED THREATS, 1866–1955</p><h1>Virginia Threats<br class="sm"> Over Time</h1>
   <p>Follow the geography of reported lynching threats as the years move. Read the record as a record of discovery, not a complete count of what happened.</p></div>
 </header>
 <main>
-<section class="local-file" aria-labelledby="open-title">
-<h2 id="open-title">Open your dashboard snapshot</h2>
-<p>Select the separately provided dashboard JSON. It stays in this browser and is never uploaded.</p>
-<label for="snapshot">Dashboard snapshot</label> <input id="snapshot" type="file" accept=".json,application/json">
-<p id="load" role="status">No snapshot loaded.</p>
-</section>
+<p id="load" role="status">Loading chart data…</p>
 <section id="dash" hidden>
   <div class="controls" aria-label="Map and timeline controls">
     <div class="toprow"><div class="mode" aria-label="Map display"><button id="markers" aria-pressed="true">Markers</button><button id="heat" aria-pressed="false">County shading</button></div>
@@ -79,7 +74,7 @@
   </section>
   <details class="methods"><summary>What the dashboard includes</summary>
    <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. Use the provisional toggle to compare the full snapshot with nonprovisional episodes.</p>
-   <p>This visualization reads a local chart snapshot only. No research data is bundled with the website. “Not coded” does not mean no threat was reported.</p>
+   <p>The dashboard loads a dated extract of counts by year, place and documented signal. It does not publish the workbook, names, source IDs, notes or citations. Some provisional episodes still need primary-source verification. “Not coded” does not mean no threat was reported.</p>
    <p>County shading uses a fixed count legend so changes over time are visible. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
    <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
   </details>
