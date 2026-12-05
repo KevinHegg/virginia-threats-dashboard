@@ -14,7 +14,7 @@
 <header>
   <div class="mast"><span>VIRGINIA RESEARCH DESK</span><span>Independent research view · December 2026</span></div>
   <div class="intro"><p class="kicker">DOCUMENTED THREATS, 1866–1955</p><h1>Virginia Threats<br class="sm"> Over Time</h1>
-  <p>Follow the geography of reported lynching threats as the years move. Read the record as a record of discovery, not a complete count of what happened.</p><p><a href="#records-title">Explore the public episode table</a></p></div>
+  <p>Follow the geography of reported lynching threats as the years move. Read the record as a record of discovery, not a complete count of what happened.</p><p><a href="#records-title">Explore the public episode table</a> · <a href="#newspapers-title">See the most-cited newspapers</a></p></div>
 </header>
 <main>
 <p id="load" role="status">Loading chart data…</p>
@@ -74,24 +74,31 @@
       <div class="provenance"><h3>How episodes were found</h3><p>Generative AI assisted discovery and compilation. The agents are not the historical sources. Several can contribute to the same episode, so these counts should not be added together.</p>
       <table><thead><tr><th scope="col">Discovery or review</th><th scope="col">Episodes</th></tr></thead><tbody id="discovery-counts"></tbody></table></div>
   </section>
+  <section class="trend analysis-card" aria-labelledby="newspapers-title">
+    <div class="sectionhead"><h2 id="newspapers-title">Most-cited newspapers</h2><label>Show <select id="paper-limit"><option value="10">Top 10</option><option value="20">Top 20</option></select></label></div>
+    <p class="subtle">Counts are distinct episodes with a citation to each publication, not article totals or a measure of historical coverage. An episode can count for more than one paper. Select a bar to find those episodes in the table below.</p>
+    <div id="paper-chart" role="list" aria-label="Newspapers by distinct cited episodes"></div>
+    <p class="subtle" id="paper-summary" role="status"></p>
+  </section>
   <section class="trend analysis-card records" aria-labelledby="records-title">
     <div class="sectionhead"><h2 id="records-title" tabindex="-1">Explore the public dataset</h2><p>One row per episode, with simple filters independent of the map.</p></div>
-    <p class="subtle">This view shows the year, jurisdiction, threat signals, people targeted, review status and discovery credit. Counts are by episode, not a total of unique people. Names, research notes and internal IDs are not included.</p>
+    <p class="subtle">This view shows recorded names and one representative newspaper citation where available. Counts are by episode, not unique people. “Not named” means the target is unnamed in this extract. Links open the article or issue page; the research notes and internal IDs are not published.</p>
     <div class="record-controls">
-      <label>Keyword search<input id="record-query" type="search" placeholder="Year, county, threat type…"></label>
+      <label>Keyword search<input id="record-query" type="search" placeholder="Name, county, newspaper…"></label>
       <label>Discovery or review<select id="record-discovery"><option value="">All</option><option>Dot</option><option>Muse</option><option>Claude</option><option>Direct primary-source review</option></select></label>
       <label>Review status<select id="record-status"><option value="">All</option><option>Documented</option><option>Provisional</option></select></label>
+      <label>Newspaper<select id="record-paper"><option value="">All</option></select></label>
       <label>Sort<select id="record-sort"><option value="asc">Earliest first</option><option value="desc">Latest first</option><option value="area">County or city</option></select></label>
     </div>
     <p id="record-summary" aria-live="polite" class="subtle">Loading episode summaries…</p>
     <div class="matrix-scroll" tabindex="0" role="region" aria-label="Public episode table, scroll for all columns">
-      <table class="episode-table" aria-describedby="record-summary"><thead><tr><th scope="col">Year</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th></tr></thead><tbody id="record-body"></tbody></table>
+      <table class="episode-table" aria-describedby="record-summary"><thead><tr><th scope="col">Year</th><th scope="col">Targeted person or people</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th><th scope="col">Source publication</th><th scope="col">Primary source</th></tr></thead><tbody id="record-body"></tbody></table>
     </div>
     <div class="record-pages"><button type="button" id="record-prev" disabled>Previous</button><button type="button" id="record-next" disabled>Next</button></div>
   </section>
   <details class="methods"><summary>What the dashboard includes</summary>
    <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. Use the provisional toggle to compare the full snapshot with nonprovisional episodes.</p>
-   <p>The dashboard loads a dated extract and a simplified episode table, not the workbook, names, source IDs, notes or citations. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. Some provisional episodes still need primary-source verification. “Not coded” does not mean no threat was reported.</p>
+   <p>The dashboard loads a dated extract and a simplified episode table, not the underlying workbook, internal IDs or research notes. Table citations are selected from linked newspaper records. A representative citation favors a readable public link and the documented threat itself; it does not imply all other accounts were read. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. Some provisional episodes still need primary-source verification. “Not coded” does not mean no threat was reported.</p>
    <p>County shading uses a fixed count legend so changes over time are visible. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
    <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
   </details>

@@ -242,11 +242,11 @@ let publicRecords=[],recordPage=0;
 const recordCap=24;
 function recordMatch(){
  const needle=$('record-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- const by=$('record-discovery').value, status=$('record-status').value;
+ const by=$('record-discovery').value, status=$('record-status').value, paper=$('record-paper').value;
  const order=$('record-sort').value;
  const filtered=publicRecords.filter(r=>{
-   if(by&&!r.discovery.includes(by)||status&&r.status!==status)return false;
-   const hay=[r.year,r.area,...r.signals,r.status,...r.discovery].join(' ').toLowerCase();
+   if(by&&!r.discovery.includes(by)||status&&r.status!==status||paper&&!r.publications.includes(paper))return false;
+   const hay=[r.year,...r.names,r.area,...r.signals,r.status,...r.discovery,...r.publications].join(' ').toLowerCase();
    return needle.every(w=>hay.includes(w));
  });
  const area=(a,b)=>a.area.localeCompare(b.area);
@@ -259,12 +259,39 @@ function drawRecords(){
  body.replaceChildren();
  for(const r of rows.slice(start,start+recordCap)){
    const tr=el('tr'),head=el('th',String(r.year));head.scope='row';tr.append(head);
-   for(const v of [r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; ')])tr.append(el('td',v));
-   body.append(tr);
+   for(const v of [r.names.join('; '),r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; '),r.publication||'Not identified'])tr.append(el('td',v));
+   const source=el('td');
+   if(r.article){
+     const a=el('a','Open source');a.href=r.article;a.target='_blank';a.rel='noopener noreferrer';
+     a.setAttribute('aria-label','Open '+r.publication+' primary source for '+r.names.join('; '));
+     if(r.citation)a.title=r.citation;source.append(a);
+   }else{source.textContent='No public link';}
+   tr.append(source);body.append(tr);
  }
  $('record-summary').textContent=total?'Showing '+num.format(start+1)+'–'+num.format(Math.min(start+recordCap,total))+' of '+num.format(total)+' episodes':'No episodes match those filters.';
  $('record-prev').disabled=recordPage===0;
  $('record-next').disabled=start+recordCap>=total;
+}
+function drawPapers(){
+ const counts=new Map();
+ for(const r of publicRecords)for(const paper of new Set(r.publications))counts.set(paper,(counts.get(paper)||0)+1);
+ const ranked=[...counts].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+ const showing=ranked.slice(0,Number($('paper-limit').value||10));
+ const chart=$('paper-chart');chart.replaceChildren();
+ for(const [name,n] of showing){
+   const item=el('div');item.setAttribute('role','listitem');
+   const button=el('button');button.type='button';button.className='paper-row';
+   button.setAttribute('aria-label',name+': '+n+' cited episodes. Filter the episode table.');
+   const span=el('span',name),track=el('span');track.className='paper-track';
+   const bar=el('i');bar.style.width=(100*n/ranked[0][1])+'%';track.append(bar);
+   button.append(span,track,el('strong',num.format(n)));item.append(button);chart.append(item);
+   button.onclick=()=>{
+     $('record-paper').value=name;$('record-query').value='';$('record-discovery').value='';$('record-status').value='';recordPage=0;drawRecords();
+     $('records-title').focus();
+   };
+ }
+ const covered=publicRecords.filter(r=>r.publications.length).length;
+ $('paper-summary').textContent='Showing '+showing.length+' of '+ranked.length+' identified newspapers, across '+covered+' of '+publicRecords.length+' episodes.';
 }
 async function startRecords(){
  try{
@@ -272,8 +299,11 @@ async function startRecords(){
    if(!a.ok)throw Error('The episode table could not be loaded. Try refreshing this page.');
    publicRecords=await a.json();
    if(!Array.isArray(publicRecords))throw Error('The episode table is not ready.');
+   const names=[...new Set(publicRecords.flatMap(r=>r.publications))].sort((a,b)=>a.localeCompare(b));
+   for(const name of names){const opt=el('option',name);opt.value=name;$('record-paper').append(opt);}
+   $('paper-limit').onchange=drawPapers;drawPapers();
    $('record-query').oninput=()=>{recordPage=0;drawRecords();};
-   for(const id of ['record-sort','record-status','record-discovery'])$(id).onchange=()=>{recordPage=0;drawRecords();};
+   for(const id of ['record-sort','record-status','record-discovery','record-paper'])$(id).onchange=()=>{recordPage=0;drawRecords();};
    $('record-prev').onclick=()=>{recordPage--;drawRecords();};
    $('record-next').onclick=()=>{recordPage++;drawRecords();};
    drawRecords();
