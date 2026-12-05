@@ -20,7 +20,7 @@
 <p id="load" role="status">Loading chart data…</p>
 <section id="dash" hidden>
   <div class="controls" aria-label="Map and timeline controls">
-    <div class="toprow"><div class="mode" aria-label="Map display"><button id="markers" aria-pressed="true">Markers</button><button id="heat" aria-pressed="false">County shading</button></div>
+    <div class="toprow"><div class="mode" aria-label="Map display"><button id="markers" aria-pressed="true">Markers</button><button id="heat" aria-pressed="false">County shading</button><button id="both" aria-pressed="false">Both</button></div>
       <div class="switches"><label class="sourceSwitch"><input type="checkbox" id="cumulative" aria-describedby="timemode"> Cumulative</label>
       <label class="sourceSwitch"><input type="checkbox" id="wide" checked> Include provisional episodes</label></div></div>
     <div class="timeline">
@@ -99,7 +99,7 @@
   <details class="methods"><summary>What the dashboard includes</summary>
    <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. Use the provisional toggle to compare the full snapshot with nonprovisional episodes.</p>
    <p>The dashboard loads a dated extract and a simplified episode table, not the underlying workbook, internal IDs or research notes. Table citations are selected from linked newspaper records. A representative citation favors a readable public link and the documented threat itself; it does not imply all other accounts were read. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. Some provisional episodes still need primary-source verification. “Not coded” does not mean no threat was reported.</p>
-   <p>County shading uses a fixed count legend so changes over time are visible. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
+   <p>County shading uses a fixed count legend so changes over time are visible. Both combines that shading with town markers. It omits the county-only squares, while still counting those episodes in the shading. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
    <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
   </details>
 </section>

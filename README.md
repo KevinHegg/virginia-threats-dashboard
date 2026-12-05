@@ -9,3 +9,5 @@ The site uses a December 2026 snapshot of independently sourced research. It is 
 The public episode table adds year, jurisdiction, threat signals, people targeted, review status, and discovery credit. Search terms can span fields, and the table can be filtered by credit and status. `episodes.json` includes recorded historical target names and representative public newspaper links but no internal case IDs, research notes, or private source material. Dot, Muse and Claude assisted discovery or compilation; direct primary-source review is labeled separately. Discovery credits are not historical sources, and multiple credits can apply to one episode.
 
 The newspaper chart counts each identified publication once per episode, across all linked newspaper citations, not just the one shown in the table.
+
+The map defaults to Markers. The Both view overlays approximate town markers on county shading without plotting county-only cases as pins. It uses the same timeline and filters as the other views.

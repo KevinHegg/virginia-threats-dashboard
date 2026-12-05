@@ -20,6 +20,10 @@ const within=(r,a,b)=>r.year>=a&&r.year<=b;
 let D, timer=null, mode='markers', all=true, windowYears=10, selected=null, geoIndex={}, featureNodes={}, previousRows=[];
 let chartCache='',yearBars=[],annualVals=[],annualMean=[],annualOverlay,annualCursor,matrixCells=[];
 const cumulative=()=>!!$('cumulative').checked;
+const shaded=()=>mode==='heat'||mode==='both';
+const townOnly=r=>r.precision==='Town/city center';
+const hasMarker=r=>!!(r.marker&&r.xy)&&(mode!=='both'||townOnly(r));
+const markerKey=r=>mode==='both'&&r.xy?'town|'+r.label+'|'+r.xy.join(','):r.marker;
 function bindAction(n,fn){
  n.addEventListener('click',fn);
  n.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});
@@ -32,9 +36,21 @@ function filterFull(){
 }
 function legend(){
  const p=$('legend');p.replaceChildren();
- const ranges=(mode==='heat'?bands.map((c,i)=>[c,caption[i],'heatkey']):[1,2,4,8,0].map(i=>[palette[i],labels[i],'']));
- if(mode==='markers')ranges.push(['#fff','County-only marker','anchor']);
- for(const [color,txt,klass] of ranges){const n=el('span'), dot=el('i');dot.style.background=color;dot.className=klass;n.append(dot,document.createTextNode(txt));p.append(n);}
+ const group=(title,ranges)=>{
+   const box=el('div');box.className='legend-group';
+   if(mode==='both'){const head=el('strong',title);head.className='legend-group-title';box.append(head);}
+   for(const [color,txt,klass] of ranges){
+     const n=el('span'),dot=el('i');dot.style.background=color;dot.className=klass;
+     n.append(dot,document.createTextNode(txt));box.append(n);
+   }
+   p.append(box);
+ };
+ if(shaded())group('County totals',bands.map((c,i)=>[c,caption[i],'heatkey']));
+ if(mode!=='heat'){
+   const ranges=[1,2,4,8,0].map(i=>[palette[i],labels[i],'']);
+   if(mode==='markers')ranges.push(['#fff','County-only marker','anchor']);
+   group('Town marker colors',ranges);
+ }
 }
 function setupGeos(){
  const map=$('land');map.replaceChildren();const choices=$('county');
@@ -54,37 +70,43 @@ function mapDraw(rows){
  const cCount={},mCount={};
  rows.forEach(r=>{
    if(r.county)cCount[r.county]=(cCount[r.county]||0)+r.episodes;
-   if(!r.marker||!r.xy)return;
-   const a=mCount[r.marker]??={key:r.marker,label:r.label,xy:r.xy,kind:0,n:0,precision:r.precision};
+   if(!hasMarker(r))return;
+   const key=markerKey(r);
+   const a=mCount[key]??={key,label:r.label,xy:r.xy,kind:0,n:0,precision:r.precision};
    a.kind|=r.kind;a.n+=r.episodes;
  });
  for(const [k,path] of Object.entries(featureNodes)){
    const count=cCount[k]||0, name=geoIndex[k].name;
-   path.style.fill=mode==='heat'?bands[band(count)]:'#e0eaed';
+   path.style.fill=shaded()?bands[band(count)]:'#e0eaed';
    path.setAttribute('aria-label',name+', '+count+' documented episodes in the selected period');
    path.firstChild.textContent=name+' · '+count+' episodes';
  }
  const pts=$('points');pts.replaceChildren();
- if(mode==='markers')for(const v of Object.values(mCount).sort((a,b)=>b.n-a.n)){
+ if(mode!=='heat')for(const v of Object.values(mCount).sort((a,b)=>b.n-a.n)){
    const kind=highest(v.kind), color=palette[kind],p=v.precision==='County anchor';
    const r=Math.min(13,4+Math.sqrt(v.n)*1.85);
    const g=svg('g',{class:'marker',tabindex:0,role:'button',transform:'translate('+v.xy.join(' ')+')','aria-label':v.label+', '+v.n+' episodes, '+v.precision});
    const tt=svg('title',{});tt.textContent=v.label+' · '+v.n+' episodes · '+v.precision;
    g.append(tt,svg('circle',{class:'halo',r:Math.max(r+6,13)}));
    if(p)g.append(svg('rect',{x:-r,y:-r,width:2*r,height:2*r,rx:3,fill:'#f9fcfd',stroke:color,'stroke-width':2.4}));
-   else g.append(svg('circle',{r,fill:color,stroke:'#fff','stroke-width':1.7,opacity:0.94}));
+   else g.append(svg('circle',{r,fill:color,stroke:'#fff','stroke-width':mode==='both'?2.25:1.7,opacity:0.96}));
    if(v.n>1){const tx=svg('text',{y:0,'text-anchor':'middle','dominant-baseline':'central','font-size':v.n>=10?9:10,'font-weight':760,fill:p?color:'#fff','pointer-events':'none'});tx.textContent=v.n;g.append(tx);}
    bindAction(g,()=>{selected={type:'marker',key:v.key,label:v.label,precision:v.precision};drawDetail();drawOutline();});
    pts.append(g);
  }
- $('mapheading').textContent=mode==='heat'?(all?'Episodes by county or city · all years':cumulative()?'Cumulative episodes by county or city':'Episodes by county or city'):(all?'Locations across all years':cumulative()?'Locations through the selected year':'Locations in this window');
- $('mapcount').textContent=num.format(list(rows.filter(r=>mode==='heat'?r.county:r.xy),'episodes'))+' episodes on map';
- $('geonote').textContent=mode==='heat'?'Present-day boundaries for orientation. The scale is fixed; historically ambiguous locations may be excluded from shading.':'Circles are approximate town centers, not incident addresses. Hollow squares stand for county-only records. Color shows the most salient documented signal at a marker; see the detail for all signals.';
+ $('mapheading').textContent=mode==='both'
+   ?(all?'County shading + town markers · all years':cumulative()?'Cumulative county shading + town markers':'County shading + town markers')
+   :mode==='heat'?(all?'Episodes by county or city · all years':cumulative()?'Cumulative episodes by county or city':'Episodes by county or city'):(all?'Locations across all years':cumulative()?'Locations through the selected year':'Locations in this window');
+ const visible=rows.filter(r=>mode==='both'?r.county||hasMarker(r):mode==='heat'?r.county:hasMarker(r));
+ $('mapcount').textContent=num.format(list(visible,'episodes'))+' episodes on map';
+ $('geonote').textContent=mode==='both'
+   ?'Shading counts all episodes assigned to a county or city, including those shown by town markers. County-only episodes have no marker here. Circles mark approximate town centers, not incident addresses.'
+   :mode==='heat'?'Present-day boundaries for orientation. The scale is fixed; historically ambiguous locations may be excluded from shading.':'Circles are approximate town centers, not incident addresses. Hollow squares stand for county-only records. Color shows the most salient documented signal at a marker; see the detail for all signals.';
  drawOutline();
 }
 function drawDetail(){
  const p=$('detailcounts');p.replaceChildren();
- const rows=selected?previousRows.filter(r=>selected.type==='county'?r.county===selected.key:r.marker===selected.key):previousRows;
+ const rows=selected?previousRows.filter(r=>selected.type==='county'?r.county===selected.key:hasMarker(r)&&markerKey(r)===selected.key):previousRows;
  const c=totals(rows);
  $('detailhead').textContent=selected?.label||($('county').value?geoIndex[$('county').value].name:'Virginia');
  $('detailtext').textContent=selected
@@ -223,7 +245,7 @@ function loadSnapshot(next) {
    $('cumulative').onchange=()=>draw();
    $('chartyear').onchange=()=>{const val=$('chartyear').value;if(val==='all')showAll();else jump(Number(val));};
    for(const id of ['wide','kind','county'])$(id).onchange=()=>{selected=null;draw();};
-   for(const id of ['markers','heat'])$(id).onclick=()=>{mode=id;selected=null;for(const k of ['markers','heat'])$(k).setAttribute('aria-pressed',String(k===id));legend();draw();};
+   for(const id of ['markers','heat','both'])$(id).onclick=()=>{mode=id;selected=null;for(const k of ['markers','heat','both'])$(k).setAttribute('aria-pressed',String(k===id));legend();draw();};
    $('clear').onclick=()=>{selected=null;drawDetail();drawOutline();};
 }
 document.addEventListener('visibilitychange',()=>{if(D&&document.hidden)pause();});
