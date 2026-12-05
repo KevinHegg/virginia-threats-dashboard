@@ -11,3 +11,4 @@
 
 .legend-group{display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap}.legend-group-title{width:100%;font-size:.83rem;color:#375267}.legend-group+.legend-group{width:100%;padding-top:.45rem;border-top:1px solid #dce8ee}.mode{flex-wrap:wrap}
 @media(max-width:420px){.legend-group{gap:7px 10px}.legend-group-title{font-size:.85rem}}
+.intro a,.intro a:visited{color:#a9f1e6;font-weight:650;text-decoration:underline;text-underline-offset:.18em}.intro a:hover,.intro a:focus-visible{color:#fff}.intro a:focus-visible{outline-color:#a9f1e6}
