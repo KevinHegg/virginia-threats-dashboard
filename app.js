@@ -30,7 +30,7 @@ function bindAction(n,fn){
 }
 function filterFull(){
  const kind=$('kind').value,county=$('county').value;
- return ( $('wide').checked?D.wide:D.base ).filter(r=>{
+ return D.base.filter(r=>{
    return (!county||county===r.county)&&(kind==='all'||(kind==='0'?r.kind===0:(r.kind&Number(kind))>0));
  });
 }
@@ -191,7 +191,7 @@ function chartBuild(full){
  matrix.append(body);
 }
 function chartUpdate(full,start,end){
- const key=[$('wide').checked,$('kind').value,$('county').value].join('/');
+ const key=[$('kind').value,$('county').value].join('/');
  if(chartCache!==key){chartCache=key;chartBuild(full);}
  const sw=plot.w/years.length;
  annualOverlay.setAttribute('x',yearX(start));
@@ -244,7 +244,7 @@ function loadSnapshot(next) {
    $('width').onchange=()=>{const val=$('width').value;if(val==='all'){showAll();return;}pause();windowYears=Number(val);all=false;draw();};
    $('cumulative').onchange=()=>draw();
    $('chartyear').onchange=()=>{const val=$('chartyear').value;if(val==='all')showAll();else jump(Number(val));};
-   for(const id of ['wide','kind','county'])$(id).onchange=()=>{selected=null;draw();};
+   for(const id of ['kind','county'])$(id).onchange=()=>{selected=null;draw();};
    for(const id of ['markers','heat','both'])$(id).onclick=()=>{mode=id;selected=null;for(const k of ['markers','heat','both'])$(k).setAttribute('aria-pressed',String(k===id));legend();draw();};
    $('clear').onclick=()=>{selected=null;drawDetail();drawOutline();};
 }
@@ -264,10 +264,10 @@ let publicRecords=[],recordPage=0;
 const recordCap=24;
 function recordMatch(){
  const needle=$('record-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
- const by=$('record-discovery').value, status=$('record-status').value, paper=$('record-paper').value;
+ const by=$('record-discovery').value, paper=$('record-paper').value;
  const order=$('record-sort').value;
  const filtered=publicRecords.filter(r=>{
-   if(by&&!r.discovery.includes(by)||status&&r.status!==status||paper&&!r.publications.includes(paper))return false;
+   if(by&&!r.discovery.includes(by)||paper&&!r.publications.includes(paper))return false;
    const hay=[r.year,...r.names,r.area,...r.signals,r.status,...r.discovery,...r.publications].join(' ').toLowerCase();
    return needle.every(w=>hay.includes(w));
  });
@@ -308,7 +308,7 @@ function drawPapers(){
    const bar=el('i');bar.style.width=(100*n/ranked[0][1])+'%';track.append(bar);
    button.append(span,track,el('strong',num.format(n)));item.append(button);chart.append(item);
    button.onclick=()=>{
-     $('record-paper').value=name;$('record-query').value='';$('record-discovery').value='';$('record-status').value='';recordPage=0;drawRecords();
+     $('record-paper').value=name;$('record-query').value='';$('record-discovery').value='';recordPage=0;drawRecords();
      $('records-title').focus();
    };
  }
@@ -325,7 +325,7 @@ async function startRecords(){
    for(const name of names){const opt=el('option',name);opt.value=name;$('record-paper').append(opt);}
    $('paper-limit').onchange=drawPapers;drawPapers();
    $('record-query').oninput=()=>{recordPage=0;drawRecords();};
-   for(const id of ['record-sort','record-status','record-discovery','record-paper'])$(id).onchange=()=>{recordPage=0;drawRecords();};
+   for(const id of ['record-sort','record-discovery','record-paper'])$(id).onchange=()=>{recordPage=0;drawRecords();};
    $('record-prev').onclick=()=>{recordPage--;drawRecords();};
    $('record-next').onclick=()=>{recordPage++;drawRecords();};
    drawRecords();

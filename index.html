@@ -22,7 +22,7 @@
   <div class="controls" aria-label="Map and timeline controls">
     <div class="toprow"><div class="mode" aria-label="Map display"><button id="markers" aria-pressed="true">Markers</button><button id="heat" aria-pressed="false">County shading</button><button id="both" aria-pressed="false">Both</button></div>
       <div class="switches"><label class="sourceSwitch"><input type="checkbox" id="cumulative" aria-describedby="timemode"> Cumulative</label>
-      <label class="sourceSwitch"><input type="checkbox" id="wide" checked> Include provisional episodes</label></div></div>
+      </div></div>
     <div class="timeline">
       <div class="playset"><button id="play" class="primary" aria-pressed="false">Play timeline</button><button id="all" type="button" aria-pressed="false">All years</button></div>
       <label class="slider"><span><span id="yearlabel">Year window</span> <output id="period" for="year">1891–1900</output></span><input id="year" type="range" min="1866" max="1955" value="1900" aria-label="Timeline end year"><span class="ends"><small>1866</small><small>1955</small></span></label>
@@ -86,7 +86,7 @@
     <div class="record-controls">
       <label>Keyword search<input id="record-query" type="search" placeholder="Name, county, newspaper…"></label>
       <label>Discovery or review<select id="record-discovery"><option value="">All</option><option>Dot</option><option>Muse</option><option>Claude</option><option>Direct primary-source review</option></select></label>
-      <label>Review status<select id="record-status"><option value="">All</option><option>Documented</option><option>Provisional</option></select></label>
+      
       <label>Newspaper<select id="record-paper"><option value="">All</option></select></label>
       <label>Sort<select id="record-sort"><option value="asc">Earliest first</option><option value="desc">Latest first</option><option value="area">County or city</option></select></label>
     </div>
@@ -97,8 +97,8 @@
     <div class="record-pages"><button type="button" id="record-prev" disabled>Previous</button><button type="button" id="record-next" disabled>Next</button></div>
   </section>
   <details class="methods"><summary>What the dashboard includes</summary>
-   <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. Use the provisional toggle to compare the full snapshot with nonprovisional episodes.</p>
-   <p>The dashboard loads a dated extract and a simplified episode table, not the underlying workbook, internal IDs or research notes. Table citations are selected from linked newspaper records. A representative citation favors a readable public link and the documented threat itself; it does not imply all other accounts were read. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. Some provisional episodes still need primary-source verification. “Not coded” does not mean no threat was reported.</p>
+   <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. This public view excludes provisional, rejected, and unresolved duplicate entries.</p>
+   <p>The dashboard loads a dated extract and a simplified episode table, not the underlying workbook, internal IDs or research notes. Table citations are selected from linked newspaper records. A representative citation favors a readable public link and the documented threat itself; it does not imply all other accounts were read. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. “Not coded” does not mean no threat was reported.</p>
    <p>County shading uses a fixed count legend so changes over time are visible. Both combines that shading with town markers. It omits the county-only squares, while still counting those episodes in the shading. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
    <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
   </details>
