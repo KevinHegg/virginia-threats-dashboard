@@ -1,0 +1,7 @@
+*.json
+*.jsonl
+*.csv
+*.tsv
+*.xls*
+*.zip
+.DS_Store

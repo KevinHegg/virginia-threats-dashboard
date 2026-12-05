@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<title>Virginia Threats Over Time</title>
+<link rel="stylesheet" href="screen.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="mast"><span>VIRGINIA RESEARCH DESK</span><span>Independent research view</span></div>
+  <div class="intro"><p class="kicker">DOCUMENTED THREATS, 1866–1955</p><h1>Virginia Threats<br class="sm"> Over Time</h1>
+  <p>Follow the geography of reported lynching threats as the years move. Read the record as a record of discovery, not a complete count of what happened.</p></div>
+</header>
+<main>
+<section class="local-file" aria-labelledby="open-title">
+<h2 id="open-title">Open your dashboard snapshot</h2>
+<p>Select the separately provided dashboard JSON. It stays in this browser and is never uploaded.</p>
+<label for="snapshot">Dashboard snapshot</label> <input id="snapshot" type="file" accept=".json,application/json">
+<p id="load" role="status">No snapshot loaded.</p>
+</section>
+<section id="dash" hidden>
+  <div class="controls" aria-label="Map and timeline controls">
+    <div class="toprow"><div class="mode" aria-label="Map display"><button id="markers" aria-pressed="true">Markers</button><button id="heat" aria-pressed="false">County shading</button></div>
+      <div class="switches"><label class="sourceSwitch"><input type="checkbox" id="cumulative" aria-describedby="timemode"> Cumulative</label>
+      <label class="sourceSwitch"><input type="checkbox" id="wide" checked> Include provisional episodes</label></div></div>
+    <div class="timeline">
+      <div class="playset"><button id="play" class="primary" aria-pressed="false">Play timeline</button><button id="all" type="button" aria-pressed="false">All years</button></div>
+      <label class="slider"><span><span id="yearlabel">Year window</span> <output id="period" for="year">1891–1900</output></span><input id="year" type="range" min="1866" max="1955" value="1900" aria-label="Timeline end year"><span class="ends"><small>1866</small><small>1955</small></span></label>
+      <label>Window<select id="width"><option value="1">1 year</option><option value="5">5 years</option><option value="10" selected>10 years</option><option value="20">20 years</option><option value="all">All years</option></select></label>
+    </div>
+    <p id="timemode" class="timemode">The map shows only episodes inside the selected window.</p>
+    <div class="filters">
+      <label>Threat signal<select id="kind"><option value="all">All signals</option><option value="1">Speech or writing</option><option value="2">Crowd mobilization</option><option value="4">Direct mob action</option><option value="8">Protective response</option><option value="0">Not coded</option></select></label>
+      <label>Focus area<select id="county"><option value="">All Virginia</option></select></label>
+    </div>
+  </div>
+  <div class="screen">
+    <div class="map-pane">
+      <div class="maplabel"><span id="mapheading">Locations in this window</span><span id="mapcount">—</span></div>
+      <svg id="map" viewBox="0 0 915 425" role="group" aria-label="Interactive map of Virginia" preserveAspectRatio="xMidYMid meet"><g id="land"></g><g id="points"></g></svg>
+      <div id="legend" class="legend"></div>
+    </div>
+    <aside class="detail" aria-live="polite">
+      <p class="kicker">MAP SELECTION</p><h2 id="detailhead">Virginia</h2>
+      <p id="detailtext">Select a marker or county for its count and level of location precision.</p>
+      <dl id="detailcounts"></dl>
+      <button id="clear" hidden>Clear selection</button>
+    </aside>
+  </div>
+  <div class="subtle" id="geonote">Town markers are approximate town centers, not incident addresses. Hollow squares represent county-only records. Present-day boundaries are used for orientation.</div>
+  <section class="trend" aria-labelledby="trendtitle">
+      <div class="sectionhead"><h2 id="trendtitle">Jump to a decade</h2><p>Choose a decade to move the map timeline.</p></div>
+      <div id="bars" class="bars" aria-label="Episodes by decade"></div>
+  </section>
+  <section class="trend analysis-card" aria-labelledby="annualtitle">
+    <div class="sectionhead"><h2 id="annualtitle">Documented episodes by year</h2><p>Choose a year or show the full period.</p></div>
+    <p class="subtle">Bars show annual counts. The line is a trailing five-year average, shown once five years are available. A zero means no episode in this extract, not no lynching threats.</p>
+    <div class="chart-tools"><div class="chart-key" aria-label="Chart legend"><span><i></i> Annual count</span><span><i></i> Five-year average</span></div><label>Map period <select id="chartyear" aria-label="Map period from frequency chart"><option value="all">All years</option></select></label></div>
+    <div class="annual-scroll" tabindex="0" role="region" aria-label="Annual frequency chart, scroll for all years"><svg id="annual" viewBox="0 0 930 250" role="img" aria-labelledby="annualtitle annualread"></svg></div>
+    <p class="chartread" id="annualread"></p>
+  </section>
+  <section class="trend analysis-card" aria-labelledby="signaltitle">
+    <div class="sectionhead"><h2 id="signaltitle">How threats were documented</h2><p>Choose a cell to move the map to that decade.</p></div>
+    <p class="subtle">Each cell counts episodes with that signal. An episode can contribute to several rows, so do not add them. Shading uses the same fixed bands for every cell. Charts follow the filters above.</p>
+    <div class="matrix-scroll" tabindex="0" role="region" aria-label="Threat signals by decade, scroll for all decades"><table class="signal-matrix" id="matrix" aria-label="Threat signals by decade"></table></div>
+  </section>
+  <section class="stats" aria-labelledby="statstitle">
+      <div class="sectionhead"><h2 id="statstitle">What’s in this window</h2><p>Counts follow the timeline and filters.</p></div>
+      <div id="totals" class="totals"></div>
+      <div class="statgrid">
+      <div><h3>Documented signals</h3><table><thead><tr><th scope="col">Type</th><th scope="col">Episodes</th></tr></thead><tbody id="signals"></tbody></table><p class="subtle">An episode can document more than one signal.</p></div>
+      <div><h3>Matched fatal outcomes</h3><table><thead><tr><th scope="col">Outcome</th><th scope="col">Target rows</th></tr></thead><tbody id="outcomes"></tbody></table><p class="subtle">Outcome counts reflect only coded person-level links in this independent extract. Unconfirmed outcomes are not counted as fatal. A state execution link is not a finding of wrongful conviction. Multiple threats to the same person can be separate target rows.</p></div>
+      </div>
+  </section>
+  <details class="methods"><summary>What the dashboard includes</summary>
+   <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. Use the provisional toggle to compare the full snapshot with nonprovisional episodes.</p>
+   <p>This visualization reads a local chart snapshot only. No research data is bundled with the website. “Not coded” does not mean no threat was reported.</p>
+   <p>County shading uses a fixed count legend so changes over time are visible. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
+   <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
+  </details>
+</section>
+</main>
+<footer>Independent research visualization <span>·</span> Virginia threatened-lynching research</footer>
+</body>
+</html>
