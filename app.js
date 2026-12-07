@@ -262,7 +262,7 @@ start();
 
 let publicRecords=[],recordPage=0;
 const recordCap=24;
-let articleIndex=new Map(),activeArticles=[],articlePosition=0,articleTrigger;
+let articleIndex=new Map(),activeArticles=[],articlePosition=0,articleTrigger,articleTab='scan';
 const eventDate=record=>record.event_date||record.year+'-00-00';
 
 function articleRows(csv){
@@ -332,8 +332,35 @@ function sourceLink(value,label){
  return link;
 }
 
+function selectArticleTab(name,focus=false){
+ articleTab=name;
+ for(const kind of ['scan','text']){
+   const tab=$('article-tab-'+kind),selected=kind===name;
+   tab.setAttribute('aria-selected',String(selected));
+   tab.tabIndex=selected?0:-1;
+   $('article-panel-'+kind).hidden=!selected;
+   if(selected&&focus)tab.focus();
+ }
+}
+
+function appendArticleClippings(panel,article){
+ const paths=(article.clipping_paths||'').split(' | ').filter(path=>/^clippings\/ART-[a-f0-9]{16}(?:-\d+)?\.(?:png|jpe?g)$/i.test(path));
+ for(const [index,path] of paths.entries()){
+   const label=paths.length===1?'Open clipping':'Open clipping '+(index+1);
+   const link=sourceLink(new URL(path,document.baseURI).href,label);
+   const image=el('img');
+   image.alt=(article.article_title||article.publication)+' newspaper clipping'+(paths.length>1?' '+(index+1):'');
+   image.loading='lazy';image.decoding='async';image.src=link.href;
+   image.addEventListener('error',()=>{image.hidden=true;});
+   const frame=el('figure');frame.className='article-clipping';
+   const caption=el('figcaption');caption.append(link);
+   frame.append(image,caption);panel.append(frame);
+ }
+}
+
 function showArticleCard(){
- const article=activeArticles[articlePosition],card=$('article-card');
+ const article=activeArticles[articlePosition],card=$('article-citation');
+ const scan=$('article-panel-scan'),transcript=$('article-panel-text');
  const title=el('h4',article.article_title||article.publication);
  title.id='article-title';
  card.replaceChildren(title);
@@ -351,7 +378,7 @@ function showArticleCard(){
  if(metadata.childElementCount)card.append(metadata);
  const review={
    episode_match_questioned:'Check whether this source describes the episode.',
-   issue_date_questioned:'The citation and archive give different issue dates.'
+   issue_date_questioned:'The issue date needs confirmation.'
  }[article.citation_status];
  if(review){
    const note=el('p',review);note.className='article-review';card.append(note);
@@ -370,11 +397,16 @@ function showArticleCard(){
    const link=sourceLink(value,alternates.length===1?'Alternate copy':'Alternate copy '+(i+1));
    if(link)links.append(link);
  });
- if(links.childElementCount)card.append(links);
- if(article.transcript){
-   const transcript=el('p',article.transcript);transcript.className='article-transcript';
-   card.append(el('h5','Transcript'),transcript);
- }
+ scan.replaceChildren();
+ if(links.childElementCount)scan.append(links);
+ appendArticleClippings(scan,article);
+ if(!scan.childElementCount)scan.append(el('p','An article image or source link is unavailable.'));
+ const hasTranscript=!!article.transcript?.trim();
+ const text=el('p',hasTranscript?article.transcript:'This article’s transcript is queued.');
+ text.className=hasTranscript?'article-transcript':'article-empty';
+ transcript.replaceChildren(text);
+ $('article-queued-label').hidden=hasTranscript;
+ scan.scrollTop=0;transcript.scrollTop=0;
  $('article-navigation').hidden=activeArticles.length<2;
  $('article-prev').disabled=articlePosition===0;
  $('article-next').disabled=articlePosition===activeArticles.length-1;
@@ -384,6 +416,7 @@ function showArticleCard(){
 function openArticleCards(record,articles,trigger){
  activeArticles=articles;articlePosition=0;articleTrigger=trigger;
  $('article-episode').textContent=[record.names.join('; '),record.area,eventDate(record)].filter(Boolean).join(' · ');
+ selectArticleTab('scan');
  showArticleCard();
  $('article-dialog').showModal();
 }
@@ -487,6 +520,16 @@ async function startRecords(){
    $('article-close').onclick=()=>dialog.close();
    $('article-prev').onclick=()=>moveArticle(-1);
    $('article-next').onclick=()=>moveArticle(1);
+   $('article-tab-scan').onclick=()=>selectArticleTab('scan');
+   $('article-tab-text').onclick=()=>selectArticleTab('text');
+   $('article-tabs').addEventListener('keydown',event=>{
+     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+     const key=event.key;
+     if(key!=='ArrowLeft'&&key!=='ArrowRight'&&key!=='Home'&&key!=='End')return;
+     event.preventDefault();
+     event.stopPropagation();
+     selectArticleTab(key==='Home'?'scan':key==='End'?'text':articleTab==='scan'?'text':'scan',true);
+   });
    dialog.addEventListener('close',()=>{if(articleTrigger?.isConnected)articleTrigger.focus();});
    dialog.addEventListener('keydown',event=>{
      if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;

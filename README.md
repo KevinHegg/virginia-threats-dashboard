@@ -19,11 +19,11 @@ The map defaults to Markers. The Both view overlays approximate town markers on 
 
 [newspaper-articles.csv](newspaper-articles.csv) contains 871 newspaper citation records linked to 499 of the 508 public episodes. It combines the dashboard citations with additional newspaper references from the independent citation register and the mob-race and name reviews. Some links identify a newspaper page containing several items. Confirm the relevant item and its boundaries on the page before transcribing it. A citation marked `episode_match_questioned` or `issue_date_questioned` requires a source check.
 
-Select an episode’s article count to open its cards. Browse multiple citations with **Previous** and **Next** or the left and right arrow keys. The cards show the issue date and any available page and archive links.
+Select an episode’s article count to open its cards. Use **Article** for the newspaper clipping and source links, or **Transcript** for the text. The dashboard labels missing transcripts as queued. Use **Previous** and **Next** to browse the episode’s citations from either tab.
 
 - Join `episode_id` to `episodes.json`. Keep each assigned ID with its episode as the dataset changes. Use a separate article record for each episode that the same item describes. Preserve `article_record_id` when updating an existing record.
 - `link` is the preferred access link. `source_link` points to a known newspaper scan, facsimile, or archival newspaper page. `alternate_links` lists other locations for the citation, separated by ` | `.
 - `publication_date` is the issue date. `page_number` records the page cited in the bibliography. `page_sequence` records the digital image or leaf position. These can differ. Blank fields indicate unavailable metadata.
-- `catalog_sources` identifies the citation registers that supplied a row. `transcript` starts blank and `transcript_status` starts as `pending`. For a later transcription, use the article text and mark whether it was checked against the newspaper image. Leave page-level OCR outside the transcript field until the article has been isolated.
+- `catalog_sources` identifies the citation registers that supplied a row. `transcript` stores article text with its headline and paragraph breaks. `transcript_status` is `available` or `pending`. `clipping_paths` lists any public repository images, separated by ` | ` and in reading order. Files in `clippings/` reproduce the linked public newspaper images.
 
 [newspaper-article-leads.csv](newspaper-article-leads.csv) lists 329 episode and publication pairs that still lack an identified issue. A publication lead can point to one or more reports. An episode can have both identified citations and leads.

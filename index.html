@@ -100,7 +100,15 @@
         <div><h3 id="article-dialog-title">Newspaper articles</h3><p id="article-episode"></p></div>
         <button type="button" id="article-close" autofocus>Close</button>
       </div>
-      <article class="article-card" id="article-card" aria-labelledby="article-title"></article>
+      <article class="article-card" id="article-card" aria-labelledby="article-title">
+        <div id="article-citation"></div>
+        <div class="article-tabs" id="article-tabs" role="tablist" aria-label="Article and transcript">
+          <button type="button" role="tab" id="article-tab-scan" aria-controls="article-panel-scan" aria-selected="true">Article</button>
+          <button type="button" role="tab" id="article-tab-text" aria-controls="article-panel-text" aria-selected="false" tabindex="-1">Transcript <span id="article-queued-label" class="article-queued-label" hidden>Queued</span></button>
+        </div>
+        <div class="article-panel" id="article-panel-scan" role="tabpanel" aria-labelledby="article-tab-scan" tabindex="0"></div>
+        <div class="article-panel" id="article-panel-text" role="tabpanel" aria-labelledby="article-tab-text" tabindex="0" hidden></div>
+      </article>
       <nav class="article-navigation" id="article-navigation" aria-label="Article navigation" hidden>
         <button type="button" id="article-prev" aria-controls="article-card">Previous</button>
         <span id="article-position" role="status" aria-live="polite" aria-atomic="true"></span>
