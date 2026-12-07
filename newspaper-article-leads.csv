@@ -1,0 +1,330 @@
+episode_id,publication,lead_status
+VA-TL-0001,Daily Dispatch (Richmond),issue_not_identified
+VA-TL-0001,Fredericksburg Ledger,issue_not_identified
+VA-TL-0001,Virginia Herald,issue_not_identified
+VA-TL-0002,Staunton Vindicator,issue_not_identified
+VA-TL-0003,Alexandria Gazette,issue_not_identified
+VA-TL-0005,Staunton Vindicator,issue_not_identified
+VA-TL-0007,Norfolk Day Book,issue_not_identified
+VA-TL-0008,Alexandria Gazette,issue_not_identified
+VA-TL-0008,Richmond Daily Enquirer,issue_not_identified
+VA-TL-0008,Richmond Enquirer,issue_not_identified
+VA-TL-0015,Mirror,issue_not_identified
+VA-TL-0015,Shepherdstown Register,issue_not_identified
+VA-TL-0015,Staunton Vindicator,issue_not_identified
+VA-TL-0018,Virginia Herald,issue_not_identified
+VA-TL-0020,Page Courier,issue_not_identified
+VA-TL-0022,Clarke Courier,issue_not_identified
+VA-TL-0026,Mirror,issue_not_identified
+VA-TL-0026,Norfolk Landmark,issue_not_identified
+VA-TL-0026,Winchester Times,issue_not_identified
+VA-TL-0032,Jasper Weekly Courier,issue_not_identified
+VA-TL-0035,The State (Richmond),issue_not_identified
+VA-TL-0042,Valley Virginian,issue_not_identified
+VA-TL-0046,Gazette,issue_not_identified
+VA-TL-0046,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0046,The State (Richmond),issue_not_identified
+VA-TL-0056,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0058,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0061,Mirror,issue_not_identified
+VA-TL-0061,Norfolk Landmark,issue_not_identified
+VA-TL-0061,Page Courier,issue_not_identified
+VA-TL-0061,Shenandoah Herald,issue_not_identified
+VA-TL-0061,Valley Virginian,issue_not_identified
+VA-TL-0065,Mirror,issue_not_identified
+VA-TL-0065,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0065,Winchester News,issue_not_identified
+VA-TL-0071,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0075,Norfolk Landmark,issue_not_identified
+VA-TL-0075,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0075,The State (Richmond),issue_not_identified
+VA-TL-0078,Norfolk Landmark,issue_not_identified
+VA-TL-0079,Page Courier,issue_not_identified
+VA-TL-0080,Salem Times-Register,issue_not_identified
+VA-TL-0081,Salem Times-Register,issue_not_identified
+VA-TL-0082,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0083,Page Courier,issue_not_identified
+VA-TL-0088,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0089,Clarke Courier,issue_not_identified
+VA-TL-0089,Daily Times (Richmond),issue_not_identified
+VA-TL-0089,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0092,Alexandria Gazette,issue_not_identified
+VA-TL-0095,Alexandria Gazette,issue_not_identified
+VA-TL-0095,Norfolk Landmark,issue_not_identified
+VA-TL-0096,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0096,The State (Richmond),issue_not_identified
+VA-TL-0102,Norfolk Landmark,issue_not_identified
+VA-TL-0102,Salem Times-Register,issue_not_identified
+VA-TL-0104,Norfolk Landmark,issue_not_identified
+VA-TL-0104,Richmond Dispatch,issue_not_identified
+VA-TL-0104,Roanoke Times,issue_not_identified
+VA-TL-0104,Salem Times-Register,issue_not_identified
+VA-TL-0109,Roanoke Times,issue_not_identified
+VA-TL-0120,The Morning News,issue_not_identified
+VA-TL-0120,The State (Richmond),issue_not_identified
+VA-TL-0123,Augusta County Argus,issue_not_identified
+VA-TL-0123,Norfolk Landmark,issue_not_identified
+VA-TL-0123,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0123,Roanoke Times,issue_not_identified
+VA-TL-0123,Staunton Daily News,issue_not_identified
+VA-TL-0123,Staunton Spectator,issue_not_identified
+VA-TL-0126,Richmond Dispatch,issue_not_identified
+VA-TL-0126,Roanoke Times,issue_not_identified
+VA-TL-0129,Lexington Gazette,issue_not_identified
+VA-TL-0129,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0129,Roanoke Times,issue_not_identified
+VA-TL-0129,Valley Virginian,issue_not_identified
+VA-TL-0134,Roanoke Times,issue_not_identified
+VA-TL-0139,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0140,The Times (Richmond),issue_not_identified
+VA-TL-0144,Alexandria Gazette,issue_not_identified
+VA-TL-0144,Richmond Star,issue_not_identified
+VA-TL-0144,Roanoke Times,issue_not_identified
+VA-TL-0150,Augusta County Argus,issue_not_identified
+VA-TL-0150,Fincastle Herald,issue_not_identified
+VA-TL-0150,Staunton Daily News,issue_not_identified
+VA-TL-0151,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0152,Bedford Democrat,issue_not_identified
+VA-TL-0153,Roanoke Times,issue_not_identified
+VA-TL-0153,South-Western News,issue_not_identified
+VA-TL-0154,Alexandria Gazette,issue_not_identified
+VA-TL-0154,Clarke Courier,issue_not_identified
+VA-TL-0154,Staunton Spectator,issue_not_identified
+VA-TL-0156,Big Stone Gap Post,issue_not_identified
+VA-TL-0163,Bedford Democrat,issue_not_identified
+VA-TL-0165,Alexandria Gazette,issue_not_identified
+VA-TL-0165,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0167,Salem Sentinel,issue_not_identified
+VA-TL-0169,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0172,Alexandria Gazette,issue_not_identified
+VA-TL-0172,Clarke Courier,issue_not_identified
+VA-TL-0172,Mirror,issue_not_identified
+VA-TL-0172,Rockingham Register,issue_not_identified
+VA-TL-0172,Staunton Daily News,issue_not_identified
+VA-TL-0172,Staunton Spectator,issue_not_identified
+VA-TL-0172,The State (Richmond),issue_not_identified
+VA-TL-0174,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0174,The State (Richmond),issue_not_identified
+VA-TL-0182,Richmond Dispatch,issue_not_identified
+VA-TL-0182,The Times (Richmond),issue_not_identified
+VA-TL-0183,Bedford Democrat,issue_not_identified
+VA-TL-0188,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0188,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0188,Norfolk Virginian,issue_not_identified
+VA-TL-0195,Shenandoah Herald,issue_not_identified
+VA-TL-0195,The Times (Richmond),issue_not_identified
+VA-TL-0208,Alexandria Gazette,issue_not_identified
+VA-TL-0208,Augusta County Argus,issue_not_identified
+VA-TL-0208,Staunton Spectator and Vindicator,issue_not_identified
+VA-TL-0210,Rockbridge County News,issue_not_identified
+VA-TL-0213,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0213,Staunton Daily News,issue_not_identified
+VA-TL-0214,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0217,Clarke Courier,issue_not_identified
+VA-TL-0217,Richmond Dispatch,issue_not_identified
+VA-TL-0221,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0222,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0224,Farmville Herald,issue_not_identified
+VA-TL-0224,Northern Neck News,issue_not_identified
+VA-TL-0225,Norfolk Dispatch,issue_not_identified
+VA-TL-0225,Norfolk Landmark,issue_not_identified
+VA-TL-0225,Portsmouth Star,issue_not_identified
+VA-TL-0225,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0225,Richmond Dispatch,issue_not_identified
+VA-TL-0225,Richmond Planet,issue_not_identified
+VA-TL-0226,Clarke Courier,issue_not_identified
+VA-TL-0226,Richmond Dispatch,issue_not_identified
+VA-TL-0228,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0229,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0229,Norfolk Landmark,issue_not_identified
+VA-TL-0232,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0232,Richmond Planet,issue_not_identified
+VA-TL-0235,Daily Press (Newport News),issue_not_identified
+VA-TL-0239,Bedford Bulletin,issue_not_identified
+VA-TL-0239,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0239,Norfolk Dispatch,issue_not_identified
+VA-TL-0239,Portsmouth Star,issue_not_identified
+VA-TL-0242,Staunton Daily News,issue_not_identified
+VA-TL-0243,Alexandria Gazette,issue_not_identified
+VA-TL-0243,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0243,Norfolk Dispatch,issue_not_identified
+VA-TL-0243,Portsmouth Star,issue_not_identified
+VA-TL-0243,Virginian-Pilot,issue_not_identified
+VA-TL-0245,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0250,Portsmouth Star,issue_not_identified
+VA-TL-0250,The Times (Richmond),issue_not_identified
+VA-TL-0250,Virginian-Pilot,issue_not_identified
+VA-TL-0252,Highland Recorder,issue_not_identified
+VA-TL-0252,Oxford Eagle,issue_not_identified
+VA-TL-0252,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0253,Richmond Dispatch,issue_not_identified
+VA-TL-0255,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0255,Roanoke Times,issue_not_identified
+VA-TL-0257,Portsmouth Star,issue_not_identified
+VA-TL-0257,Richmond Dispatch,issue_not_identified
+VA-TL-0257,Richmond Planet,issue_not_identified
+VA-TL-0257,Roanoke Times,issue_not_identified
+VA-TL-0260,Norfolk Landmark,issue_not_identified
+VA-TL-0260,Northern Neck News,issue_not_identified
+VA-TL-0260,The Times (Richmond),issue_not_identified
+VA-TL-0260,Virginian-Pilot,issue_not_identified
+VA-TL-0263,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0267,Norfolk Landmark,issue_not_identified
+VA-TL-0270,Highland Recorder,issue_not_identified
+VA-TL-0287,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0289,Roanoke Times,issue_not_identified
+VA-TL-0289,Virginian-Pilot,issue_not_identified
+VA-TL-0295,Norfolk Landmark,issue_not_identified
+VA-TL-0295,Portsmouth Star,issue_not_identified
+VA-TL-0300,Norfolk Dispatch,issue_not_identified
+VA-TL-0300,Portsmouth Star,issue_not_identified
+VA-TL-0300,Richmond Dispatch,issue_not_identified
+VA-TL-0304,Norfolk Dispatch,issue_not_identified
+VA-TL-0304,The Times (Richmond),issue_not_identified
+VA-TL-0306,Portsmouth Star,issue_not_identified
+VA-TL-0306,Roanoke Times,issue_not_identified
+VA-TL-0306,Rockingham Register,issue_not_identified
+VA-TL-0313,Kemper Herald,issue_not_identified
+VA-TL-0315,News Leader (Richmond),issue_not_identified
+VA-TL-0315,Virginian-Pilot,issue_not_identified
+VA-TL-0320,Roanoke Times,issue_not_identified
+VA-TL-0321,Page Courier,issue_not_identified
+VA-TL-0321,Portsmouth Star,issue_not_identified
+VA-TL-0321,Warren Sentinel,issue_not_identified
+VA-TL-0326,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0330,Public Ledger (Norfolk),issue_not_identified
+VA-TL-0330,Richmond Times-Dispatch,issue_not_identified
+VA-TL-0330,Roanoke Times,issue_not_identified
+VA-TL-0330,Staunton Daily News,issue_not_identified
+VA-TL-0331,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0331,Norfolk Landmark,issue_not_identified
+VA-TL-0331,Roanoke Times,issue_not_identified
+VA-TL-0332,Augusta Chronicle,issue_not_identified
+VA-TL-0333,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0333,Evening News (Roanoke),issue_not_identified
+VA-TL-0333,News Leader (Richmond),issue_not_identified
+VA-TL-0334,Alexandria Gazette,issue_not_identified
+VA-TL-0334,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0334,Richmond Planet,issue_not_identified
+VA-TL-0336,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0336,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0340,Highland Recorder,issue_not_identified
+VA-TL-0343,Evening News (Roanoke),issue_not_identified
+VA-TL-0343,Portsmouth Star,issue_not_identified
+VA-TL-0343,Roanoke Times,issue_not_identified
+VA-TL-0343,Virginian-Pilot,issue_not_identified
+VA-TL-0344,Greene County Register,issue_not_identified
+VA-TL-0347,News Leader (Richmond),issue_not_identified
+VA-TL-0347,Roanoke Times,issue_not_identified
+VA-TL-0349,Roanoke Times,issue_not_identified
+VA-TL-0350,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0350,Norfolk Landmark,issue_not_identified
+VA-TL-0356,Alexandria Gazette,issue_not_identified
+VA-TL-0356,Roanoke Times,issue_not_identified
+VA-TL-0358,Norfolk Landmark,issue_not_identified
+VA-TL-0359,Daily Press (Newport News),issue_not_identified
+VA-TL-0359,Virginian-Pilot,issue_not_identified
+VA-TL-0361,News Leader (Richmond),issue_not_identified
+VA-TL-0364,Blackstone Courier,issue_not_identified
+VA-TL-0375,News Leader (Richmond),issue_not_identified
+VA-TL-0375,Norfolk Landmark,issue_not_identified
+VA-TL-0379,Morning News-Item,issue_not_identified
+VA-TL-0379,Norfolk Journal of Commerce and Twice-a-Week Virginian Pilot,issue_not_identified
+VA-TL-0379,Richmond Times-Dispatch,issue_not_identified
+VA-TL-0379,Roanoke Times,issue_not_identified
+VA-TL-0379,Staunton Dispatch and News,issue_not_identified
+VA-TL-0380,Evening Journal (Richmond),issue_not_identified
+VA-TL-0380,Roanoke Times,issue_not_identified
+VA-TL-0382,Charlotte Gazette,issue_not_identified
+VA-TL-0382,Mathews Journal,issue_not_identified
+VA-TL-0382,Norfolk Landmark,issue_not_identified
+VA-TL-0393,Evening News (Roanoke),issue_not_identified
+VA-TL-0395,Evening News (Roanoke),issue_not_identified
+VA-TL-0395,"The Times (Washington, D.C.)",issue_not_identified
+VA-TL-0396,Lebanon News,issue_not_identified
+VA-TL-0396,News Leader (Richmond),issue_not_identified
+VA-TL-0396,Portsmouth Star,issue_not_identified
+VA-TL-0397,News Leader (Richmond),issue_not_identified
+VA-TL-0397,Staunton Spectator and Vindicator,issue_not_identified
+VA-TL-0405,Alexandria Gazette,issue_not_identified
+VA-TL-0405,Daily Press (Newport News),issue_not_identified
+VA-TL-0405,Fairfax Herald,issue_not_identified
+VA-TL-0405,Richmond Virginian,issue_not_identified
+VA-TL-0406,Accomack News,issue_not_identified
+VA-TL-0406,News Leader (Richmond),issue_not_identified
+VA-TL-0406,Richmond Virginian,issue_not_identified
+VA-TL-0409,Blackstone Courier,issue_not_identified
+VA-TL-0409,News Leader (Richmond),issue_not_identified
+VA-TL-0410,Augusta County Argus,issue_not_identified
+VA-TL-0410,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0410,Evening Journal (Richmond),issue_not_identified
+VA-TL-0410,Roanoke Times,issue_not_identified
+VA-TL-0410,Rockbridge County News,issue_not_identified
+VA-TL-0410,Staunton Dispatch and News,issue_not_identified
+VA-TL-0410,Virginian-Pilot,issue_not_identified
+VA-TL-0412,Daily Press (Newport News),issue_not_identified
+VA-TL-0412,Evening Journal (Richmond),issue_not_identified
+VA-TL-0412,Roanoke Times,issue_not_identified
+VA-TL-0413,Lexington Gazette,issue_not_identified
+VA-TL-0414,Daily Press (Newport News),issue_not_identified
+VA-TL-0415,Roanoke Times,issue_not_identified
+VA-TL-0416,Roanoke Times,issue_not_identified
+VA-TL-0417,Virginian-Pilot,issue_not_identified
+VA-TL-0420,Blackstone Courier,issue_not_identified
+VA-TL-0422,News Leader (Richmond),issue_not_identified
+VA-TL-0425,Portsmouth Star,issue_not_identified
+VA-TL-0428,Norfolk Landmark,issue_not_identified
+VA-TL-0428,Staunton Dispatch and News,issue_not_identified
+VA-TL-0429,Evening Journal (Richmond),issue_not_identified
+VA-TL-0429,Virginian-Pilot,issue_not_identified
+VA-TL-0432,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0432,News Leader (Richmond),issue_not_identified
+VA-TL-0432,Richmond Virginian,issue_not_identified
+VA-TL-0434,News Leader (Richmond),issue_not_identified
+VA-TL-0434,Richmond Virginian,issue_not_identified
+VA-TL-0438,News Leader (Richmond),issue_not_identified
+VA-TL-0440,Augusta County Argus,issue_not_identified
+VA-TL-0440,Evening News (Roanoke),issue_not_identified
+VA-TL-0440,Richmond Virginian,issue_not_identified
+VA-TL-0440,Virginian-Pilot and the Norfolk Landmark,issue_not_identified
+VA-TL-0444,Virginian-Pilot and the Norfolk Landmark,issue_not_identified
+VA-TL-0445,Portsmouth Star,issue_not_identified
+VA-TL-0445,Staunton Daily News,issue_not_identified
+VA-TL-0445,Staunton Spectator and Vindicator,issue_not_identified
+VA-TL-0450,Enterprise,issue_not_identified
+VA-TL-0450,Evening Journal (Richmond),issue_not_identified
+VA-TL-0450,News Leader (Richmond),issue_not_identified
+VA-TL-0450,Richmond Virginian,issue_not_identified
+VA-TL-0450,World News (Roanoke),issue_not_identified
+VA-TL-0456,Alexandria Gazette,issue_not_identified
+VA-TL-0456,Evening Journal (Richmond),issue_not_identified
+VA-TL-0456,News Leader (Richmond),issue_not_identified
+VA-TL-0456,Richmond Planet,issue_not_identified
+VA-TL-0458,News Leader (Richmond),issue_not_identified
+VA-TL-0458,Richmond Virginian,issue_not_identified
+VA-TL-0458,World News (Roanoke),issue_not_identified
+VA-TL-0459,Richmond Times-Dispatch,issue_not_identified
+VA-TL-0459,Richmond Virginian,issue_not_identified
+VA-TL-0460,News Leader (Richmond),issue_not_identified
+VA-TL-0462,Alexandria Gazette,issue_not_identified
+VA-TL-0462,Richmond Times-Dispatch,issue_not_identified
+VA-TL-0462,Staunton Morning Leader,issue_not_identified
+VA-TL-0464,Virginian-Pilot and the Norfolk Landmark,issue_not_identified
+VA-TL-0465,Alexandria Gazette,issue_not_identified
+VA-TL-0465,Evening Journal (Richmond),issue_not_identified
+VA-TL-0465,News Leader (Richmond),issue_not_identified
+VA-TL-0465,Richmond Planet,issue_not_identified
+VA-TL-0469,World News (Roanoke),issue_not_identified
+VA-TL-0478,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0478,World News (Roanoke),issue_not_identified
+VA-TL-0480,News Leader (Richmond),issue_not_identified
+VA-TL-0482,News Leader (Richmond),issue_not_identified
+VA-TL-0488,Virginia Star,issue_not_identified
+VA-TL-0488,World News (Roanoke),issue_not_identified
+VA-TL-0490,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0490,Manassas Journal,issue_not_identified
+VA-TL-0490,News Leader (Richmond),issue_not_identified
+VA-TL-0493,Daily Star (Fredericksburg),issue_not_identified
+VA-TL-0493,Free Lance (Fredericksburg),issue_not_identified
+VA-TL-0496,Virginian-Pilot and the Norfolk Landmark,issue_not_identified
+VA-TL-0500,Daily Iowan,issue_not_identified

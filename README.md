@@ -11,3 +11,15 @@ The public episode table adds year, jurisdiction, threat signals, people targete
 The newspaper chart counts each identified publication once per episode, across all linked newspaper citations, not just the one shown in the table.
 
 The map defaults to Markers. The Both view overlays approximate town markers on county shading without plotting county-only cases as pins. It uses the same timeline and filters as the other views.
+
+
+## Newspaper article catalog
+
+[newspaper-articles.csv](newspaper-articles.csv) contains 871 newspaper citation records linked to 499 of the 508 public episodes. It combines the dashboard citations with additional newspaper references from the independent citation register and the mob-race and name reviews. Some links identify a newspaper page containing several items. Confirm the relevant item and its boundaries on the page before transcribing it. A citation marked `episode_match_questioned` or `issue_date_questioned` requires a source check.
+
+- Join `episode_id` to `episodes.json`. Keep each assigned ID with its episode as the dataset changes. Use a separate article record for each episode that the same item describes. Preserve `article_record_id` when updating an existing record.
+- `link` is the preferred access link. `source_link` points to a known newspaper scan, facsimile, or archival newspaper page. `alternate_links` lists other locations for the citation, separated by ` | `.
+- `publication_date` is the issue date. `page_number` records the page cited in the bibliography. `page_sequence` records the digital image or leaf position. These can differ. Blank fields indicate unavailable metadata.
+- `catalog_sources` identifies the citation registers that supplied a row. `transcript` starts blank and `transcript_status` starts as `pending`. For a later transcription, use the article text and mark whether it was checked against the newspaper image. Leave page-level OCR outside the transcript field until the article has been isolated.
+
+[newspaper-article-leads.csv](newspaper-article-leads.csv) lists 329 episode and publication pairs that still lack an identified issue. A publication lead can point to one or more reports. An episode can have both identified citations and leads.
