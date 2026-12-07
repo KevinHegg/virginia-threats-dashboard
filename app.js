@@ -467,8 +467,13 @@ function drawRecords(){
  for(const r of rows.slice(start,start+recordCap)){
    const tr=el('tr'),head=el('th',eventDate(r));
    head.scope='row';
-   tr.append(head,el('td',r.names.join('; ')),episodeArticleCell(r));
-   for(const v of [r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; '),r.publication||'Not identified',r.name_verified?'Yes':'Not verified']){
+   const nameCell=el('td',r.names.join('; '));
+   const verified=r.name_verified===true;
+   const verification=el('span',verified?'Name verified':'Name not verified');
+   verification.className=verified?'name-verification is-verified':'name-verification';
+   nameCell.append(verification);
+   tr.append(head,nameCell,episodeArticleCell(r));
+   for(const v of [r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; '),r.publication||'Not identified']){
      tr.append(el('td',v));
    }
    body.append(tr);

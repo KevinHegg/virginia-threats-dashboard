@@ -208,3 +208,6 @@
   cursor: default;
 }
 .intro a,.intro a:visited{color:#a9f1e6;font-weight:650;text-decoration:underline;text-underline-offset:.18em}.intro a:hover,.intro a:focus-visible{color:#fff}.intro a:focus-visible{outline-color:#a9f1e6}
+
+.name-verification{display:block;width:fit-content;margin-top:.25rem;padding:.12rem .4rem;border-radius:.35rem;background:#e9eff2;color:#405564;font-size:.75rem;font-weight:600;line-height:1.35;white-space:nowrap}
+.name-verification.is-verified{background:#e1f1e7;color:#20583d}
