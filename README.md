@@ -10,6 +10,8 @@ The public episode table adds event date, jurisdiction, threat signals, people t
 
 `event_date` is an event date in `YYYY-MM-DD` format. Use `00` for an unknown month or day. The date is based on matched independent event records. Dates known only as a report date or a bound appear at the supported precision. The original numeric `year` still supports yearly aggregates.
 
+`name_verified` is a boolean for each episode. True means reviewed newspaper evidence identifies every person counted in that episode by the listed name (which may be a surname only). False also covers incomplete or conflicting evidence and episodes not yet reviewed. This field does not verify the episode date, the reported allegations, or the underlying outcome.
+
 The newspaper chart counts each identified publication once per episode, across all linked newspaper citations, not just the one shown in the table.
 
 The map defaults to Markers. The Both view overlays approximate town markers on county shading without plotting county-only cases as pins. It uses the same timeline and filters as the other views.

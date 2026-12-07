@@ -81,7 +81,7 @@
   </section>
   <section class="trend analysis-card records" aria-labelledby="records-title">
     <div class="sectionhead"><h2 id="records-title" tabindex="-1">Explore the public dataset</h2><p>One row per episode, with simple filters independent of the map.</p></div>
-    <p class="subtle" id="date-help">Dates refer to the events. <strong>00</strong> marks an unknown month or day. Select an episode’s article count to browse its newspaper sources.</p>
+    <p class="subtle" id="date-help">Dates refer to the events. <strong>00</strong> marks an unknown month or day. Select an episode’s article count to browse its newspaper sources. <strong>Name Verified</strong> means reviewed newspaper evidence identifies everyone listed by the name shown. It does not verify the full episode or the allegations in the article.</p>
     <div class="record-controls">
       <label>Keyword search<input id="record-query" type="search" placeholder="Name, date, county, newspaper…"></label>
       <label>Discovery or review<select id="record-discovery"><option value="">All</option><option>Dot</option><option>Muse</option><option>Claude</option><option>Direct primary-source review</option></select></label>
@@ -92,7 +92,7 @@
     <p id="record-summary" aria-live="polite" class="subtle">Loading episode summaries…</p>
     <p id="article-catalog-status" class="subtle" role="status" hidden>The article catalog is unavailable. The table shows the representative sources.</p>
     <div class="matrix-scroll" tabindex="0" role="region" aria-label="Public episode table, scroll for all columns">
-      <table class="episode-table" aria-describedby="date-help record-summary"><thead><tr><th scope="col">Date</th><th scope="col">Targeted person or people</th><th scope="col">Articles</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th><th scope="col">Source publication</th></tr></thead><tbody id="record-body"></tbody></table>
+      <table class="episode-table" aria-describedby="date-help record-summary"><thead><tr><th scope="col">Date</th><th scope="col">Targeted person or people</th><th scope="col">Articles</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th><th scope="col">Source publication</th><th scope="col">Name Verified</th></tr></thead><tbody id="record-body"></tbody></table>
     </div>
     <div class="record-pages"><button type="button" id="record-prev" disabled>Previous</button><button type="button" id="record-next" disabled>Next</button></div>
     <dialog class="article-dialog" id="article-dialog" aria-labelledby="article-dialog-title" aria-describedby="article-episode">
