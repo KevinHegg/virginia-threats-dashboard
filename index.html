@@ -81,23 +81,36 @@
   </section>
   <section class="trend analysis-card records" aria-labelledby="records-title">
     <div class="sectionhead"><h2 id="records-title" tabindex="-1">Explore the public dataset</h2><p>One row per episode, with simple filters independent of the map.</p></div>
-    <p class="subtle">This view shows recorded names and one representative newspaper citation where available. Counts are by episode, not unique people. “Not named” means the target is unnamed in this extract. Links open the article or issue page; the research notes and internal IDs are not published.</p>
+    <p class="subtle" id="date-help">Dates refer to the events. <strong>00</strong> marks an unknown month or day. Select an episode’s article count to browse its newspaper sources.</p>
     <div class="record-controls">
-      <label>Keyword search<input id="record-query" type="search" placeholder="Name, county, newspaper…"></label>
+      <label>Keyword search<input id="record-query" type="search" placeholder="Name, date, county, newspaper…"></label>
       <label>Discovery or review<select id="record-discovery"><option value="">All</option><option>Dot</option><option>Muse</option><option>Claude</option><option>Direct primary-source review</option></select></label>
       
       <label>Newspaper<select id="record-paper"><option value="">All</option></select></label>
       <label>Sort<select id="record-sort"><option value="asc">Earliest first</option><option value="desc">Latest first</option><option value="area">County or city</option></select></label>
     </div>
     <p id="record-summary" aria-live="polite" class="subtle">Loading episode summaries…</p>
+    <p id="article-catalog-status" class="subtle" role="status" hidden>The article catalog is unavailable. The table shows the representative sources.</p>
     <div class="matrix-scroll" tabindex="0" role="region" aria-label="Public episode table, scroll for all columns">
-      <table class="episode-table" aria-describedby="record-summary"><thead><tr><th scope="col">Year</th><th scope="col">Targeted person or people</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th><th scope="col">Source publication</th><th scope="col">Primary source</th></tr></thead><tbody id="record-body"></tbody></table>
+      <table class="episode-table" aria-describedby="date-help record-summary"><thead><tr><th scope="col">Date</th><th scope="col">Targeted person or people</th><th scope="col">Articles</th><th scope="col">County or city</th><th scope="col">Threat signals</th><th scope="col">People targeted</th><th scope="col">Review status</th><th scope="col">Discovery or review</th><th scope="col">Source publication</th></tr></thead><tbody id="record-body"></tbody></table>
     </div>
     <div class="record-pages"><button type="button" id="record-prev" disabled>Previous</button><button type="button" id="record-next" disabled>Next</button></div>
+    <dialog class="article-dialog" id="article-dialog" aria-labelledby="article-dialog-title" aria-describedby="article-episode">
+      <div class="article-dialog-heading">
+        <div><h3 id="article-dialog-title">Newspaper articles</h3><p id="article-episode"></p></div>
+        <button type="button" id="article-close" autofocus>Close</button>
+      </div>
+      <article class="article-card" id="article-card" aria-labelledby="article-title"></article>
+      <nav class="article-navigation" id="article-navigation" aria-label="Article navigation" hidden>
+        <button type="button" id="article-prev" aria-controls="article-card">Previous</button>
+        <span id="article-position" role="status" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" id="article-next" aria-controls="article-card">Next</button>
+      </nav>
+    </dialog>
   </section>
   <details class="methods"><summary>What the dashboard includes</summary>
    <p>Episodes and target rows are independently reconstructed from the source observations; repeated newspaper accounts are not counted as new episodes. Unresolved candidates belong in review, not in these counts. This public view excludes provisional, rejected, and unresolved duplicate entries.</p>
-   <p>The dashboard loads a dated extract and a simplified episode table, not the underlying workbook, internal IDs or research notes. Table citations are selected from linked newspaper records. A representative citation favors a readable public link and the documented threat itself; it does not imply all other accounts were read. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence; published inventories and researcher-compiled records support outcome checks. “Not coded” does not mean no threat was reported.</p>
+   <p>The dashboard loads a dated extract, an episode table, and a newspaper citation catalog. Article cards distinguish issue dates, printed page numbers, and digital scan positions. Discovery credits identify Dot, Muse and Claude, or a separately logged direct review of a newspaper page. Newspapers and other historical records are the evidence. Published inventories and researcher-compiled records support outcome checks. “Not coded” marks an uncoded threat signal.</p>
    <p>County shading uses a fixed count legend so changes over time are visible. Both combines that shading with town markers. It omits the county-only squares, while still counting those episodes in the shading. In cumulative mode, each step includes all earlier years in the extract; the shading darkens when a count crosses a band. Some historically distinct jurisdictions cannot be placed responsibly on a modern map. They remain in the timeline and totals but may be absent from a map layer.</p>
    <p>Boundary and place geometry: <a href="https://www.census.gov/geographies/mapping-files/2024/geo/carto-boundary-file.html" rel="noreferrer">U.S. Census Bureau, 2024 Cartographic Boundary Files</a>.</p>
   </details>

@@ -6,7 +6,9 @@ The site uses a December 2026 snapshot of independently sourced research. It is 
 
 `data.json` contains only the counts and map geometry needed by the charts. The repository does not contain the underlying workbook or internal identifiers and research notes. Map locations are approximate. Geography: U.S. Census Bureau 2024 Cartographic Boundary Files.
 
-The public episode table adds year, jurisdiction, threat signals, people targeted, review status, and discovery credit. Search terms can span fields, and the table can be filtered by credit and newspaper. `episodes.json` includes recorded historical target names and representative public newspaper links but no internal case IDs, research notes, or private source material. Dot, Muse and Claude assisted discovery or compilation; direct primary-source review is labeled separately. Discovery credits are not historical sources, and multiple credits can apply to one episode.
+The public episode table adds event date, jurisdiction, threat signals, people targeted, review status, and discovery credit. Search terms can span fields, and the table can be filtered by credit and newspaper. `episodes.json` includes recorded historical target names and representative public newspaper links. Dot, Muse and Claude assisted discovery or compilation. Direct primary-source review is labeled separately, and multiple discovery credits can apply to one episode.
+
+`event_date` is an event date in `YYYY-MM-DD` format. Use `00` for an unknown month or day. The date is based on matched independent event records. Dates known only as a report date or a bound appear at the supported precision. The original numeric `year` still supports yearly aggregates.
 
 The newspaper chart counts each identified publication once per episode, across all linked newspaper citations, not just the one shown in the table.
 
@@ -16,6 +18,8 @@ The map defaults to Markers. The Both view overlays approximate town markers on 
 ## Newspaper article catalog
 
 [newspaper-articles.csv](newspaper-articles.csv) contains 871 newspaper citation records linked to 499 of the 508 public episodes. It combines the dashboard citations with additional newspaper references from the independent citation register and the mob-race and name reviews. Some links identify a newspaper page containing several items. Confirm the relevant item and its boundaries on the page before transcribing it. A citation marked `episode_match_questioned` or `issue_date_questioned` requires a source check.
+
+Select an episode’s article count to open its cards. Browse multiple citations with **Previous** and **Next** or the left and right arrow keys. The cards show the issue date and any available page and archive links.
 
 - Join `episode_id` to `episodes.json`. Keep each assigned ID with its episode as the dataset changes. Use a separate article record for each episode that the same item describes. Preserve `article_record_id` when updating an existing record.
 - `link` is the preferred access link. `source_link` points to a known newspaper scan, facsimile, or archival newspaper page. `alternate_links` lists other locations for the citation, separated by ` | `.

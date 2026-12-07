@@ -262,17 +262,169 @@ start();
 
 let publicRecords=[],recordPage=0;
 const recordCap=24;
+let articleIndex=new Map(),activeArticles=[],articlePosition=0,articleTrigger;
+const eventDate=record=>record.event_date||record.year+'-00-00';
+
+function articleRows(csv){
+ const rows=[];
+ let row=[],field='',quoted=false;
+ for(let i=0;i<csv.length;i++){
+   const char=csv[i];
+   if(quoted){
+     if(char!=='"')field+=char;
+     else if(csv[i+1]==='"'){field+='"';i++;}
+     else quoted=false;
+   }else if(char==='"'){
+     if(field)throw Error('Unexpected quote in the article catalog.');
+     quoted=true;
+   }else if(char===','){
+     row.push(field);field='';
+   }else if(char==='\n'||char==='\r'){
+     if(char==='\r'&&csv[i+1]==='\n')i++;
+     if(row.length||field)rows.push([...row,field]);
+     row=[];field='';
+   }else{
+     field+=char;
+   }
+ }
+ if(quoted)throw Error('Incomplete CSV field in the article catalog.');
+ if(row.length||field)rows.push([...row,field]);
+ const fields=rows.shift()?.map(value=>value.replace(/^\uFEFF/,''));
+ if(!fields?.includes('episode_id')||!fields.includes('publication')||!fields.includes('link')){
+   throw Error('The article catalog is missing its citation columns.');
+ }
+ return rows.map(values=>{
+   if(values.length!==fields.length)throw Error('An article citation has an unexpected number of fields.');
+   return Object.fromEntries(fields.map((name,i)=>[name,values[i]]));
+ });
+}
+
+async function loadArticleIndex(){
+ const response=await fetch('./newspaper-articles.csv',{credentials:'omit'});
+ if(!response.ok)throw Error('The article catalog could not be loaded.');
+ const index=new Map();
+ for(const article of articleRows(await response.text())){
+   if(!article.episode_id||!article.publication)continue;
+   if(!index.has(article.episode_id))index.set(article.episode_id,[]);
+   index.get(article.episode_id).push(article);
+ }
+ return index;
+}
+
+function articlesFor(record){
+ const articles=articleIndex.get(record.episode_id);
+ if(articles?.length)return articles;
+ if(!record.article)return [];
+ return [{
+   publication:record.publication||'Newspaper source',
+   publication_date:record.citation?.match(/\b\d{4}-\d{2}-\d{2}\b/)?.[0],
+   link:record.article
+ }];
+}
+
+function sourceLink(value,label){
+ if(!value)return;
+ let url;
+ try{url=new URL(value);}catch{return;}
+ if(url.protocol!=='https:'&&url.protocol!=='http:')return;
+ const link=el('a',label);
+ link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
+ return link;
+}
+
+function showArticleCard(){
+ const article=activeArticles[articlePosition],card=$('article-card');
+ const title=el('h4',article.article_title||article.publication);
+ title.id='article-title';
+ card.replaceChildren(title);
+ const metadata=el('dl');
+ const details=[
+   ['Publication',article.article_title?article.publication:''],
+   ['Issue date',article.publication_date],
+   ['Printed page',article.page_number],
+   ['Digital scan',article.page_sequence&&article.page_sequence!==article.page_number?article.page_sequence:''],
+ ];
+ for(const [name,value] of details){
+   if(!value)continue;
+   const row=el('div');row.append(el('dt',name),el('dd',value));metadata.append(row);
+ }
+ if(metadata.childElementCount)card.append(metadata);
+ const review={
+   episode_match_questioned:'Check whether this source describes the episode.',
+   issue_date_questioned:'The citation and archive give different issue dates.'
+ }[article.citation_status];
+ if(review){
+   const note=el('p',review);note.className='article-review';card.append(note);
+ }
+ const links=el('div');links.className='article-links';
+ const mainLink=sourceLink(article.link||article.source_link,'Open newspaper source');
+ if(mainLink){
+   mainLink.className='primary';links.append(mainLink);
+ }
+ if(article.link&&article.source_link!==article.link){
+   const archiveLink=sourceLink(article.source_link,'Open archive scan');
+   if(archiveLink)links.append(archiveLink);
+ }
+ const alternates=article.alternate_links?.split(' | ')||[];
+ alternates.forEach((value,i)=>{
+   const link=sourceLink(value,alternates.length===1?'Alternate copy':'Alternate copy '+(i+1));
+   if(link)links.append(link);
+ });
+ if(links.childElementCount)card.append(links);
+ if(article.transcript){
+   const transcript=el('p',article.transcript);transcript.className='article-transcript';
+   card.append(el('h5','Transcript'),transcript);
+ }
+ $('article-navigation').hidden=activeArticles.length<2;
+ $('article-prev').disabled=articlePosition===0;
+ $('article-next').disabled=articlePosition===activeArticles.length-1;
+ $('article-position').textContent=(articlePosition+1)+' of '+activeArticles.length;
+}
+
+function openArticleCards(record,articles,trigger){
+ activeArticles=articles;articlePosition=0;articleTrigger=trigger;
+ $('article-episode').textContent=[record.names.join('; '),record.area,eventDate(record)].filter(Boolean).join(' · ');
+ showArticleCard();
+ $('article-dialog').showModal();
+}
+
+function moveArticle(direction){
+ const next=articlePosition+direction;
+ if(next<0||next>=activeArticles.length)return;
+ const focused=document.activeElement;
+ articlePosition=next;
+ showArticleCard();
+ if(focused===$('article-prev')&&focused.disabled)$('article-next').focus();
+ if(focused===$('article-next')&&focused.disabled)$('article-prev').focus();
+ if(focused?.tagName==='A'&&!focused.isConnected)$('article-close').focus();
+}
+
+function episodeArticleCell(record){
+ const cell=el('td');
+ const articles=articlesFor(record);
+ if(!articles.length){cell.textContent='No article listed';return cell;}
+ const label=articles.length+(articles.length===1?' article':' articles');
+ const button=el('button',label);
+ button.className='episode-articles';button.type='button';
+ button.setAttribute('aria-haspopup','dialog');
+ button.setAttribute('aria-label',label+' for '+(record.names.join('; ')||record.area));
+ button.onclick=()=>openArticleCards(record,articles,button);
+ cell.append(button);
+ return cell;
+}
+
 function recordMatch(){
  const needle=$('record-query').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
  const by=$('record-discovery').value, paper=$('record-paper').value;
  const order=$('record-sort').value;
  const filtered=publicRecords.filter(r=>{
    if(by&&!r.discovery.includes(by)||paper&&!r.publications.includes(paper))return false;
-   const hay=[r.year,...r.names,r.area,...r.signals,r.status,...r.discovery,...r.publications].join(' ').toLowerCase();
+   const hay=[eventDate(r),...r.names,r.area,...r.signals,r.status,...r.discovery,...r.publications].join(' ').toLowerCase();
    return needle.every(w=>hay.includes(w));
  });
  const area=(a,b)=>a.area.localeCompare(b.area);
- return filtered.sort((a,b)=>order==='area'?area(a,b)||a.year-b.year:order==='desc'?b.year-a.year||area(a,b):a.year-b.year||area(a,b));
+ const date=(a,b)=>eventDate(a).localeCompare(eventDate(b));
+ return filtered.sort((a,b)=>order==='area'?area(a,b)||date(a,b):order==='desc'?date(b,a)||area(a,b):date(a,b)||area(a,b));
 }
 function drawRecords(){
  const rows=recordMatch(), total=rows.length, body=$('record-body');
@@ -280,15 +432,13 @@ function drawRecords(){
  const start=recordPage*recordCap;
  body.replaceChildren();
  for(const r of rows.slice(start,start+recordCap)){
-   const tr=el('tr'),head=el('th',String(r.year));head.scope='row';tr.append(head);
-   for(const v of [r.names.join('; '),r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; '),r.publication||'Not identified'])tr.append(el('td',v));
-   const source=el('td');
-   if(r.article){
-     const a=el('a','Open source');a.href=r.article;a.target='_blank';a.rel='noopener noreferrer';
-     a.setAttribute('aria-label','Open '+r.publication+' primary source for '+r.names.join('; '));
-     if(r.citation)a.title=r.citation;source.append(a);
-   }else{source.textContent='No public link';}
-   tr.append(source);body.append(tr);
+   const tr=el('tr'),head=el('th',eventDate(r));
+   head.scope='row';
+   tr.append(head,el('td',r.names.join('; ')),episodeArticleCell(r));
+   for(const v of [r.area,r.signals.join('; '),String(r.peopleTargeted),r.status,r.discovery.join('; '),r.publication||'Not identified']){
+     tr.append(el('td',v));
+   }
+   body.append(tr);
  }
  $('record-summary').textContent=total?'Showing '+num.format(start+1)+'–'+num.format(Math.min(start+recordCap,total))+' of '+num.format(total)+' episodes':'No episodes match those filters.';
  $('record-prev').disabled=recordPage===0;
@@ -317,10 +467,15 @@ function drawPapers(){
 }
 async function startRecords(){
  try{
-   const a=await fetch('./episodes.json',{credentials:'omit'});
+   const [a,catalog]=await Promise.all([
+     fetch('./episodes.json',{credentials:'omit'}),
+     loadArticleIndex().catch(()=>null)
+   ]);
    if(!a.ok)throw Error('The episode table could not be loaded. Try refreshing this page.');
    publicRecords=await a.json();
    if(!Array.isArray(publicRecords))throw Error('The episode table is not ready.');
+   if(catalog)articleIndex=catalog;
+   else $('article-catalog-status').hidden=false;
    const names=[...new Set(publicRecords.flatMap(r=>r.publications))].sort((a,b)=>a.localeCompare(b));
    for(const name of names){const opt=el('option',name);opt.value=name;$('record-paper').append(opt);}
    $('paper-limit').onchange=drawPapers;drawPapers();
@@ -328,6 +483,18 @@ async function startRecords(){
    for(const id of ['record-sort','record-discovery','record-paper'])$(id).onchange=()=>{recordPage=0;drawRecords();};
    $('record-prev').onclick=()=>{recordPage--;drawRecords();};
    $('record-next').onclick=()=>{recordPage++;drawRecords();};
+   const dialog=$('article-dialog');
+   $('article-close').onclick=()=>dialog.close();
+   $('article-prev').onclick=()=>moveArticle(-1);
+   $('article-next').onclick=()=>moveArticle(1);
+   dialog.addEventListener('close',()=>{if(articleTrigger?.isConnected)articleTrigger.focus();});
+   dialog.addEventListener('keydown',event=>{
+     if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+     if(event.key!=='ArrowLeft'&&event.key!=='ArrowRight')return;
+     if(activeArticles.length<2)return;
+     event.preventDefault();
+     moveArticle(event.key==='ArrowLeft'?-1:1);
+   });
    drawRecords();
  }catch(e){$('record-summary').textContent=e.message;}
 }
