@@ -1,6 +1,7 @@
 *.json
 !/data.json
 !/episodes.json
+!/newspaper-network/*.json
 *.jsonl
 *.csv
 *.tsv
