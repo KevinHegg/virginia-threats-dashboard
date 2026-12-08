@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Names in the Column</title>
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'">
+<style>
+@font-face{font-family:"League Gothic";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/league-gothic-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:400;font-style:italic;font-display:swap;src:url(fonts/old-standard-tt-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"Old Standard TT";font-weight:700;font-style:normal;font-display:swap;src:url(fonts/old-standard-tt-latin-700-normal.woff2) format("woff2")}
+/* Plan: one newspaper column of names is the whole front page. Condensed gothic for
+   headline decks and labels, Scotch-modern body as the papers used. The only colour is
+   the editor's blue pencil, which marks what the researcher found. */
+:root{
+  --paper:#e8e7e2; --sheet:#f3f2ee; --ink:#16181b; --soft:#565a61; --rule:#b9b8b1;
+  --pencil:#2443a8; --pencil-wash:#d5dcf3; --warn:#7a5a12;
+  --display:"League Gothic","Arial Narrow","Roboto Condensed",sans-serif;
+  --body:"Old Standard TT","Century Schoolbook","Georgia",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#101317; --sheet:#181c22; --ink:#dedbd1; --soft:#9a9da3; --rule:#3a3f48;
+  --pencil:#9db1ff; --pencil-wash:#232d52; --warn:#d6b25c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#101317; --sheet:#181c22; --ink:#dedbd1; --soft:#9a9da3; --rule:#3a3f48;
+  --pencil:#9db1ff; --pencil-wash:#232d52; --warn:#d6b25c; color-scheme:dark}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.5}
+a{color:var(--pencil)}
+button,input,select{font:inherit;color:inherit}
+button,a,input,select,label{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--pencil);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.label{font-family:var(--display);letter-spacing:.09em;text-transform:uppercase;font-size:.95rem;color:var(--soft)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* masthead */
+.mast{padding-top:28px}
+.mast .label{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:3px double var(--ink);padding-bottom:8px}
+.mast h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(3.2rem,13vw,7.5rem);line-height:.88;letter-spacing:.005em;margin:18px 0 12px;text-wrap:balance}
+.mast .dek{font-style:italic;font-size:1.2rem;max-width:36em;margin:0 0 10px;text-wrap:balance}
+.mast .caution{font-size:.95rem;color:var(--soft);max-width:44em;margin:0 0 18px}
+
+/* nav */
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+nav.tabs .wrap{display:flex;gap:4px;align-items:stretch}
+nav.tabs a{font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;font-size:1.15rem;text-decoration:none;color:var(--soft);padding:10px 14px 8px;border-bottom:4px solid transparent}
+nav.tabs a[aria-current="page"]{color:var(--ink);border-bottom-color:var(--pencil)}
+nav.tabs .wrap{overflow-x:auto}
+@media (max-width:560px){nav.tabs a{font-size:1.02rem;padding:10px 9px 8px;letter-spacing:.05em}}
+
+/* front page: a broadsheet set from the reports themselves */
+.tools{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;padding:18px 0 6px}
+.tools input[type=search]{flex:1 1 220px;min-width:0;background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:9px 12px}
+.tools select{background:var(--sheet);border:1px solid var(--rule);border-radius:2px;padding:9px 10px;max-width:100%}
+.tools label.chk,.net-ctl label.chk{display:flex;gap:7px;align-items:center;font-size:.95rem;color:var(--soft)}
+.strip{display:flex;align-items:flex-end;gap:2px;height:56px;margin:14px 0 2px;border-bottom:1px solid var(--ink)}
+.strip button{flex:1;min-width:0;background:none;border:0;padding:0;height:100%;display:flex;align-items:flex-end;cursor:pointer}
+.strip button i{display:block;width:100%;background:var(--ink);opacity:.82;min-height:1px}
+.strip button:hover i,.strip button:focus-visible i{background:var(--pencil);opacity:1}
+.strip-axis{display:flex;justify-content:space-between;font-family:var(--display);letter-spacing:.06em;color:var(--soft);font-size:.9rem}
+.count{margin:12px 0 0;color:var(--soft);font-size:.95rem}
+.sheet{columns:230px;column-gap:26px;column-rule:1px solid var(--rule);padding:14px 0 30px;border-top:3px double var(--ink);margin-top:12px}
+.dl{font-family:var(--display);font-size:1.7rem;line-height:1;letter-spacing:.04em;text-align:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:5px 0 3px;margin:0 0 10px;break-after:avoid;scroll-margin-top:60px}
+.story{break-inside:avoid;padding:0 0 12px;margin:0 0 12px;border-bottom:1px solid var(--rule)}
+.story .hl{display:block;font-weight:700;font-size:1.32rem;line-height:1.1;text-decoration:none;color:var(--ink);padding:3px 0;text-wrap:balance}
+.story .hl.unver{font-weight:400;font-style:italic}
+.story .hl:hover,.story .hl:focus-visible{color:var(--pencil)}
+.story .hl .blank{display:inline-block;width:5.5em;border-bottom:2px solid currentColor;height:.7em}
+.story .deck{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;color:var(--soft);margin:2px 0 6px}
+.ink{font-size:5px;line-height:6.4px;text-align:justify;hyphens:auto;color:var(--soft);max-height:168px;overflow:hidden;cursor:pointer;-webkit-user-select:none;user-select:none;word-break:break-word}
+.ink.long{-webkit-mask-image:linear-gradient(#000 75%,transparent);mask-image:linear-gradient(#000 75%,transparent)}
+.ink b{background:var(--pencil);color:var(--pencil);font-weight:400}
+.story:hover .ink{color:var(--ink)}
+.ink.unset{background:repeating-linear-gradient(var(--rule) 0 1px,transparent 1px 6.4px);cursor:pointer}
+.unset-note{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem;color:var(--soft);margin-top:5px}
+.legend{display:flex;gap:6px 22px;flex-wrap:wrap;color:var(--soft);font-size:.95rem;padding:0 0 50px}
+.legend .tick{display:inline-block;width:1.6em;height:.45em;background:var(--pencil);vertical-align:middle}
+@media (max-width:560px){.sheet{columns:2;column-gap:16px}.story .hl{font-size:1.12rem}.dl{font-size:1.4rem}}
+
+/* how far the story travelled */
+.wire-map{margin:22px 0 0;max-width:46rem}
+.wire-map h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.07em;font-size:1.15rem;margin:0 0 6px}
+.wire-map svg{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+svg .sea{fill:color-mix(in srgb,var(--ink) 5%,var(--sheet))}
+svg .near{fill:color-mix(in srgb,var(--ink) 13%,var(--sheet));stroke:var(--sheet);stroke-width:1.2;stroke-linejoin:round}
+.wire-map .cty{fill:var(--sheet);stroke:var(--rule);stroke-width:.8}
+.wire-map .wire{stroke:var(--pencil);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.1s ease-out backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.wire-map .stop{fill:var(--sheet);stroke:var(--pencil);stroke-width:2.6}
+.wire-map .origin{fill:var(--ink)}
+.wire-map text{font-family:var(--display);font-size:27px;letter-spacing:.03em;fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:6px;stroke-linejoin:round}
+.wire-map text.o{font-size:30px}
+.wire-map figcaption{font-size:.92rem;color:var(--soft);margin-top:6px}
+
+/* network */
+.net-top{padding:22px 0 6px;max-width:46rem}
+.net-top h2,.net-sec h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,7vw,3rem);line-height:1;margin:0 0 8px}
+.net-sec h2{font-size:1.9rem;margin-top:34px}
+.net-ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin:12px 0 8px}
+.net-ctl input[type=range]{flex:1 1 180px;min-width:0;accent-color:var(--pencil)}
+.net-ctl output{font-family:var(--display);font-size:2.2rem;line-height:1;min-width:4ch;font-variant-numeric:tabular-nums}
+.net-map{position:relative;border:1px solid var(--rule)}
+.net svg.base{display:block;width:100%;height:auto}
+.net svg.over{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+.net .cty{fill:var(--sheet);stroke:var(--rule);stroke-width:.7}
+.net .lk{fill:none;stroke:var(--pencil);stroke-linecap:round}
+.net .hub{fill:var(--pencil);fill-opacity:.2;stroke:var(--pencil);stroke-width:1.6;cursor:pointer}
+.net .hub.sel{fill-opacity:.45;stroke-width:2.6}
+.net .org{fill:var(--ink)}
+.net .pulse{fill:var(--pencil);stroke:var(--sheet);stroke-width:1.5}
+.net text{font-family:var(--display);font-size:24px;letter-spacing:.03em;fill:var(--ink);paint-order:stroke;stroke:var(--sheet);stroke-width:6px;stroke-linejoin:round;pointer-events:none}
+.net-say{min-height:3em;margin:10px 0 0;max-width:46rem}
+.towns{list-style:none;margin:12px 0 0;padding:0;max-width:34rem}
+.towns button{display:grid;grid-template-columns:minmax(0,8.5rem) minmax(0,1fr) 5.5rem;gap:8px;align-items:center;width:100%;background:none;border:0;border-bottom:1px solid var(--rule);padding:7px 0;text-align:left;cursor:pointer;font-size:1rem}
+.towns button[aria-pressed="true"] span:first-child{color:var(--pencil);font-weight:700}
+.towns .bar{height:.7em;background:var(--pencil);opacity:.75;min-width:2px}
+.towns .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft);font-size:.9rem}
+.reprints{list-style:none;margin:10px 0 50px;padding:0;max-width:46rem}
+.reprints li{border-bottom:1px solid var(--rule);padding:9px 0}
+.reprints small{display:block;color:var(--soft);font-size:.9rem}
+
+.chan{position:relative;overflow:hidden;background:var(--sheet);border:1px solid var(--rule);height:24px;flex:none;-webkit-text-size-adjust:none;text-size-adjust:none}
+.chan.top{border-bottom:0}
+.chan.bot{border-top:0}
+.chan .tk{position:absolute;left:0;top:0;height:24px;white-space:nowrap;font-size:12px;line-height:24px;letter-spacing:.03em;padding:0 9px;color:var(--ink);text-decoration:none;will-change:transform;-webkit-text-size-adjust:none;text-size-adjust:none}
+.chan .tk::before{content:"";position:absolute;left:0;top:6px;bottom:6px;border-left:1px solid var(--pencil);opacity:.55}
+.chan .tk:hover{color:var(--pencil)}
+.chan .tk.un{font-style:italic;color:var(--soft)}
+.chan .hint{position:absolute;top:0;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 10px;color:var(--soft);font-size:12px;line-height:1;font-style:italic;white-space:nowrap;overflow:hidden}
+.net .ring{fill:none;stroke:var(--ink);stroke-width:1.6}
+.net.full{position:fixed;top:0;left:0;right:0;bottom:0;z-index:30;background:var(--paper);margin:0;overflow:hidden;--pad:4px}
+.net.full .net-in{position:absolute;top:0;left:0;width:100%;height:100%;padding:var(--pad) 4px 4px;display:flex;flex-direction:column}
+.net.full .net-map{flex:1 1 0;min-height:0}
+.net.full svg.base{height:100%}
+.net.full .net-ctl{position:absolute;z-index:2;left:14px;top:calc(var(--pad) + 32px);width:min(40%,300px);margin:0;gap:6px 10px}
+.net.full .net-ctl input[type=range]{flex:1 1 100%;order:5}
+.net.full .net-ctl output{font-size:2.6rem}
+.net.full.turn .net-in{transform-origin:0 0;transform:rotate(90deg) translateY(-100%)}
+
+/* scissors marks */
+.col u.cut{text-decoration:underline dotted var(--soft);text-decoration-thickness:2px;text-underline-offset:4px}
+.scissors{border-left:3px solid var(--pencil);padding:2px 0 2px 10px;margin:0 0 8px;font-size:.95rem}
+.key u{text-decoration:underline dotted var(--soft);text-decoration-thickness:2px;text-underline-offset:3px;color:var(--ink)}
+
+/* person */
+.back{display:inline-block;margin:18px 0 6px;font-family:var(--display);text-transform:uppercase;letter-spacing:.08em;text-decoration:none}
+.person h2{font-weight:400;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.02;margin:6px 0 8px;text-wrap:balance}
+.person .aka{font-style:italic;color:var(--soft);margin:0 0 10px}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px;padding:0;list-style:none}
+.chip{font-family:var(--display);letter-spacing:.07em;text-transform:uppercase;font-size:.9rem;border:1px solid var(--rule);padding:3px 9px 2px;border-radius:2px;background:var(--sheet)}
+.chip.ok{border-color:var(--pencil);color:var(--pencil)}
+.chip.warn{border-color:var(--warn);color:var(--warn)}
+.also{margin:10px 0 0;font-size:1rem}
+.thread{list-style:none;margin:26px 0 0;padding:0 0 0 26px;border-left:2px solid var(--ink);max-width:46rem}
+.thread>li{position:relative;padding:0 0 30px}
+.thread>li::before{content:"";position:absolute;left:-34px;top:.42em;width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--ink)}
+.thread>li.event::before{background:var(--ink)}
+.thread>li.todo::before{border-style:dashed;border-color:var(--soft)}
+.thread>li.todo{color:var(--soft)}
+.when{font-family:var(--display);letter-spacing:.07em;text-transform:uppercase;font-size:1.05rem}
+.when b{font-weight:400;color:var(--pencil);margin-left:8px}
+.thread h3{font-weight:700;font-size:1.3rem;line-height:1.2;margin:2px 0 4px}
+.thread h3 span{font-weight:400;color:var(--soft);font-size:1rem}
+.status{font-size:.9rem;color:var(--soft);margin:0 0 8px}
+.status.mr{color:var(--warn)}
+.col{background:var(--sheet);border:1px solid var(--rule);padding:16px 18px 6px;margin:8px 0 10px}
+.col .hd{font-weight:700;text-align:center;text-transform:uppercase;letter-spacing:.04em;margin:0 0 8px;font-size:1rem}
+.col p{margin:0 0 10px;text-align:left;hyphens:auto}
+.col.clamp{max-height:15.5em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent)}
+mark{background:none;color:inherit;box-shadow:0 2px 0 var(--pencil);padding:0 1px}
+.col .th{font-style:normal;background:var(--pencil-wash);-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 0}
+.col .th b{color:var(--pencil);font-weight:700}
+.key{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.88rem;color:var(--soft);margin:0 0 6px}
+.key .th{background:var(--pencil-wash);padding:0 4px;color:var(--ink)}
+.key mark{color:var(--ink)}
+.btn{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:.95rem;background:none;border:1px solid var(--ink);border-radius:2px;padding:6px 12px 5px;cursor:pointer}
+.btn:hover{border-color:var(--pencil);color:var(--pencil)}
+.acts{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:6px 0 0;font-size:1rem}
+figure.clip{margin:10px 0 0}
+figure.clip img{display:block;max-width:100%;height:auto;border:1px solid var(--rule);background:#fff}
+figure.clip figcaption{font-size:.85rem;color:var(--soft);margin-top:4px}
+
+/* language */
+.lang-top{padding:22px 0 4px;max-width:46rem}
+.lang-top h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,7vw,3rem);line-height:1;margin:0 0 8px}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.presets button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.sorts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin:12px 0 4px}
+.sorts select{background:var(--sheet);border:1px solid var(--rule);padding:6px 8px;border-radius:2px}
+.colloc{color:var(--soft);font-size:1rem;margin:6px 0 0}
+.colloc b{color:var(--ink);font-weight:400}
+.kwic{margin:14px 0 50px;border-top:1px solid var(--ink)}
+.kw{display:grid;grid-template-columns:3.2rem minmax(0,1fr) minmax(0,1.15fr);align-items:baseline;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--rule);padding:7px 0;cursor:pointer;font-size:1.02rem}
+.kw:hover{background:var(--sheet)}
+.kw .y{font-family:var(--display);color:var(--soft);letter-spacing:.05em}
+.kw .l{display:flex;justify-content:flex-end;overflow:hidden;white-space:pre;color:var(--soft);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%)}
+.kw .r{overflow:hidden;white-space:pre;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}
+.kw .r b{color:var(--pencil);font-weight:700}
+.kw .src{grid-column:2/4;font-size:.82rem;color:var(--soft);font-family:var(--display);letter-spacing:.06em;text-transform:uppercase}
+@media (min-width:800px){.kw{grid-template-columns:3.2rem minmax(0,1fr) minmax(0,1.15fr) 15rem}.kw .src{grid-column:auto;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-left:12px}}
+
+.seg{display:flex;flex-wrap:wrap;gap:0;margin:18px 0 0;border:1px solid var(--ink);border-radius:2px;width:max-content;max-width:100%}
+.seg button{font-family:var(--display);letter-spacing:.08em;text-transform:uppercase;font-size:1rem;background:none;border:0;border-right:1px solid var(--ink);padding:7px 14px 6px;cursor:pointer}
+.seg button:last-child{border-right:0}
+@media (max-width:560px){.seg{width:100%}.seg button{flex:1;font-size:.9rem;letter-spacing:.04em;padding:8px 6px 7px;white-space:nowrap}}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.ledger{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:0 30px;margin:18px 0 20px;border-top:3px double var(--ink)}
+.ledger section{padding:14px 0 18px;border-bottom:1px solid var(--rule)}
+.ledger h3{font-family:var(--display);font-weight:400;text-transform:uppercase;letter-spacing:.06em;font-size:1.5rem;margin:0 0 2px;line-height:1}
+.ledger .big{font-family:var(--display);font-size:3.6rem;line-height:1;margin:8px 0 2px}
+.ledger p{margin:0 0 10px;font-size:1rem}
+.bars{list-style:none;margin:8px 0 0;padding:0}
+.bars li{margin:0 0 5px}
+.bars button{display:grid;grid-template-columns:minmax(0,9.5rem) minmax(0,1fr) 2.2rem;gap:8px;align-items:center;width:100%;background:none;border:0;padding:3px 0;text-align:left;cursor:pointer;font-size:1rem}
+.bars button:hover span:first-child{color:var(--pencil)}
+.bars .bar{height:.7em;background:var(--ink);opacity:.8;min-width:2px}
+.bars .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--soft)}
+.bars.anon span:first-child{font-style:italic}
+.who{list-style:none;margin:6px 0 0;padding:0;font-size:.98rem;columns:2;column-gap:16px}
+.who li{break-inside:avoid;margin:0 0 3px}
+.who small{font-family:var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--soft);font-size:.8rem}
+.method{color:var(--soft);font-size:.92rem;max-width:44rem;margin:0 0 50px}
+.matrix-wrap{overflow-x:auto;margin:16px 0 10px;border-top:3px double var(--ink)}
+table.matrix{border-collapse:collapse;width:100%;min-width:430px;font-variant-numeric:tabular-nums}
+.matrix th,.matrix td{border-bottom:1px solid var(--rule);padding:0;text-align:center;font-weight:400}
+.matrix thead th{font-family:var(--display);letter-spacing:.06em;color:var(--soft);padding:8px 2px 4px;font-size:.95rem}
+.matrix thead th small{display:block;font-size:.72rem}
+.matrix tbody th{text-align:left}
+.matrix tbody th button{background:none;border:0;padding:9px 8px 9px 0;text-align:left;cursor:pointer;font-size:1rem;text-decoration:underline;text-decoration-color:var(--pencil);text-underline-offset:3px}
+.matrix td span{display:block;padding:9px 2px;font-size:.92rem}
+.matrix td.none span{color:var(--soft)}
+
+/* about */
+.about{max-width:40rem;padding:22px 0 60px}
+.about h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:2rem;margin:26px 0 6px;line-height:1}
+.about table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin:8px 0}
+.about td{border-bottom:1px solid var(--rule);padding:6px 0}
+.about td:last-child{text-align:right}
+footer{border-top:3px double var(--ink);padding:14px 0 30px;color:var(--soft);font-size:.9rem}
+.loading{padding:40px 0;color:var(--soft)}
+</style>
+</head>
+<body>
+<header class="mast wrap">
+  <div class="label"><span>Virginia</span><span id="mast-range">1868 to 1951</span><a href="../" style="color:inherit">Virginia Threats Over Time</a></div>
+  <h1>Names in the Column</h1>
+  <p class="dek" id="dek">People threatened with lynching in Virginia, and what the newspapers printed about them.</p>
+  <p class="caution">The papers printed accusations as fact and used the racist language of their day. Nothing quoted here establishes anyone's guilt. Records were compiled with AI assistance and need checking against the cited pages.</p>
+</header>
+<nav class="tabs" aria-label="Views"><div class="wrap">
+  <a href="#names" data-tab="names">Names</a>
+  <a href="#network" data-tab="network">Network</a>
+  <a href="#language" data-tab="language">Language</a>
+  <a href="#about" data-tab="about">About</a>
+</div></nav>
+
+<main class="wrap" id="main"><p class="loading">Loading the register…</p></main>
+
+<footer class="wrap">Built from the <a href="../">Virginia Threats Over Time</a> research data. Scanned pages are held by the Library of Congress, Virginia Chronicle and other public archives.</footer>
+
+<script>
+(function(){
+"use strict";
+var D, PEOPLE=[], BYID={}, main=document.getElementById('main'), wallScroll=0, state={q:'',onlyT:false,kw:'lynch',sort:'date',focusArt:null,range:'1868-1889',lang:'themes'};
+var MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function reEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function fmtDate(d){if(!d)return'';var p=d.split('-'),y=p[0],m=+p[1],dd=+p[2];if(!m)return y;if(!dd)return MONTHS[m-1]+' '+y;return MONTHS[m-1]+' '+dd+', '+y}
+function full(d){return d&&d.indexOf('-00')<0&&/^\d{4}-\d\d-\d\d$/.test(d)}
+function dayDiff(a,b){return Math.round((Date.parse(b+'T00:00:00Z')-Date.parse(a+'T00:00:00Z'))/864e5)}
+function host(u){var m=/^https?:\/\/(?:www\.)?([^\/]+)/.exec(u||'');if(!m)return'';var h=m[1];
+  if(/loc\.gov$/.test(h))return'the Library of Congress';if(/virginiachronicle/.test(h))return'Virginia Chronicle';
+  if(/historicnewspapers\.sc\.edu/.test(h))return'South Carolina Historical Newspapers';if(/sites\.lib\.jmu\.edu/.test(h))return'JMU Libraries';
+  if(/books\.google/.test(h))return'Google Books';return h}
+function plural(n,s,p){return n+' '+(n===1?s:(p||s+'s'))}
+
+fetch('data.json').then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){D=d;prep();route()})
+ .catch(function(){main.innerHTML='<p class="loading">The data file did not load. Check that data.json sits beside this page, then reload.</p>'});
+
+function prep(){
+  D.episodes.forEach(function(e){
+    var num=e.id.replace(/\D+/g,'');
+    e.hasT=e.arts.some(function(i){return D.articles[i].t});
+    e.people.forEach(function(p,i){p.id='p-'+num+'-'+i;p.ep=e;PEOPLE.push(p);BYID[p.id]=p});
+  });
+  var nT=D.articles.filter(function(a){return a.t}).length;
+  D.nT=nT;
+  document.getElementById('dek').textContent=PEOPLE.length+' people threatened with lynching in Virginia between '+D.range[0]+' and '+D.range[1]+', and the '+D.articles.length+' newspaper reports that recorded it. Each column below is set from the reports themselves.';
+  document.getElementById('mast-range').textContent=D.range[0]+' to '+D.range[1];
+}
+
+/* ---------- routing ---------- */
+window.addEventListener('hashchange',route);
+function route(){
+  if(!D)return;
+  if(NET.raf){cancelAnimationFrame(NET.raf);NET.raf=0}
+  if(NET.unfull)NET.unfull();NET.fit=null;document.body.style.overflow='';
+  var h=(location.hash||'#names').slice(1),tab=h;
+  if(BYID[h]){tab='names';person(BYID[h])}
+  else if(h==='network')network();
+  else if(h==='language')language();
+  else if(h==='about')about();
+  else{tab='names';names()}
+  document.querySelectorAll('nav.tabs a').forEach(function(a){if(a.dataset.tab===tab)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+
+/* ---------- front page ---------- */
+var RANGES=[['1868-1889','1868 to 1889, the most transcribed years'],['1890-1899','The 1890s'],['1900-1909','The 1900s'],['1910-1919','The 1910s'],['1920-1951','1920 to 1951'],['1868-1951','All years']];
+function rng(){var p=state.range.split('-');return[+p[0],+p[1]]}
+function names(){
+  main.innerHTML=
+   '<div class="tools"><select id="range" aria-label="Years shown">'+RANGES.map(function(r){return'<option value="'+r[0]+'">'+r[1]+'</option>'}).join('')+'</select>'+
+   '<input type="search" id="q" placeholder="Find a name or a county, any year" aria-label="Find a name or a county in any year" value="'+esc(state.q)+'">'+
+   '<label class="chk"><input type="checkbox" id="onlyT"'+(state.onlyT?' checked':'')+'> Only stories with a transcribed report</label></div>'+
+   '<div class="strip" id="strip" aria-label="People threatened, by year. Choose a year to jump to it."></div>'+
+   '<div class="strip-axis"><span id="ax0"></span><span>People threatened each year</span><span id="ax1"></span></div>'+
+   '<p class="count" id="count" aria-live="polite"></p><div class="sheet" id="wall"></div>'+
+   '<div class="legend"><span><b>Bold</b>: the papers\' naming has been checked</span><span><i>Italic</i>: name not yet verified</span><span>A blank rule: the papers gave no name</span><span>Small print: the reports, as printed</span><span><i class="tick"></i> where the name falls in the column</span><span>Empty lines: report cited, type not yet set</span></div>';
+  document.getElementById('range').value=state.range;
+  document.getElementById('range').addEventListener('change',function(e){state.range=e.target.value;drawWall()});
+  document.getElementById('q').addEventListener('input',function(e){state.q=e.target.value;drawWall()});
+  document.getElementById('onlyT').addEventListener('change',function(e){state.onlyT=e.target.checked;drawWall()});
+  document.getElementById('strip').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=document.getElementById('y'+b.dataset.y);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
+  document.getElementById('wall').addEventListener('click',function(e){var k=e.target.closest('.ink');if(k){wallScroll=window.scrollY;location.hash=k.dataset.p}});
+  drawWall();
+  if(wallScroll){window.scrollTo(0,wallScroll);wallScroll=0}
+}
+function inkFor(e){
+  var txt='',n=0,terms=[];
+  e.people.forEach(function(p){terms=terms.concat(nameTerms(p))});
+  e.arts.forEach(function(i){var a=D.articles[i];if(a.t){txt+=(txt?' ¶ ':'')+a.t.replace(/\s+/g,' ');n++}});
+  if(!txt){var h=Math.min(96,Math.max(26,e.arts.length*26));
+    return'<div class="ink unset" data-p="'+e.people[0].id+'" style="height:'+h+'px"></div><div class="unset-note">Type not yet set</div>'}
+  var long=txt.length>1500,body=esc(txt.slice(0,2600));
+  if(terms.length)body=body.replace(new RegExp('('+terms.map(function(t){return reEsc(esc(t))}).join('|')+')','gi'),'<b>$1</b>');
+  return'<div class="ink'+(long?' long':'')+'" data-p="'+e.people[0].id+'" aria-hidden="true">'+body+'</div>'+(n<e.arts.length?'<div class="unset-note">'+plural(e.arts.length-n,'more report')+' not yet set</div>':'');
+}
+function drawWall(){
+  var q=state.q.trim().toLowerCase(),r=q?D.range:rng(),html='',cur=null,shownP=0,shownE=0,years={},maxY=0,y;
+  D.episodes.forEach(function(e){
+    if(e.y<r[0]||e.y>r[1])return;
+    if(state.onlyT&&!e.hasT)return;
+    if(q&&(e.people.map(function(p){return p.n+' '+p.alt.join(' ')}).join(' ')+' '+e.area+' '+e.y).toLowerCase().indexOf(q)<0)return;
+    if(e.y!==cur){cur=e.y;html+='<div class="dl" id="y'+e.y+'">'+e.y+'</div>'}
+    shownE++;shownP+=e.people.length;years[e.y]=(years[e.y]||0)+e.people.length;
+    html+='<article class="story">'+e.people.map(function(p){
+      return'<a class="hl'+(e.ver?'':' unver')+'" href="#'+p.id+'"'+(p.n?'':' aria-label="Name not recorded, '+esc(e.area)+', '+e.y+'"')+'>'+(p.n?esc(p.n):'<span class="blank"></span>')+'</a>'}).join('')+
+      '<div class="deck">'+esc(e.area)+' · '+plural(e.arts.length,'report')+(e.people.some(function(p){return!p.n})?' · name not recorded':'')+'</div>'+inkFor(e)+'</article>';
+  });
+  document.getElementById('wall').innerHTML=shownE?html:'<p class="loading">No one matches. Try a surname or a county, or clear the box.</p>';
+  for(y in years)maxY=Math.max(maxY,years[y]);
+  var strip='';
+  for(y=r[0];y<=r[1];y++){var n=years[y]||0;strip+='<button type="button" data-y="'+y+'" title="'+y+': '+plural(n,'person','people')+'" aria-label="'+y+', '+plural(n,'person','people')+'"><i style="height:'+(n?Math.max(6,Math.round(n/maxY*100)):0)+'%"></i></button>'}
+  document.getElementById('strip').innerHTML=strip;
+  document.getElementById('ax0').textContent=r[0];document.getElementById('ax1').textContent=r[1];
+  document.getElementById('count').textContent=(q?'Searching every year. ':'')+plural(shownP,'person','people')+' in '+plural(shownE,'story','stories')+', of '+PEOPLE.length+' people in the register.';
+}
+
+/* ---------- person ---------- */
+function wtoks(s){var re=/[A-Za-z]+(?:(?:&#39;|['’])[A-Za-z]+)?/g,m,out=[];while((m=re.exec(s)))out.push({w:m[0].toLowerCase().replace(/&#39;|’/g,"'"),s:m.index,e:m.index+m[0].length});return out}
+function grams(a){if(!a._g){var w=wtoks(a.t).map(function(x){return x.w}),g={},i;for(i=0;i+5<=w.length;i++)g[w.slice(i,i+5).join(' ')]=1;a._g=g}return a._g}
+function covered(text,G){var w=wtoks(text),cov=[],i,j,n=0;for(i=0;i+5<=w.length;i++)if(G[w[i].w+' '+w[i+1].w+' '+w[i+2].w+' '+w[i+3].w+' '+w[i+4].w])for(j=i;j<i+5;j++)cov[j]=1;for(i=0;i<w.length;i++)if(cov[i])n++;return{w:w,cov:cov,n:n}}
+function markCut(h,G){var c=covered(h,G),out='',pos=0,i=0;
+  while(i<c.w.length){if(!c.cov[i]){i++;continue}var j=i;while(j+1<c.w.length&&c.cov[j+1])j++;
+    out+=h.slice(pos,c.w[i].s)+'\u0001'+h.slice(c.w[i].s,c.w[j].e)+'\u0002';pos=c.w[j].e;i=j+1}
+  return out+h.slice(pos)}
+function reuse(a,e){var best=null;
+  e.arts.forEach(function(i){var b=D.articles[i];if(b===a||!b.t||b.date>a.date)return;var c=covered(a.t,grams(b));
+    if(c.n>=12&&c.n/c.w.length>=0.15&&(!best||c.n>best.n))best={src:b,n:c.n,total:c.w.length,same:b.date===a.date}});
+  return best}
+var PAPERWORD='(?:Gazette|Dispatch|Enquirer|Whig|News|Herald|Times|Virginian|Spectator|Register|Index|Journal|Sun|Star|Republican|Democrat|Landmark|Advance)';
+function credit(t){var m=new RegExp('[—–-]\\s?([A-Z][A-Za-z .]*?'+PAPERWORD+')\\.?\\s*$','m').exec(t)||new RegExp('\\b(?:[Tt]he )?([A-Z][a-z]+ (?:[A-Z][a-z]+ )?'+PAPERWORD+'),? (?:of [a-z]+ )?(?:says|states|learns|reports)').exec(t);return m?m[1].replace(/\s+/g,' '):''}
+function paras(t,terms,G){
+  var parts=t.split(/\n\s*\n/),out='',re=terms.length?new RegExp('('+terms.map(reEsc).join('|')+')','gi'):null;
+  parts.forEach(function(p,i){
+    var h=esc(p.replace(/\s*\n\s*/g,' '));
+    if(G)h=markCut(h,G);
+    h=threat(h);
+    if(re)h=h.replace(re,'<mark>$1</mark>');
+    h=h.replace(/\u0001/g,'<u class="cut">').replace(/\u0002/g,'</u>');
+    var head=i===0&&parts.length>1&&p.length<90&&p===p.toUpperCase();
+    out+=head?'<p class="hd">'+h+'</p>':'<p>'+h+'</p>';
+  });
+  return out;
+}
+var ABBR=/(?:\b(?:Mr|Mrs|Messrs|Dr|Rev|Gov|Capt|Col|Gen|Maj|Lieut|Sergt|Wm|Jas|Geo|Chas|Jno|Thos|Va|Co|St|No|inst|ult|prox|H)|\b[A-Z])\.$/;
+function sentences(t){var out=[],start=0,re=/[.!?]+["”’)]*\s+(?=["“‘(]?[A-Z])/g,m;
+  while((m=re.exec(t))){var end=m.index+m[0].length,head=t.slice(start,m.index+1);if(ABBR.test(head))continue;out.push(t.slice(start,end));start=end}
+  if(start<t.length)out.push(t.slice(start));return out}
+function threat(h){return sentences(h).map(function(x){return/\blynch/i.test(x)?'<em class="th">'+x.replace(/\b(lynch[\w-]*)/gi,'<b>$1</b>').replace(/\s+$/,'')+'</em> ':x}).join('')}
+function nameTerms(p){
+  var t=[];[p.n].concat(p.alt).forEach(function(n){if(!n)return;t.push(n);var w=n.replace(/[.,]/g,'').split(/\s+/),s=w[w.length-1];if(s&&s.length>3)t.push(s)});
+  t.sort(function(a,b){return b.length-a.length});
+  return t.filter(function(x,i){return t.indexOf(x)===i});
+}
+function baseMap(){var m=D.map;return'<rect class="sea" x="-50" y="-50" width="1015" height="525"></rect>'+(m.near?'<path class="near" d="'+m.near.join(' ')+'"></path>':'')+'<path class="cty" d="'+m.paths.map(function(p){return p+'Z'}).join(' ')+'"></path>'}
+function wireMap(e){
+  if(!e.xy||!D.map)return'';
+  var seen={},stops=[],far=[];
+  e.arts.forEach(function(i){var a=D.articles[i];
+    if(a.pl&&D.places[a.pl]){if(!seen[a.pl]){seen[a.pl]={p:D.places[a.pl],d:a.date};stops.push(seen[a.pl])}}
+    else if(a.far&&far.indexOf(a.far)<0)far.push(a.far)});
+  if(!stops.length)return'';
+  var ox=e.xy[0],oy=e.xy[1],g='',labels='',cap=[],placed=[[ox,oy+34]];
+  stops.forEach(function(s,k){
+    var x=s.p.xy[0],y=s.p.xy[1],same=Math.abs(x-ox)<10&&Math.abs(y-oy)<10,days='';
+    if(full(e.date)&&full(s.d)){var n=dayDiff(e.date,s.d);days=n===0?'same day':n>0?plural(n,'day')+' later':''}
+    cap.push(esc(s.p.n)+(days?' ('+days+')':''));
+    if(!same)g+='<line class="wire" pathLength="1" x1="'+ox+'" y1="'+oy+'" x2="'+x+'" y2="'+y+'" style="animation-delay:'+(0.4+k*0.7).toFixed(1)+'s"></line>';
+    g+='<circle class="stop" cx="'+x+'" cy="'+y+'" r="'+(same?15:8)+'"'+(same?' style="fill:none"':'')+'></circle>';
+    if(same)return;
+    var ly=y-15;placed.forEach(function(q){if(Math.abs(q[0]-x)<110&&Math.abs(q[1]-ly)<26)ly=y+34});placed.push([x,ly]);
+    var anchor=x>810?'end':x<110?'start':'middle';
+    labels+='<text x="'+x+'" y="'+ly+'" text-anchor="'+anchor+'">'+esc(s.p.n)+'</text>';
+  });
+  var oa=ox>810?'end':ox<110?'start':'middle';
+  return'<figure class="wire-map"><h3>How far the story travelled</h3><svg viewBox="'+D.map.vb+'" role="img" aria-label="Map of Virginia. The threat was reported at '+esc(e.area)+' and printed in '+stops.map(function(s){return esc(s.p.n)}).join(', ')+'.">'+baseMap()+g+
+    '<circle class="origin" cx="'+ox+'" cy="'+oy+'" r="9"></circle>'+labels+'<text class="o" x="'+ox+'" y="'+(oy+36)+'" text-anchor="'+oa+'">'+esc(e.area)+'</text></svg>'+
+    '<figcaption>Printed in '+cap.join(', ')+'.'+(far.length?' Also printed beyond Virginia: '+far.map(esc).join(', ')+'.':'')+' Lines join the place of the threat to each paper\'s home town. They show distance, not the route the news took.</figcaption></figure>';
+}
+function person(p){
+  var e=p.ep,terms=nameTerms(p),h='';
+  h+='<a class="back" href="#names">← Front page</a><article class="person">';
+  h+='<div class="label">'+esc(e.area)+' · '+esc(fmtDate(e.date))+'</div>';
+  h+='<h2>'+(p.n?esc(p.n):'Name not recorded')+'</h2>';
+  if(p.alt.length)h+='<p class="aka">Also printed as '+p.alt.map(esc).join(', ')+'</p>';
+  if(!p.n)h+='<p class="aka">The papers reported the threat without giving this person a name.</p>';
+  h+='<ul class="facts">'+e.sig.filter(function(s){return s!=='Not coded'}).map(function(s){return'<li class="chip">'+esc(s)+'</li>'}).join('')+
+     '<li class="chip '+(e.ver?'ok':'warn')+'">'+(e.ver?'Name checked against the page':'Name not yet verified')+'</li></ul>';
+  var others=e.people.filter(function(o){return o!==p});
+  if(others.length)h+='<p class="also">Threatened in the same episode: '+others.map(function(o){return'<a href="#'+o.id+'">'+(o.n?esc(o.n):'a person the papers did not name')+'</a>'}).join(', ')+'.</p>';
+  if(p.n){var same=PEOPLE.filter(function(o){return o!==p&&o.n===p.n&&o.ep!==e});
+    if(same.length)h+='<p class="also">The same name appears in '+plural(same.length,'other episode')+': '+same.map(function(o){return'<a href="#'+o.id+'">'+esc(o.ep.area)+', '+o.ep.y+'</a>'}).join('; ')+'. These may or may not be the same person.</p>'}
+
+  h+=wireMap(e);
+  h+='<ol class="thread">';
+  h+='<li class="event"><div class="when">'+esc(fmtDate(e.date))+'</div><h3>The threat <span>as dated in the research register</span></h3></li>';
+  e.arts.forEach(function(i){
+    var a=D.articles[i],rel='';
+    if(full(e.date)&&full(a.date)){var n=dayDiff(e.date,a.date);rel=n===0?'same day':n>0?plural(n,'day')+' later':plural(-n,'day')+' before the recorded date'}
+    h+='<li id="'+a.id+'"><div class="when">'+esc(fmtDate(a.date))+(rel?'<b>'+rel+'</b>':'')+'</div>';
+    h+='<h3>'+esc(a.pub)+(a.page?' <span>page '+esc(a.page)+'</span>':'')+'</h3>';
+    if(a.flag)h+='<p class="status"><span class="chip warn">'+(a.flag==='issue_date_questioned'?'Issue date questioned':'Match to this episode questioned')+'</span></p>';
+    if(a.t){
+      var long=a.t.length>900;
+      h+=a.m?'<p class="status mr">Machine-read from the clipping and not yet proofed. Expect misread letters.</p>':'<p class="status">Transcription. Compare with the scanned page before quoting.</p>';
+      var ru=reuse(a,e),cr=credit(a.t);
+      if(ru)h+='<p class="scissors">Scissors and paste: '+Math.round(ru.n/ru.total*100)+'% of this report\'s wording '+(ru.same?'also appears in':'had already appeared in')+' the <a href="#'+p.id+'" data-jump="'+ru.src.id+'">'+esc(ru.src.pub)+' of '+esc(fmtDate(ru.src.date))+'</a>.'+(cr?' It names its source as the '+esc(cr)+'.':'')+'</p>';
+      else if(cr)h+='<p class="scissors">This report names its source as the '+esc(cr)+'.</p>';
+      h+='<p class="key">'+(/\blynch/i.test(a.t)?'<span><span class="th">Shaded</span> the sentence that speaks of lynching</span>':'')+(terms.length?'<span><mark>Underlined</mark> the name</span>':'')+(ru?'<span><u>Dotted</u> wording carried from the other paper</span>':'')+'</p>';
+      h+='<div class="col'+(long?' clamp':'')+'">'+paras(a.t,terms,ru?grams(ru.src):null)+'</div>';
+      if(long)h+='<button type="button" class="btn" data-more>Read the full report</button>';
+    }else h+='<p class="status">Transcript queued. The scanned page is linked below.</p>';
+    a.clips.forEach(function(c,k){h+='<figure class="clip"><img loading="lazy" src="'+esc(c.f)+'"'+(c.w?' width="'+c.w+'" height="'+c.h+'"':'')+' alt=""Newspaper clipping: '+esc(a.pub)+', '+esc(fmtDate(a.date))+(a.clips.length>1?', part '+(k+1):'')+'"><figcaption>Clipping from the scanned page'+(a.clips.length>1?', part '+(k+1)+' of '+a.clips.length:'')+'</figcaption></figure>'});
+    h+='<p class="acts"><a href="'+esc(a.link)+'" target="_blank" rel="noopener">Open the page at '+esc(host(a.link))+'</a>'+
+       a.alts.map(function(u){return'<a href="'+esc(u)+'" target="_blank" rel="noopener">Also at '+esc(host(u))+'</a>'}).join('')+'</p></li>';
+  });
+  if(e.leads.length)h+='<li class="todo"><div class="when">Issue not yet identified</div><h3>Also reported in</h3><p class="status">'+e.leads.map(esc).join('; ')+'</p></li>';
+  h+='<li class="todo"><div class="when">Afterward</div><h3>What happened next</h3><p class="status">Outcomes are not in the public dataset yet. Mob and court outcomes from the research register will close each thread.</p></li>';
+  h+='</ol></article>';
+  main.innerHTML=h;
+  main.querySelectorAll('[data-jump]').forEach(function(l){l.addEventListener('click',function(ev){ev.preventDefault();var t=document.getElementById(l.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})})});
+  main.querySelectorAll('[data-more]').forEach(function(b){b.addEventListener('click',function(){b.previousElementSibling.classList.remove('clamp');b.remove()})});
+  var f=state.focusArt&&document.getElementById(state.focusArt);state.focusArt=null;
+  if(f){var c=f.querySelector('.clamp');if(c){c.classList.remove('clamp');var m=f.querySelector('[data-more]');if(m)m.remove()}f.scrollIntoView({block:'start'})}
+  else window.scrollTo(0,document.querySelector('nav.tabs').offsetTop);
+}
+document.addEventListener('click',function(e){var a=e.target.closest('a.hl');if(a)wallScroll=window.scrollY});
+
+/* ---------- network ---------- */
+var NET={raf:0,sel:null,t:0};
+function onTap(el,fn){if(!el)return;var sx=0,sy=0,ok=false;
+  el.addEventListener('touchstart',function(e){var t=e.changedTouches[0];sx=t.clientX;sy=t.clientY;ok=true},{passive:true});
+  el.addEventListener('touchend',function(e){if(!ok)return;ok=false;var t=e.changedTouches[0];if(Math.abs(t.clientX-sx)>12||Math.abs(t.clientY-sy)>12)return;e.preventDefault();fn(e)});
+  el.addEventListener('touchcancel',function(){ok=false});
+  el.addEventListener('click',function(e){fn(e)})}
+function yearOf(d){var p=d.split('-');return +p[0]+((+p[1]||6.5)-1)/12+((+p[2]||15)-1)/365}
+function network(){
+  var ep={},R=[],links={},hubs={};
+  D.episodes.forEach(function(e){ep[e.id]=e});
+  D.articles.forEach(function(a){var e=ep[a.ep];if(!a.pl||!D.places[a.pl]||!e||!e.xy)return;
+    var p=D.places[a.pl],k=e.xy.join(',')+'|'+a.pl,same=Math.abs(p.xy[0]-e.xy[0])<7&&Math.abs(p.xy[1]-e.xy[1])<7;
+    if(!links[k])links[k]={k:k,o:e.xy,p:p,town:a.pl,same:same,n:0,cum:0};links[k].n++;
+    if(!hubs[a.pl])hubs[a.pl]={k:a.pl,p:p,n:0,cum:0,areas:{},first:9999,papers:{}};
+    var hb=hubs[a.pl];hb.n++;hb.areas[e.area]=1;hb.papers[a.pub]=(hb.papers[a.pub]||0)+1;
+    var t=yearOf(a.date);hb.first=Math.min(hb.first,Math.floor(t));R.push({t:t,l:links[k],h:hb})});
+  R.sort(function(a,b){return a.t-b.t});
+  var L=Object.keys(links).map(function(k){return links[k]}),H=Object.keys(hubs).map(function(k){return hubs[k]}).sort(function(a,b){return b.n-a.n});
+  L.forEach(function(l){var dx=l.p.xy[0]-l.o[0],dy=l.p.xy[1]-l.o[1];l.c=[(l.o[0]+l.p.xy[0])/2-dy*.16,(l.o[1]+l.p.xy[1])/2+dx*.16]});
+  var y0=D.range[0],y1=D.range[1]+1,svg=baseMap()+'<g>'+
+    L.map(function(l,i){l.i=i;return l.same?'':'<path class="lk" id="lk'+i+'" d="M'+l.o[0]+','+l.o[1]+' Q'+l.c[0].toFixed(1)+','+l.c[1].toFixed(1)+' '+l.p.xy[0]+','+l.p.xy[1]+'"></path>'}).join('')+'</g><g>'+
+    L.map(function(l){return'<circle class="org" id="og'+l.i+'" cx="'+l.o[0]+'" cy="'+l.o[1]+'" r="2.2"></circle>'}).join('')+'</g><g>'+
+    H.map(function(h,i){h.i=i;return'<circle class="hub" id="hb'+i+'" data-h="'+i+'" cx="'+h.p.xy[0]+'" cy="'+h.p.xy[1]+'" r="3"><title>'+esc(h.p.n)+'</title></circle>'}).join('')+'</g>'+
+    H.slice(0,6).map(function(h){var x=h.p.xy[0],a=x>800?'end':'middle';return'<text x="'+x+'" y="'+(h.p.xy[1]-6-Math.sqrt(h.n)*1.5).toFixed(1)+'" text-anchor="'+a+'">'+esc(h.p.n)+'</text>'}).join('');
+  var still=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  main.innerHTML='<section class="net-top"><h2>How the threats travelled</h2>'+
+   '<p>Every line joins a place where someone was threatened to a town whose newspaper printed it. '+H.length+' press towns carried the news along '+L.length+' such paths, and a few of them carried most of it. '+(still?'Move the slider to watch the network build, year by year.':'Press play to watch the network build, year by year.')+'</p></section>'+
+   '<div class="net"><div class="net-in"><div class="net-ctl">'+(still?'':'<button type="button" class="btn" id="nplay">Play from '+y0+'</button>')+'<input type="range" id="nyear" min="'+y0+'" max="'+y1+'" step="0.05" value="'+y1+'" aria-label="Year"><output id="nout" for="nyear">'+D.range[1]+'</output>'+(still?'':'<label class="chk" id="nnl"><input type="checkbox" id="nnames" checked> Names</label><button type="button" class="btn" id="npace">Pace: medium</button>')+'<button type="button" class="btn" id="nfull">Full screen</button></div>'+
+   (still?'':'<div class="chan top" id="ch0"><span class="hint">The names of the people threatened pass here as the years go by</span></div>')+
+   '<div class="net-map"><svg class="base" viewBox="'+D.map.vb+'" role="img" aria-label="Map of Virginia with lines from places of threats to the towns whose newspapers reported them.">'+svg+'</svg><svg class="over" viewBox="'+D.map.vb+'" aria-hidden="true"><g id="np"></g><g id="nb"></g></svg></div>'+(still?'':'<div class="chan bot" id="ch1"></div>')+'</div></div>'+
+   '<p class="net-say" id="nsay" aria-live="polite"></p>'+
+   '<ul class="towns" id="ntowns">'+H.slice(0,10).map(function(h){return'<li><button type="button" data-h="'+h.i+'" aria-pressed="false"><span>'+esc(h.p.n)+'</span><span class="bar" style="width:'+Math.max(2,Math.round(h.n/H[0].n*100))+'%"></span><span class="n">'+h.n+' reports</span></button></li>'}).join('')+'</ul>'+
+   '<p class="method" style="margin:14px 0 0">'+R.length+' of '+D.articles.length+' cited reports are on the map. The rest were printed outside Virginia or by a paper whose town is not yet matched. A paper is placed by reading its title, and that matching has not been reviewed. Lines show which press town printed news from which place. They are not telegraph routes, and a line does not prove one paper copied another.</p>'+
+   '<section class="net-sec"><h2>Scissors and paste</h2><p style="max-width:46rem">Editors filled columns by clipping other papers. Where two transcribed reports of the same threat share long runs of wording, the later one is listed here.</p><ul class="reprints" id="nrep"></ul></section>';
+  var P=[];D.episodes.forEach(function(e){if(!e.xy)return;var t=yearOf(e.date);e.people.forEach(function(p){P.push({t:t,x:e.xy[0],y:e.xy[1],n:p.n,id:p.id})})});
+  P.sort(function(a,b){return a.t-b.t});
+  var bubbles=[],gb=document.getElementById('nb'),pIdx=0,NS='http://www.w3.org/2000/svg';
+  function namesOn(){var c=document.getElementById('nnames');return!!(c&&c.checked)}
+  var PACES=[['medium',1],['fast',2],['slow',0.45]],pace=0,PF=PACES[0][1];
+  var lanes=[],tape=[],turnLane=0,TV=110*PF;
+  function buildLanes(){tape.forEach(function(k){k.el.remove()});tape=[];lanes=[];TV=110*PF;
+    [document.getElementById('ch0'),document.getElementById('ch1')].forEach(function(c){if(c)lanes.push({c:c,free:0})})}
+  function hint(on){var hn=main.querySelector('.chan .hint');if(hn)hn.hidden=!on}
+  function spawn(q){var ln=null,k;for(k=0;k<lanes.length;k++){var c=lanes[(turnLane+k)%lanes.length];if(c.free<=0){ln=c;turnLane=(turnLane+k+1)%lanes.length;break}}
+    if(!ln)return false;
+    var a=document.createElement('a');a.className='tk'+(q.n?'':' un');a.href='#'+q.id;a.textContent=q.n||'Unknown';ln.c.appendChild(a);
+    var w=a.offsetWidth,x=ln.c.clientWidth;a.style.transform='translateX('+x+'px)';ln.free=w;tape.push({el:a,x:x,w:w});
+    var r=document.createElementNS(NS,'circle');r.setAttribute('class','ring');r.setAttribute('cx',q.x);r.setAttribute('cy',q.y);gb.appendChild(r);bubbles.push({r:r,u:0});return true}
+  var pulses=[],gp=document.getElementById('np'),out=document.getElementById('nout'),rng=document.getElementById('nyear'),idx=0;
+  L.forEach(function(l){l.og=document.getElementById('og'+l.i);l.el=l.same?null:document.getElementById('lk'+l.i)});
+  H.forEach(function(h){h.el=document.getElementById('hb'+h.i)});
+  function pl(l){var dim=NET.sel&&NET.sel!==l.town,on=l.cum>0;l.og.style.display=on?'':'none';l.og.style.opacity=dim?0.12:1;
+    if(!l.el)return;l.el.style.display=on?'':'none';if(on){l.el.style.strokeWidth=(0.7+Math.log(1+l.cum)*0.75).toFixed(2);l.el.style.opacity=dim?0.05:(NET.sel?0.85:0.34)}}
+  function ph(h){h.el.setAttribute('r',(h.cum?2.5+Math.sqrt(h.cum)*1.5:0).toFixed(1));h.el.classList.toggle('sel',NET.sel===h.k);h.el.style.opacity=NET.sel&&NET.sel!==h.k?0.25:1}
+  function paint(){L.forEach(pl);H.forEach(ph)}
+  function setTo(T){L.forEach(function(l){l.cum=0});H.forEach(function(h){h.cum=0});idx=0;while(idx<R.length&&R[idx].t<=T){R[idx].l.cum++;R[idx].h.cum++;idx++}
+    pIdx=0;while(pIdx<P.length&&P[pIdx].t<=T)pIdx++;gb.textContent='';bubbles=[];buildLanes();hint(true);
+    NET.t=T;out.textContent=Math.min(D.range[1],Math.floor(T));paint()}
+  function say(){var el=document.getElementById('nsay');
+    if(!NET.sel){el.textContent='Choose a town on the map or in the list to see only what its papers printed.';return}
+    var h=hubs[NET.sel],ps=Object.keys(h.papers).sort(function(a,b){return h.papers[b]-h.papers[a]}).slice(0,3);
+    el.innerHTML='<b>'+esc(h.p.n)+'</b> papers printed '+plural(h.n,'report')+' of threats in '+plural(Object.keys(h.areas).length,'county or city','counties and cities')+', the first in '+h.first+'. Most came from the '+ps.map(esc).join(', ')+'.'}
+  function pick(i){var h=H[i];NET.sel=NET.sel===h.k?null:h.k;document.querySelectorAll('#ntowns button').forEach(function(b){b.setAttribute('aria-pressed',H[+b.dataset.h].k===NET.sel)});paint();say()}
+  main.querySelector('.net svg.base').addEventListener('click',function(e){var c=e.target.closest('.hub');if(c)pick(+c.dataset.h)});
+  document.getElementById('ntowns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.h)});
+  rng.addEventListener('input',function(){stop();setTo(+rng.value);var b=document.getElementById('nplay');if(b)b.textContent=NET.t>=y1?'Play from '+y0:'Resume'});
+  function stop(){if(NET.raf){cancelAnimationFrame(NET.raf);NET.raf=0}var b=document.getElementById('nplay');if(b)b.textContent=NET.t>=y1?'Play from '+y0:'Resume'}
+  function play(){var b=document.getElementById('nplay'),last=performance.now(),SP=1.9,shownYr=-1,shownT=-9;if(NET.t>=y1)setTo(y0);b.textContent='Pause';hint(false);
+    function frame(now){var dt=Math.min(0.1,(now-last)/1000);last=now;
+      var due=0,k2=pIdx;while(k2<P.length&&P[k2].t<=NET.t+0.6&&due<12){due++;k2++}
+      TV+=((namesOn()?110+Math.min(380,due*38):110)*PF-TV)*Math.min(1,dt*2.5);
+      lanes.forEach(function(l){l.free-=TV*dt});
+      if(namesOn()){while(pIdx<P.length&&P[pIdx].t<=NET.t){if(!spawn(P[pIdx]))break;pIdx++}}else{while(pIdx<P.length&&P[pIdx].t<=NET.t)pIdx++}
+      if(!(pIdx<P.length&&P[pIdx].t<=NET.t))NET.t+=dt*SP*PF;
+      tape=tape.filter(function(k){k.x-=TV*dt;if(k.x+k.w<0){k.el.remove();return false}k.el.style.transform='translateX('+k.x.toFixed(1)+'px)';return true});
+      bubbles=bubbles.filter(function(q){q.u+=dt/1.6;if(q.u>=1){q.r.remove();return false}q.r.setAttribute('r',(3+q.u*17).toFixed(1));q.r.style.opacity=(1-q.u).toFixed(2);return true});
+      while(idx<R.length&&R[idx].t<=NET.t){var r=R[idx++];r.l.cum++;r.h.cum++;pl(r.l);ph(r.h);if(!r.l.same&&(!NET.sel||NET.sel===r.l.town)){var c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','pulse');c.setAttribute('r','4.5');gp.appendChild(c);pulses.push({l:r.l,u:0,el:c})}}
+      pulses=pulses.filter(function(p){p.u+=dt/1.1*Math.max(.6,PF);if(p.u>=1){p.el.remove();return false}var u=p.u,v=1-u,l=p.l;
+        p.el.setAttribute('cx',(v*v*l.o[0]+2*v*u*l.c[0]+u*u*l.p.xy[0]).toFixed(1));p.el.setAttribute('cy',(v*v*l.o[1]+2*v*u*l.c[1]+u*u*l.p.xy[1]).toFixed(1));return true});
+      var yr=Math.min(D.range[1],Math.floor(NET.t));if(yr!==shownYr){shownYr=yr;out.textContent=yr}if(Math.abs(NET.t-shownT)>0.08){shownT=NET.t;rng.value=NET.t}
+      if(NET.t>=y1&&!pulses.length&&!tape.length){hint(true);NET.t=y1;NET.raf=0;b.textContent='Play from '+y0;return}
+      NET.raf=requestAnimationFrame(frame)}
+    NET.raf=requestAnimationFrame(frame)}
+  var pc=document.getElementById('npace');onTap(pc,function(){pace=(pace+1)%PACES.length;PF=PACES[pace][1];pc.textContent='Pace: '+PACES[pace][0]});
+  var nl=document.getElementById('nnl');if(nl){nl.addEventListener('touchend',function(e){e.preventDefault();var c=document.getElementById('nnames');c.checked=!c.checked})}
+  var pb=document.getElementById('nplay');onTap(pb,function(){if(NET.raf)stop();else play()});
+  var box=main.querySelector('.net'),inner=main.querySelector('.net-in'),fb=document.getElementById('nfull');
+  function fit(){if(!box.classList.contains('full'))return;var tall=window.innerHeight>window.innerWidth*1.15;box.classList.toggle('turn',tall);
+    inner.style.width=tall?window.innerHeight+'px':'';inner.style.height=tall?window.innerWidth+'px':'';buildLanes()}
+  function setFull(on){box.classList.toggle('full',on);if(!on){box.classList.remove('turn');inner.style.width=inner.style.height=''}
+    document.body.style.overflow=on?'hidden':'';fb.textContent=on?'Close':'Full screen';fit();if(!on){buildLanes();window.scrollTo(0,document.querySelector('nav.tabs').offsetTop)}}
+  NET.unfull=function(){if(box.classList.contains('full')){setFull(false);if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}};
+  onTap(fb,function(){var on=!box.classList.contains('full');
+    if(on){setFull(true);try{var rq=box.requestFullscreen&&box.requestFullscreen();if(rq&&rq.then)rq.then(function(){try{var l=screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape');if(l&&l.catch)l.catch(function(){})}catch(x){}fit()}).catch(function(){})}catch(x){}}
+    else NET.unfull()});
+  if(!NET.bound){NET.bound=1;window.addEventListener('resize',function(){if(NET.fit)NET.fit()});document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement&&NET.unfull&&NET.wasFs)NET.unfull();NET.wasFs=!!document.fullscreenElement;if(NET.fit)NET.fit()})}
+  NET.fit=fit;
+  NET.sel=null;setTo(y1);say();
+  if(!NET.seen){NET.seen=1;if(window.scrollY<10)window.scrollTo(0,document.querySelector('nav.tabs').offsetTop)}
+  var rows=[];D.episodes.forEach(function(e){e.arts.forEach(function(i){var a=D.articles[i];if(!a.t)return;var ru=reuse(a,e);if(ru)rows.push({a:a,e:e,ru:ru})})});
+  rows.sort(function(x,y){return y.ru.n/y.ru.total-x.ru.n/x.ru.total});
+  document.getElementById('nrep').innerHTML=rows.length?rows.map(function(r){return'<li><a href="#'+r.e.people[0].id+'" data-art="'+r.a.id+'">'+esc(r.a.pub)+', '+esc(fmtDate(r.a.date))+'</a><small>'+Math.round(r.ru.n/r.ru.total*100)+'% of its wording '+(r.ru.same?'is shared with':'came from')+' the '+esc(r.ru.src.pub)+' of '+esc(fmtDate(r.ru.src.date))+' · '+esc(r.e.people.map(function(p){return p.n||'name not recorded'}).join(', '))+', '+esc(r.e.area)+'</small></li>'}).join(''):'<li>None found yet.</li>';
+  document.getElementById('nrep').addEventListener('click',function(e){var a=e.target.closest('a[data-art]');if(a)state.focusArt=a.dataset.art});
+}
+
+/* ---------- language ---------- */
+var PRESETS=['lynch','threat','mob','excite','indignation','law','jail','guard','citizens'];
+var TITLES="Deputy Sheriff|Sheriff|Judge|Justice|Mayor|Governor|Gov\\.|Captain|Capt\\.|Colonel|Col\\.|Major|Maj\\.|General|Gen\\.|Lieutenant|Lieut\\.|Sergeant|Sergt\\.|Constable|Jailer|Jailor|Officer|Policeman|Detective|Commonwealth(?:'s|’s)? Attorney|Dr\\.|Rev\\.|Mr\\.|Mrs\\.|Miss|Messrs\\.";
+function tclass(t){t=t.toLowerCase();
+  if(/sheriff|constable|jail|officer|police|detective|serg/.test(t))return'Law officers';
+  if(/judge|justice|attorney/.test(t))return'Courts';
+  if(/mayor|gov/.test(t))return'Government';
+  if(/capt|col|maj|gen|lieut/.test(t))return'Military';
+  if(/dr\.|rev/.test(t))return'Doctors and clergy';
+  return'Mr., Mrs. and Miss'}
+var CROWD=['mob','crowd','citizens','party','parties','lynchers','populace','multitude','throng','gang'];
+var THEMES=[
+ ['Accusation','murder|kill|assault|outrage|rape|robb|theft|stole|arson|burn'],
+ ['Threat talk','threat|lynch|summar|vengeance|rope|hang|swing'],
+ ['Crowd and feeling','mob|crowd|excite|indignation|indignant|populace|gathered|assembled|feeling'],
+ ['Jail and custody','jail|prison|cell|lodged|committed|custody|arrest'],
+ ['Removal for safekeeping','removed|removal|safe-keeping|safekeeping|conveyed|spirited|transfer'],
+ ['Guards and troops','guard|militia|military|soldiers|troops|armed|police'],
+ ['Courts','trial|jury|judge|court|indict|examination|sentence|convict'],
+ ['Restraint and order','course|calm|cool|counsel|order|prevented|averted|interference|protected'],
+ ['Officials','sheriff|constable|mayor|governor|officer|deputy|deputies|authorities|magistrate'],
+ ['Punishment','penitentiary|execut|gallows|hanged|death|punish'],
+ ['Confession and guilt','confess|identif|admit|denied|innocen|guilt'],
+ ['Flight and pursuit','escap|pursu|captur|search|hunt|fled|caught|overtak'],
+ ['Rumor and hearsay','rumor|rumour|alleged|supposed|reported|learn|understood'],
+ ['Rail and wire','train|railroad|depot|station|telegraph|telegram|telephone|dispatch'],
+ ['Race labels','negro|colored|mulatto|white'],
+ ['Women and girls','woman|women|girl|lady|ladies|wife|daughter|widow']];
+function corpus(){return D.articles.filter(function(a){return a.t})}
+function kwRe(q,flags){var parts=q.split('|').map(function(x){return x.trim()}).filter(Boolean).map(reEsc);return new RegExp('\\b(?:'+parts.join('|')+")[\\w'’-]*",flags||'gi')}
+function goKw(q){state.kw=q;state.lang='kwic';language();window.scrollTo(0,document.querySelector('nav.tabs').offsetTop)}
+function language(){
+  main.innerHTML='<section class="lang-top"><h2>How the papers said it</h2>'+
+   '<p>Three ways to read '+D.nT+' transcribed reports at once. Each is a count of what is on the page, so every figure opens onto the sentences behind it.</p>'+
+   '<div class="seg" role="group" aria-label="Reading">'+[['themes','Themes'],['named','Who is named'],['kwic','Word in context']].map(function(x){return'<button type="button" data-l="'+x[0]+'" aria-pressed="'+(state.lang===x[0])+'">'+x[1]+'</button>'}).join('')+'</div></section><div id="lang"></div>';
+  main.querySelector('.seg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.lang=b.dataset.l;language()});
+  if(state.lang==='named')named();else if(state.lang==='themes')themes();else concordance();
+}
+function concordance(){
+  document.getElementById('lang').innerHTML='<section class="lang-top" style="padding-top:8px"><p>This is a concordance, the oldest tool for reading many texts at once. It pulls out every place a word occurs and stacks those lines so the word sits in one column, with what came before on the left and what came after on the right. Habits of phrasing show up as you read down. Sort by the next word to see what each term kept company with.</p>'+
+   '<div class="tools" style="padding-top:6px"><input type="search" id="kw" aria-label="Word to line up" placeholder="A word, or several split by |" value="'+esc(state.kw)+'"></div>'+
+   '<div class="presets" id="presets">'+PRESETS.map(function(w){return'<button type="button" class="btn" data-w="'+w+'">'+w+'</button>'}).join('')+'</div>'+
+   '<div class="sorts"><label for="sort" class="label">Sort by</label><select id="sort"><option value="date">Date printed</option><option value="next">Next word</option><option value="prev">Previous word</option></select></div>'+
+   '<p class="count" id="kcount" aria-live="polite"></p><p class="colloc" id="colloc"></p></section><div class="kwic" id="kwic"></div>';
+  document.getElementById('sort').value=state.sort;
+  document.getElementById('kw').addEventListener('input',function(e){state.kw=e.target.value;drawKwic()});
+  document.getElementById('sort').addEventListener('change',function(e){state.sort=e.target.value;drawKwic()});
+  document.getElementById('presets').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;state.kw=b.dataset.w;document.getElementById('kw').value=state.kw;drawKwic()});
+  document.getElementById('kwic').addEventListener('click',function(e){var b=e.target.closest('.kw');if(!b)return;
+    var a=D.articles[+b.dataset.a],ep=D.episodes.filter(function(x){return x.id===a.ep})[0];state.focusArt=a.id;location.hash=ep.people[0].id});
+  drawKwic();
+}
+function word(s,last){var m=s.toLowerCase().match(/[a-z']+/g);return m?(last?m[m.length-1]:m[0]):''}
+function top(list,n){var c={},k;list.forEach(function(w){if(w)c[w]=(c[w]||0)+1});var a=[];for(k in c)a.push([k,c[k]]);a.sort(function(x,y){return y[1]-x[1]||(x[0]<y[0]?-1:1)});return a.slice(0,n||7)}
+function drawKwic(){
+  var q=state.kw.trim(),box=document.getElementById('kwic'),cnt=document.getElementById('kcount'),col=document.getElementById('colloc');
+  document.querySelectorAll('#presets button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===q.toLowerCase()?'true':'false')});
+  var pending=D.articles.length-D.nT;
+  if(q.replace(/\|/g,'').length<2){box.innerHTML='';col.textContent='';cnt.textContent='Type at least two letters, or choose a word above.';return}
+  var re=kwRe(q),rows=[],arts={};
+  D.articles.forEach(function(a,i){if(!a.t)return;var t=a.t.replace(/\s+/g,' '),m;re.lastIndex=0;
+    while((m=re.exec(t))){if(!m[0]){re.lastIndex++;continue}rows.push({a:i,y:a.date.slice(0,4),d:a.date,pub:a.pub,l:t.slice(Math.max(0,m.index-70),m.index),k:m[0],r:t.slice(m.index+m[0].length,m.index+m[0].length+80)});arts[i]=1}});
+  rows.forEach(function(r){r.next=word(r.r,false);r.prev=word(r.l,true)});
+  if(state.sort==='next')rows.sort(function(x,y){return x.next<y.next?-1:x.next>y.next?1:x.d<y.d?-1:1});
+  else if(state.sort==='prev')rows.sort(function(x,y){return x.prev<y.prev?-1:x.prev>y.prev?1:x.d<y.d?-1:1});
+  else rows.sort(function(x,y){return x.d<y.d?-1:x.d>y.d?1:0});
+  cnt.textContent=rows.length?plural(rows.length,'line')+' in '+Object.keys(arts).length+' of '+D.nT+' transcribed reports. '+pending+' more reports are waiting for transcription.'
+    :'No transcribed report uses a word starting with "'+q+'". Try a shorter stem.';
+  var f=top(rows.map(function(r){return r.next})),p=top(rows.map(function(r){return r.prev}));
+  col.innerHTML=rows.length?'Most often followed by '+f.map(function(x){return'<b>'+esc(x[0])+'</b> '+x[1]}).join(', ')+'.<br>Most often preceded by '+p.map(function(x){return'<b>'+esc(x[0])+'</b> '+x[1]}).join(', ')+'.':'';
+  box.innerHTML=rows.map(function(r){return'<button type="button" class="kw" data-a="'+r.a+'" title="Open this report"><span class="y">'+r.y+'</span><span class="l">'+esc(r.l)+'</span><span class="r"><b>'+esc(r.k)+'</b>'+esc(r.r)+'</span><span class="src">'+esc(r.pub)+'</span></button>'}).join('');
+}
+function bars(list,cls){var mx=list.length?list[0][1]:1;return'<ul class="bars'+(cls?' '+cls:'')+'">'+list.map(function(x){return'<li><button type="button" data-kw="'+esc(x[2]||x[0])+'" title="Show these lines"><span>'+esc(x[0])+'</span><span class="bar" style="width:'+Math.max(2,Math.round(x[1]/mx*100))+'%"></span><span class="n">'+x[1]+'</span></button></li>'}).join('')+'</ul>'}
+function named(){
+  var C=corpus(),tre=new RegExp('\\b('+TITLES+')\\s+((?:(?:[A-Z]\\.|Thos\\.|Wm\\.|Jas\\.|Geo\\.|Chas\\.|Jno\\.)\\s?)*[A-Z][a-z]{2,}(?:\\s(?:[A-Z]\\.\\s)?[A-Z][a-z]{2,})?)','g'),cls={},who={},mentions=0;
+  var epById={};D.episodes.forEach(function(e){epById[e.id]=e});
+  var withName=0,raceBy=0,courtesy=0,reportsWithPeople=0;
+  var race=/\b(negro|negroes|negress|colored|mulatto|white)\b/i,mr=/\b(Mr\.|Mrs\.|Miss)\s*$/;
+  C.forEach(function(a){
+    var t=a.t.replace(/\s+/g,' '),m;tre.lastIndex=0;
+    while((m=tre.exec(t))){var c=tclass(m[1]);cls[c]=(cls[c]||0)+1;mentions++;if(c!=='Mr., Mrs. and Miss'){var k=m[1].replace(/\.$/,'')+' '+m[2];who[k]=(who[k]||0)+1}}
+    var e=epById[a.ep],ppl=e?e.people.filter(function(p){return p.n}):[];if(!ppl.length)return;reportsWithPeople++;
+    var hit=false,r=false,c2=false;
+    ppl.forEach(function(p){nameTerms(p).forEach(function(term){var re=new RegExp('\\b'+reEsc(term)+'\\b','gi'),x;
+      while((x=re.exec(t))){hit=true;var before=t.slice(Math.max(0,x.index-45),x.index),after=t.slice(x.index+x[0].length,x.index+x[0].length+25);
+        if(race.test(before)||race.test(after))r=true;if(mr.test(before))c2=true}})});
+    if(hit)withName++;if(r)raceBy++;if(c2)courtesy++;
+  });
+  var clsList=Object.keys(cls).map(function(k){return[k,cls[k]]}).sort(function(a,b){return b[1]-a[1]});
+  var whoList=Object.keys(who).map(function(k){return[k,who[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)}).slice(0,16);
+  var all=C.map(function(a){return a.t}).join(' ');
+  var crowd=CROWD.map(function(w){return[w,(all.match(new RegExp('\\b'+w+'\\b','gi'))||[]).length]}).filter(function(x){return x[1]}).sort(function(a,b){return b[1]-a[1]});
+  var crowdN=crowd.reduce(function(s,x){return s+x[1]},0);
+  document.getElementById('lang').innerHTML='<div class="ledger">'+
+   '<section><h3>With a title</h3><div class="big">'+mentions+'</div><p>times a person is introduced by office or honorific: Sheriff, Judge, Captain, Mr., Miss.</p>'+
+     '<ul class="bars">'+clsList.map(function(x){var mx=clsList[0][1];return'<li><button type="button" disabled style="cursor:default"><span>'+esc(x[0])+'</span><span class="bar" style="width:'+Math.max(2,Math.round(x[1]/mx*100))+'%"></span><span class="n">'+x[1]+'</span></button></li>'}).join('')+'</ul>'+
+     '<ul class="who">'+whoList.map(function(x){return'<li>'+esc(x[0])+' <small>'+x[1]+'</small></li>'}).join('')+'</ul></section>'+
+   '<section><h3>With a race label</h3><div class="big">'+raceBy+' <span style="font-size:1.4rem">of '+withName+'</span></div><p>reports that name the threatened person set a race word within a few words of the name. '+
+     (courtesy?'A courtesy title, Mr., Mrs. or Miss, sits directly before that name in '+courtesy+'.':'None of them puts Mr., Mrs. or Miss directly before that name.')+'</p>'+
+     ((reportsWithPeople-withName)?'<p>'+plural(reportsWithPeople-withName,'transcribed report')+' about a named person never print the name the register uses.</p>':'')+
+     bars([['negro','negro',''],['colored','colored',''],['white','white','']].map(function(x){return[x[0],(all.match(kwRe(x[0]))||[]).length,x[0]]}).sort(function(a,b){return b[1]-a[1]}))+'</section>'+
+   '<section><h3>As a crowd</h3><div class="big">'+crowdN+'</div><p>uses of the collective words the papers reached for when they described the people making the threat.</p>'+bars(crowd,'anon')+'</section></div>'+
+   '<p class="method">Counted by pattern matching on the transcripts, not by hand. A title followed by a capitalised surname counts as a titled name. A race label counts when it falls within about eight words of the threatened person\'s name. Collective words are counted wherever they occur, so "party" and "parties" include some uses that are not about a mob. Whether a paper ever names a member of a mob needs a reader; choose any bar to read the lines.</p>';
+  document.getElementById('lang').addEventListener('click',function(e){var b=e.target.closest('[data-kw]');if(b)goKw(b.dataset.kw)});
+}
+function themes(){
+  var C=corpus(),decs={},d;
+  C.forEach(function(a){d=a.date.slice(0,3)+'0s';(decs[d]=decs[d]||[]).push(a)});
+  var keys=Object.keys(decs).sort();
+  var h='<section class="lang-top" style="padding-top:8px"><p>'+THEMES.length+' recurring subjects, each defined by a short word list. A cell gives the share of that decade\'s transcribed reports using any word on the list. Choose a subject to read its lines.</p></section>'+
+   '<div class="matrix-wrap"><table class="matrix"><thead><tr><th scope="col" style="text-align:left">Subject</th>'+keys.map(function(k){return'<th scope="col">'+k+'<small>'+decs[k].length+' reports</small></th>'}).join('')+'<th scope="col">All<small>'+C.length+'</small></th></tr></thead><tbody>';
+  THEMES.forEach(function(t){var re=kwRe(t[1],'i'),tot=0;
+    h+='<tr><th scope="row"><button type="button" data-kw="'+esc(t[1])+'">'+esc(t[0])+'</button></th>'+keys.map(function(k){var N=decs[k].length,n=decs[k].filter(function(a){return re.test(a.t)}).length,p=Math.round(n/N*100),small=N<5;tot+=n;
+      return'<td class="'+(n&&!small?'':'none')+'" style="background:'+(small?'none':'color-mix(in srgb,var(--pencil) '+Math.round(p*.55)+'%,transparent)')+'" title="'+n+' of '+N+' reports"><span>'+(small?n+' of '+N:(n?p+'%':'·'))+'</span></td>'}).join('')+
+      '<td><span>'+Math.round(tot/C.length*100)+'%</span></td></tr>'});
+  h+='</tbody></table></div><p class="method">This is a word-list count, not a statistical topic model: with '+C.length+' reports a model would mostly find noise, and a list can be read and argued with. The lists: '+THEMES.map(function(t){return'<b>'+esc(t[0])+'</b> '+esc(t[1].replace(/\|/g,', '))}).join('; ')+'. Decades with fewer than five transcribed reports show plain counts and no shading.</p>';
+  document.getElementById('lang').innerHTML=h;
+  document.getElementById('lang').addEventListener('click',function(e){var b=e.target.closest('[data-kw]');if(b)goKw(b.dataset.kw)});
+}
+
+/* ---------- about ---------- */
+function about(){
+  var clips=D.articles.filter(function(a){return a.clips.length}).length,mr=D.articles.filter(function(a){return a.m}).length,leads=0,unn=PEOPLE.filter(function(p){return!p.n}).length;
+  D.episodes.forEach(function(e){leads+=e.leads.length});
+  main.innerHTML='<section class="about"><h2>What this is</h2>'+
+   '<p>A reading room for the newspaper record of threatened lynchings in Virginia. The front page is a broadsheet set from the reports themselves: each story is headed by the name of a person threatened, and the small print beneath is what the papers printed about them. Choose a name and you get those reports in the order they appeared, with a transcript, a clipping where one exists, and a link to the scanned page.</p>'+
+   '<p>This is a proof of concept. It opens on 1868 to 1889, where transcription is furthest along. Stories shown as empty lines are cited reports whose text has not been transcribed yet.</p>'+
+   '<h2>What is in the register</h2><table>'+
+   '<tr><td>Episodes</td><td>'+D.episodes.length+'</td></tr><tr><td>People threatened</td><td>'+PEOPLE.length+'</td></tr><tr><td>People the papers did not name</td><td>'+unn+'</td></tr>'+
+   '<tr><td>Newspaper reports cited</td><td>'+D.articles.length+'</td></tr><tr><td>Reports transcribed</td><td>'+D.nT+'</td></tr><tr><td>Of those, machine-read and not yet proofed</td><td>'+mr+'</td></tr><tr><td>Reports with a clipping image</td><td>'+clips+'</td></tr>'+
+   '<tr><td>Further reports known, issue not yet identified</td><td>'+leads+'</td></tr></table>'+
+   '<h2>Read with care</h2>'+
+   '<p>These are the newspapers\' words. They report accusations as settled fact, and they use racist language. A report of a threat is evidence that the threat was reported, not that the accusation behind it was true.</p>'+
+   '<p>People are counted once per episode, so one person threatened twice appears twice. Records were found and compiled with AI assistance and are still being checked against the cited pages. A name in bold has been checked against the page; a name in italics has not.</p>'+
+   '<p>Transcripts follow the printed text. Those marked machine-read came straight from optical character recognition of the clipping and contain misread letters. Compare any transcript with the scan before quoting.</p>'+
+   '<h2>Still to come</h2>'+
+   '<p>Transcripts and clippings for the remaining reports. What happened to each person afterward, at the hands of a mob or a court. Links to reports held in subscription archives.</p></section>';
+}
+})();
+</script>
+</body>
+</html>
