@@ -44,7 +44,7 @@ The page reads `newspaper-network/data.json`. Rebuild that file after the catalo
 
     python3 newspaper-network/build_data.py
 
-The script uses only the Python standard library. It reads `episodes.json`, `newspaper-articles.csv`, `newspaper-article-leads.csv` and `data.json` from the repository root.
+A GitHub Action, `.github/workflows/rebuild-newspaper-network.yml`, does this automatically: whenever one of the source files below changes on `main`, it reruns the script and commits the new `data.json`. It can also be started by hand from the Actions tab. The script uses only the Python standard library. It reads `episodes.json`, `newspaper-articles.csv`, `newspaper-article-leads.csv` and `data.json` from the repository root.
 
 - `machine-read-transcripts.json` holds optical character recognition text for clippings that have no catalog transcript. It is unproofed and contains misread letters. The page labels these reports machine-read. A transcript in `newspaper-articles.csv` always takes precedence, so an entry can be removed once the catalog has a proofed transcript.
 - A newspaper is placed on the map by matching its title against the `PAPER` list in the script. That list has not been reviewed. Papers printed outside Virginia are listed in `FAR` and are not drawn.

@@ -1,0 +1,51 @@
+# Rebuilds newspaper-network/data.json whenever the files it is built from change on main,
+# and commits the result so the Newspaper Network page stays current.
+# It can also be run by hand from the Actions tab ("Run workflow").
+name: Rebuild Newspaper Network data
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - newspaper-articles.csv
+      - newspaper-article-leads.csv
+      - episodes.json
+      - data.json
+      - clippings/**
+      - newspaper-network/build_data.py
+      - newspaper-network/machine-read-transcripts.json
+      - newspaper-network/neighbour-states.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rebuild-newspaper-network
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild data.json
+        run: python3 newspaper-network/build_data.py
+
+      - name: Commit if it changed
+        run: |
+          if git diff --quiet -- newspaper-network/data.json; then
+            echo "newspaper-network/data.json is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898273+github-actions[bot]@users.noreply.github.com"
+          git add newspaper-network/data.json
+          git commit -m "Rebuild Newspaper Network data"
+          git pull --rebase origin main
+          git push origin HEAD:main
