@@ -1,0 +1,66 @@
+{
+  "article_count": 871,
+  "episode_count": 508,
+  "mapped_virginia": 816,
+  "outside_virginia": 52,
+  "unassigned": 3,
+  "status_counts": {
+    "catalog_supported": 65,
+    "inherited": 803,
+    "provisional": 2,
+    "unresolved": 1
+  },
+  "unassigned_articles": [
+    {
+      "id": "ART-d31b2a11175985d1",
+      "publication": "Gazette (GVB)",
+      "date": "1884-08-06",
+      "status": "unresolved",
+      "link": "https://virginiachronicle.com/?a=d&d=GVB18840806.1.1"
+    },
+    {
+      "id": "ART-3579ca1d7f17bdc5",
+      "publication": "WM (Virginia Chronicle pubid WM)",
+      "date": "1904-12-01",
+      "status": "provisional",
+      "link": "https://virginiachronicle.com/?a=d&d=WM19041201.1.2",
+      "candidate_place_id": "us-va-leesburg"
+    },
+    {
+      "id": "ART-4e4c377d055b255b",
+      "publication": "Virginia Star",
+      "date": "1922-07-27",
+      "status": "provisional",
+      "link": "https://virginiachronicle.com/?a=d&d=TVS19220727.1.1",
+      "candidate_place_id": "us-va-culpeper"
+    }
+  ],
+  "unmatched_or_ambiguous_lead_labels": [
+    "Accomack News",
+    "Augusta Chronicle",
+    "Daily Iowan",
+    "Enterprise",
+    "Evening News (Roanoke)",
+    "Farmville Herald",
+    "Fincastle Herald",
+    "Gazette",
+    "Greene County Register",
+    "Jasper Weekly Courier",
+    "Kemper Herald",
+    "Lexington Gazette",
+    "Mathews Journal",
+    "Morning News-Item",
+    "Norfolk Day Book",
+    "Oxford Eagle",
+    "Page Courier",
+    "Richmond Daily Enquirer",
+    "Richmond Enquirer",
+    "Salem Sentinel",
+    "South-Western News",
+    "Staunton Morning Leader",
+    "Staunton Spectator and Vindicator",
+    "The Morning News",
+    "Virginia Herald",
+    "Warren Sentinel"
+  ]
+}
