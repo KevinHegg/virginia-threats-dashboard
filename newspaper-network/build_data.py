@@ -10,45 +10,17 @@ newspaper-article-leads.csv, data.json (county geometry and map anchors).
 Inputs (this folder): neighbour-states.json (outlines of surrounding states, already
 fitted to the dashboard map) and machine-read-transcripts.json (unproofed OCR text,
 used only where the catalog has no transcript, and labelled machine-read in the app).
+Geography inputs: newspaper-authority.json, publication-places.json, and
+article-geography-overrides.json. Also writes geography-audit.json.
 """
-import collections as C, csv, json, os, re
+import collections as C, csv, json, os
+from geography import Geography, audit
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
-# Where each paper was published, read from its title. Unreviewed: correct these as needed.
-PAPER = [
- (r'Richmond Planet|Richmond|Daily State Journal', 'Richmond city'), (r'Alexandria', 'Alexandria city'),
- (r'Norfolk|Virginian-Pilot|Public Ledger', 'Norfolk city'), (r'Portsmouth', 'Portsmouth city'),
- (r'Roanoke|World News', 'Roanoke city'), (r'Staunton|Valley Virginian|Augusta County Argus', 'Staunton city'),
- (r'Newport News|Daily Press', 'Newport News city'), (r'Shenandoah Herald|Strasburg', 'Shenandoah County'),
- (r'Clinch Valley|Tazewell', 'Tazewell County'), (r'Fredericksburg|Free Lance|^Daily Star', 'Fredericksburg city'),
- (r'Clarke Courier', 'Clarke County'), (r'Blackstone', 'Nottoway County'), (r'Northern Neck', 'Richmond County'),
- (r'Big Stone Gap', 'Wise County'), (r'Peninsula Enterprise', 'Accomack County'),
- (r'Rockbridge County News|Gazette Banner|^Virginia Gazette$', 'Lexington city'), (r'Bristol', 'Bristol city'),
- (r'Rockingham Register', 'Harrisonburg city'), (r'Bridgewater', 'Rockingham County'), (r'Highland Recorder', 'Highland County'),
- (r'Charlottesville|Daily Progress|College Topics', 'Charlottesville city'), (r'Bedford', 'Bedford County'),
- (r'Manassas', 'Manassas city'), (r'Lebanon News', 'Russell County'), (r'Native Virginian', 'Orange County'),
- (r'Winchester', 'Winchester city'), (r'Salem Times', 'Salem city'), (r'Fairfax Herald', 'Fairfax city'),
- (r'Eastern Shore', 'Northampton County'), (r'Charlotte Gazette', 'Charlotte County'), (r'Appomattox', 'Appomattox County'),
- (r'Altavista', 'Campbell County'), (r'Front Royal', 'Warren County'), (r'New Castle', 'Craig County')]
-FAR = [(r'Washington|Evening Star|Daily Critic', 'Washington, D.C.'), (r'Baltimore', 'Baltimore'), (r'New-York|Negro World|Daily Worker', 'New York'),
- (r'Yorkville|Pickens|Camden|Bamberg|Horry|Edgefield|Times and Democrat', 'South Carolina'), (r'San Antonio|Eastland|Pampa', 'Texas'),
- (r'Memphis', 'Tennessee'), (r'New Orleans', 'New Orleans'), (r'Wilmington', 'North Carolina'), (r'Oregonian', 'Oregon'), (r'Alaskan', 'Alaska'),
- (r'Seattle', 'Seattle'), (r'Shepherdstown|Fairmont', 'West Virginia'), (r'Lancaster', 'Pennsylvania'), (r'Christian Recorder', 'Philadelphia')]
-SHORT = {'Richmond County': 'Warsaw', 'Shenandoah County': 'Woodstock', 'Tazewell County': 'Tazewell', 'Clarke County': 'Berryville', 'Nottoway County': 'Blackstone',
- 'Wise County': 'Big Stone Gap', 'Accomack County': 'Accomac', 'Rockingham County': 'Bridgewater', 'Highland County': 'Monterey', 'Bedford County': 'Bedford',
- 'Russell County': 'Lebanon', 'Orange County': 'Orange', 'Northampton County': 'Eastville', 'Charlotte County': 'Charlotte C.H.', 'Appomattox County': 'Appomattox',
- 'Campbell County': 'Altavista', 'Warren County': 'Front Royal', 'Craig County': 'New Castle'}
 AREA = {'Norfolk': 'Norfolk city', 'Princess Anne': 'Virginia Beach city', 'Nansemond': 'Suffolk city', 'Elizabeth City': 'Hampton city', 'Warwick': 'Newport News city',
  'Isle Of Wight': 'Isle of Wight County', 'Alexandria County': 'Arlington County', 'Winchester': 'Winchester city', 'Richmond city': 'Richmond city'}
-
-def paper_place(name):
-    for pat, k in FAR:
-        if re.search(pat, name): return None, k
-    for pat, k in PAPER:
-        if re.search(pat, name): return k, None
-    return None, None
 
 def main():
     E = json.load(open(os.path.join(ROOT, 'episodes.json'), encoding='utf-8'))
@@ -61,6 +33,7 @@ def main():
     cent = {c['name']: (json.loads(c['xy']) if isinstance(c['xy'], str) else c['xy']) for c in G['counties']}
     marks = {b['label']: b['xy'] for b in G['base'] + G['wide'] if b.get('label')}
 
+    geo = Geography()
     leads = C.defaultdict(list)
     for l in L: leads[l['episode_id']].append(l['publication'])
     arts, by_ep, places = [], C.defaultdict(list), {}
@@ -72,10 +45,7 @@ def main():
         rec = {'id': a['article_record_id'], 'ep': a['episode_id'], 'pub': a['publication'], 'date': a['publication_date'], 'page': a['page_number'],
                'title': a['article_title'], 'link': a['link'], 'alts': list(dict.fromkeys(alts)),
                'flag': a['citation_status'] if 'questioned' in a['citation_status'] else '', 't': text, 'm': machine, 'clips': clips}
-        k, far = paper_place(a['publication'])
-        if k and k in cent:
-            places.setdefault(k, {'xy': [round(v, 1) for v in cent[k]], 'n': SHORT.get(k, re.sub(r' (city|County)$', '', k))}); rec['pl'] = k
-        elif far: rec['far'] = far
+        geo.apply(rec, places)
         by_ep[a['episode_id']].append(len(arts)); arts.append(rec)
 
     eps = []
@@ -97,6 +67,9 @@ def main():
     out = {'episodes': eps, 'articles': arts, 'range': [min(e['y'] for e in eps), max(e['y'] for e in eps)], 'places': places,
            'map': {'vb': '0 0 915 425', 'paths': [c['path'] for c in G['counties']], 'near': near}}
     json.dump(out, open(os.path.join(HERE, 'data.json'), 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
+    with open(os.path.join(HERE, 'geography-audit.json'), 'w', encoding='utf-8') as f:
+        json.dump(audit(arts, eps, geo), f, ensure_ascii=False, indent=2)
+        f.write('\n')
     print('episodes', len(eps), '| people', sum(len(e['people']) for e in eps), '| reports', len(arts), '| transcribed', sum(1 for a in arts if a['t']),
           '| machine-read', sum(a['m'] for a in arts), '| with clippings', sum(1 for a in arts if a['clips']),
           '| placed on map', sum(1 for a in arts if 'pl' in a), '| beyond Virginia', sum(1 for a in arts if 'far' in a))
