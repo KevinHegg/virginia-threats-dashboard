@@ -446,6 +446,9 @@ function person(p){
     if(full(e.date)&&full(a.date)){var n=dayDiff(e.date,a.date);rel=n===0?'same day':n>0?plural(n,'day')+' later':plural(-n,'day')+' before the recorded date'}
     h+='<li id="'+a.id+'"><div class="when">'+esc(fmtDate(a.date))+(rel?'<b>'+rel+'</b>':'')+'</div>';
     h+='<h3>'+esc(a.pub)+(a.page?' <span>page '+esc(a.page)+'</span>':'')+'</h3>';
+    if(a.publication_city)h+='<p class="method">Published in '+esc(a.publication_city)+', '+esc(a.publication_state)+(a.coordinate_precision==='county_anchor'?' · county anchor':'')+(a.geography_status==='inherited'?' · geography awaiting independent verification':'')+'</p>';
+    else if(a.geography_status)h+='<p class="method">Publication geography: '+esc(a.geography_status)+'</p>';
+    if(a.geography_note)h+='<p class="method">'+esc(a.geography_note)+'</p>';
     if(a.flag)h+='<p class="status"><span class="chip warn">'+(a.flag==='issue_date_questioned'?'Issue date questioned':'Match to this episode questioned')+'</span></p>';
     if(a.t){
       var long=a.t.length>900;
@@ -506,7 +509,7 @@ function network(){
    '<div class="net-map"><svg class="base" viewBox="'+D.map.vb+'" role="img" aria-label="Map of Virginia with lines from places of threats to the towns whose newspapers reported them.">'+svg+'</svg><svg class="over" viewBox="'+D.map.vb+'" aria-hidden="true"><g id="np"></g><g id="nb"></g></svg></div>'+(still?'':'<div class="chan bot" id="ch1"></div>')+'</div></div>'+
    '<p class="net-say" id="nsay" aria-live="polite"></p>'+
    '<ul class="towns" id="ntowns">'+H.slice(0,10).map(function(h){return'<li><button type="button" data-h="'+h.i+'" aria-pressed="false"><span>'+esc(h.p.n)+'</span><span class="bar" style="width:'+Math.max(2,Math.round(h.n/H[0].n*100))+'%"></span><span class="n">'+h.n+' reports</span></button></li>'}).join('')+'</ul>'+
-   '<p class="method" style="margin:14px 0 0">'+R.length+' of '+D.articles.length+' cited reports are on the map. The rest were printed outside Virginia or by a paper whose town is not yet matched. A paper is placed by reading its title, and that matching has not been reviewed. Lines show which press town printed news from which place. They are not telegraph routes, and a line does not prove one paper copied another.</p>'+
+   '<p class="method" style="margin:14px 0 0">'+R.length+' of '+D.articles.length+' cited reports are on the map. The rest were printed outside Virginia, lack a resolved publication location, or have an episode without mapped coordinates. Publication towns are assigned using a versioned newspaper authority register with catalog identifiers and exact title aliases. Some assignments are inherited and await independent verification. Where town-center coordinates are unavailable, the node uses a labeled county anchor. Lines show which press town printed news from which place. They are not telegraph routes, and a line does not prove one paper copied another.</p>'+
    '<section class="net-sec"><h2>Scissors and paste</h2><p style="max-width:46rem">Editors filled columns by clipping other papers. Where two transcribed reports of the same threat share long runs of wording, the later one is listed here.</p><ul class="reprints" id="nrep"></ul></section>';
   var P=[];D.episodes.forEach(function(e){if(!e.xy)return;var t=yearOf(e.date);e.people.forEach(function(p){P.push({t:t,x:e.xy[0],y:e.xy[1],n:p.n,id:p.id})})});
   P.sort(function(a,b){return a.t-b.t});
@@ -535,7 +538,7 @@ function network(){
   function say(){var el=document.getElementById('nsay');
     if(!NET.sel){el.textContent='Choose a town on the map or in the list to see only what its papers printed.';return}
     var h=hubs[NET.sel],ps=Object.keys(h.papers).sort(function(a,b){return h.papers[b]-h.papers[a]}).slice(0,3);
-    el.innerHTML='<b>'+esc(h.p.n)+'</b> papers printed '+plural(h.n,'report')+' of threats in '+plural(Object.keys(h.areas).length,'county or city','counties and cities')+', the first in '+h.first+'. Most came from the '+ps.map(esc).join(', ')+'.'}
+    el.innerHTML='<b>'+esc(h.p.n)+'</b>'+(h.p.coordinate_precision==='county_anchor'?' (county anchor)':'')+' papers printed '+plural(h.n,'report')+' of threats in '+plural(Object.keys(h.areas).length,'county or city','counties and cities')+', the first in '+h.first+'. Most came from the '+ps.map(esc).join(', ')+'.'}
   function pick(i){var h=H[i];NET.sel=NET.sel===h.k?null:h.k;document.querySelectorAll('#ntowns button').forEach(function(b){b.setAttribute('aria-pressed',H[+b.dataset.h].k===NET.sel)});paint();say()}
   main.querySelector('.net svg.base').addEventListener('click',function(e){var c=e.target.closest('.hub');if(c)pick(+c.dataset.h)});
   document.getElementById('ntowns').addEventListener('click',function(e){var b=e.target.closest('button');if(b)pick(+b.dataset.h)});
