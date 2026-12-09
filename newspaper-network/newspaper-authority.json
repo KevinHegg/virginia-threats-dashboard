@@ -1,0 +1,2464 @@
+{
+  "schema_version": 1,
+  "notes": "Seeded from existing public citations. Inherited assignments and observed catalog identifiers are not independently certified. Provisional candidates remain unmapped until reviewed. Observed years are not publication runs.",
+  "publications": [
+    {
+      "id": "unresolved-gazette-unidentified-gvb",
+      "canonical_title": "Gazette (unidentified GVB)",
+      "aliases": [
+        "Gazette (GVB)"
+      ],
+      "virginia_chronicle_ids": [
+        "GVB"
+      ],
+      "lccn": [],
+      "place_id": null,
+      "verification_status": "unresolved",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=GVB"
+      ],
+      "observed_years": [
+        1884
+      ]
+    },
+    {
+      "id": "us-ak-skagway-daily-alaskan",
+      "canonical_title": "Daily Alaskan",
+      "aliases": [
+        "Daily Alaskan"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn82014189"
+      ],
+      "place_id": "us-ak-skagway",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn82014189/"
+      ],
+      "observed_years": [
+        1912
+      ]
+    },
+    {
+      "id": "us-dc-washington-daily-critic",
+      "canonical_title": "Daily Critic",
+      "aliases": [
+        "Daily Critic"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-dc-washington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1869
+      ]
+    },
+    {
+      "id": "us-dc-washington-evening-star",
+      "canonical_title": "Evening Star",
+      "aliases": [
+        "Evening Star",
+        "Evening Star (Washington, D.C.)",
+        "The Evening Star (Washington, D.C.)"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83045462"
+      ],
+      "place_id": "us-dc-washington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83045462/"
+      ],
+      "observed_years": [
+        1895,
+        1903,
+        1904,
+        1911
+      ]
+    },
+    {
+      "id": "us-dc-washington-washington-post",
+      "canonical_title": "Washington Post",
+      "aliases": [
+        "The Washington Post"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-dc-washington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1917
+      ]
+    },
+    {
+      "id": "us-dc-washington-washington-times",
+      "canonical_title": "Washington Times",
+      "aliases": [
+        "The Times (Washington, D.C.)",
+        "Washington Times"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84026749"
+      ],
+      "place_id": "us-dc-washington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84026749/"
+      ],
+      "observed_years": [
+        1905,
+        1909,
+        1933,
+        1934
+      ]
+    },
+    {
+      "id": "us-il-chatsworth-chatsworth-plaindealer",
+      "canonical_title": "Chatsworth Plaindealer",
+      "aliases": [
+        "Chatsworth Plaindealer"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-il-chatsworth",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.chatswortharealibraryil.org/files/dbdfcdad3/1900-03-30.pdf"
+      ],
+      "observed_years": [
+        1900
+      ]
+    },
+    {
+      "id": "us-in-culver-culver-city-herald",
+      "canonical_title": "Culver City Herald",
+      "aliases": [
+        "Culver City Herald"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-in-culver",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.culverahs.com/historygallery/wp-content/uploads/2012/12/culver-city-herald-1899-11-24.pdf"
+      ],
+      "observed_years": [
+        1899
+      ]
+    },
+    {
+      "id": "us-la-new-orleans-times-democrat-new-orleans",
+      "canonical_title": "Times-Democrat (New Orleans)",
+      "aliases": [
+        "The Times-Democrat (New Orleans)"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-la-new-orleans",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1900
+      ]
+    },
+    {
+      "id": "us-md-baltimore-baltimore-afro-american",
+      "canonical_title": "Baltimore Afro-American",
+      "aliases": [
+        "Baltimore Afro-American"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-md-baltimore",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1924,
+        1927
+      ]
+    },
+    {
+      "id": "us-ms-canton-american-citizen",
+      "canonical_title": "American Citizen",
+      "aliases": [
+        "American Citizen"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83016739"
+      ],
+      "place_id": "us-ms-canton",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83016739/"
+      ],
+      "observed_years": [
+        1880
+      ]
+    },
+    {
+      "id": "us-nc-wilmington-wilmington-messenger",
+      "canonical_title": "Wilmington Messenger",
+      "aliases": [
+        "The Wilmington Messenger"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn91068368"
+      ],
+      "place_id": "us-nc-wilmington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn91068368/"
+      ],
+      "observed_years": [
+        1900
+      ]
+    },
+    {
+      "id": "us-nj-cranbury-cranbury-press",
+      "canonical_title": "Cranbury Press",
+      "aliases": [
+        "Cranbury newspaper scan"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-nj-cranbury",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.njhistorical.org/uploads/cranbury/1895/1895-01-04.pdf"
+      ],
+      "observed_years": [
+        1895
+      ]
+    },
+    {
+      "id": "us-ny-new-york-daily-worker",
+      "canonical_title": "Daily Worker",
+      "aliases": [
+        "Daily Worker"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-ny-new-york",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1935
+      ]
+    },
+    {
+      "id": "us-ny-new-york-negro-world",
+      "canonical_title": "Negro World",
+      "aliases": [
+        "Negro World"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-ny-new-york",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1932
+      ]
+    },
+    {
+      "id": "us-ny-new-york-new-york-tribune",
+      "canonical_title": "New-York Tribune",
+      "aliases": [
+        "New-York Tribune"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83030214"
+      ],
+      "place_id": "us-ny-new-york",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83030214/"
+      ],
+      "observed_years": [
+        1883
+      ]
+    },
+    {
+      "id": "us-or-portland-sunday-oregonian",
+      "canonical_title": "Sunday Oregonian",
+      "aliases": [
+        "The Sunday Oregonian"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83045782"
+      ],
+      "place_id": "us-or-portland",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83045782/"
+      ],
+      "observed_years": [
+        1908
+      ]
+    },
+    {
+      "id": "us-pa-lancaster-lancaster-daily-intelligencer",
+      "canonical_title": "Lancaster Daily Intelligencer",
+      "aliases": [
+        "Lancaster Daily Intelligencer"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83032300"
+      ],
+      "place_id": "us-pa-lancaster",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83032300/"
+      ],
+      "observed_years": [
+        1881
+      ]
+    },
+    {
+      "id": "us-pa-philadelphia-christian-recorder",
+      "canonical_title": "Christian Recorder",
+      "aliases": [
+        "Christian Recorder"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-pa-philadelphia",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1952
+      ]
+    },
+    {
+      "id": "us-sc-bamberg-bamberg-herald",
+      "canonical_title": "Bamberg Herald",
+      "aliases": [
+        "Bamberg Herald",
+        "The Bamberg Herald"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn86063790"
+      ],
+      "place_id": "us-sc-bamberg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86063790/"
+      ],
+      "observed_years": [
+        1904,
+        1910
+      ]
+    },
+    {
+      "id": "us-sc-camden-camden-chronicle",
+      "canonical_title": "Camden Chronicle",
+      "aliases": [
+        "Camden Chronicle",
+        "Camden Chronicle (Camden, S.C.)"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn86063785"
+      ],
+      "place_id": "us-sc-camden",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86063785/"
+      ],
+      "observed_years": [
+        1893,
+        1904,
+        1910
+      ]
+    },
+    {
+      "id": "us-sc-conway-horry-herald",
+      "canonical_title": "Horry Herald",
+      "aliases": [
+        "Horry Herald",
+        "The Horry Herald"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn93067628"
+      ],
+      "place_id": "us-sc-conway",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn93067628/"
+      ],
+      "observed_years": [
+        1910
+      ]
+    },
+    {
+      "id": "us-sc-edgefield-edgefield-advertiser",
+      "canonical_title": "Edgefield Advertiser",
+      "aliases": [
+        "Edgefield Advertiser"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84026897"
+      ],
+      "place_id": "us-sc-edgefield",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84026897/"
+      ],
+      "observed_years": [
+        1908
+      ]
+    },
+    {
+      "id": "us-sc-orangeburg-times-and-democrat",
+      "canonical_title": "Times and Democrat",
+      "aliases": [
+        "The Times and Democrat"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn86063789"
+      ],
+      "place_id": "us-sc-orangeburg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86063789/"
+      ],
+      "observed_years": [
+        1905
+      ]
+    },
+    {
+      "id": "us-sc-pickens-pickens-sentinel",
+      "canonical_title": "Pickens Sentinel",
+      "aliases": [
+        "Pickens Sentinel"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84026913"
+      ],
+      "place_id": "us-sc-pickens",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84026913/"
+      ],
+      "observed_years": [
+        1894
+      ]
+    },
+    {
+      "id": "us-sc-yorkville-now-york-yorkville-enquirer",
+      "canonical_title": "Yorkville Enquirer",
+      "aliases": [
+        "Yorkville Enquirer"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84026925"
+      ],
+      "place_id": "us-sc-yorkville-now-york",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84026925/"
+      ],
+      "observed_years": [
+        1885,
+        1887,
+        1888,
+        1893
+      ]
+    },
+    {
+      "id": "us-tn-memphis-memphis-daily-appeal",
+      "canonical_title": "Memphis Daily Appeal",
+      "aliases": [
+        "Memphis Daily Appeal"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn83045160"
+      ],
+      "place_id": "us-tn-memphis",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83045160/"
+      ],
+      "observed_years": [
+        1883
+      ]
+    },
+    {
+      "id": "us-tx-eastland-eastland-telegram",
+      "canonical_title": "Eastland Telegram",
+      "aliases": [
+        "Eastland Telegram"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-tx-eastland",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1934
+      ]
+    },
+    {
+      "id": "us-tx-pampa-pampa-daily-news",
+      "canonical_title": "Pampa Daily News",
+      "aliases": [
+        "Pampa Daily News"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-tx-pampa",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1934
+      ]
+    },
+    {
+      "id": "us-tx-san-antonio-san-antonio-daily-express",
+      "canonical_title": "San Antonio Daily Express",
+      "aliases": [
+        "San Antonio Daily Express",
+        "The Daily Express (San Antonio)"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-tx-san-antonio",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1908
+      ]
+    },
+    {
+      "id": "us-va-accomac-peninsula-enterprise",
+      "canonical_title": "Peninsula Enterprise",
+      "aliases": [
+        "Peninsula Enterprise"
+      ],
+      "virginia_chronicle_ids": [
+        "PE"
+      ],
+      "lccn": [
+        "sn94060041"
+      ],
+      "place_id": "us-va-accomac",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn94060041/"
+      ],
+      "observed_years": [
+        1891,
+        1900,
+        1927
+      ]
+    },
+    {
+      "id": "us-va-alexandria-alexandria-gazette",
+      "canonical_title": "Alexandria Gazette",
+      "aliases": [
+        "Alexandria Gazette"
+      ],
+      "virginia_chronicle_ids": [
+        "AG"
+      ],
+      "lccn": [
+        "sn85025007"
+      ],
+      "place_id": "us-va-alexandria",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85025007/"
+      ],
+      "observed_years": [
+        1874,
+        1876,
+        1877,
+        1882,
+        1883,
+        1884,
+        1885,
+        1886,
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1899,
+        1900,
+        1901,
+        1902,
+        1903,
+        1904,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1913,
+        1914,
+        1915,
+        1916,
+        1917,
+        1918,
+        1919,
+        1920,
+        1921
+      ]
+    },
+    {
+      "id": "us-va-altavista-altavista-journal",
+      "canonical_title": "Altavista Journal",
+      "aliases": [
+        "Altavista Journal"
+      ],
+      "virginia_chronicle_ids": [
+        "ALJ"
+      ],
+      "lccn": [],
+      "place_id": "us-va-altavista",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=ALJ"
+      ],
+      "observed_years": [
+        1919
+      ]
+    },
+    {
+      "id": "us-va-appomattox-appomattox-and-buckingham-times",
+      "canonical_title": "Appomattox and Buckingham Times",
+      "aliases": [
+        "Appomattox and Buckingham Times"
+      ],
+      "virginia_chronicle_ids": [
+        "ABT"
+      ],
+      "lccn": [],
+      "place_id": "us-va-appomattox",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=ABT"
+      ],
+      "observed_years": [
+        1894
+      ]
+    },
+    {
+      "id": "us-va-bedford-bedford-bulletin",
+      "canonical_title": "Bedford Bulletin",
+      "aliases": [
+        "Bedford Bulletin"
+      ],
+      "virginia_chronicle_ids": [
+        "BBU"
+      ],
+      "lccn": [],
+      "place_id": "us-va-bedford",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=BBU"
+      ],
+      "observed_years": [
+        1918
+      ]
+    },
+    {
+      "id": "us-va-bedford-bedford-democrat",
+      "canonical_title": "Bedford Democrat",
+      "aliases": [
+        "Bedford Democrat"
+      ],
+      "virginia_chronicle_ids": [
+        "BD"
+      ],
+      "lccn": [],
+      "place_id": "us-va-bedford",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=BD"
+      ],
+      "observed_years": [
+        1907
+      ]
+    },
+    {
+      "id": "us-va-berryville-clarke-courier",
+      "canonical_title": "Clarke Courier",
+      "aliases": [
+        "Clarke Courier",
+        "Clarke Courier (Berryville, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "CC"
+      ],
+      "lccn": [
+        "sn85025371"
+      ],
+      "place_id": "us-va-berryville",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85025371/"
+      ],
+      "observed_years": [
+        1877,
+        1882,
+        1896,
+        1898,
+        1899,
+        1946
+      ]
+    },
+    {
+      "id": "us-va-big-stone-gap-big-stone-gap-post",
+      "canonical_title": "Big Stone Gap Post",
+      "aliases": [
+        "Big Stone Gap Post"
+      ],
+      "virginia_chronicle_ids": [
+        "BSGP"
+      ],
+      "lccn": [
+        "sn87060150"
+      ],
+      "place_id": "us-va-big-stone-gap",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn87060150/"
+      ],
+      "observed_years": [
+        1890,
+        1892,
+        1898
+      ]
+    },
+    {
+      "id": "us-va-blackstone-blackstone-courier",
+      "canonical_title": "Blackstone Courier",
+      "aliases": [
+        "Blackstone Courier"
+      ],
+      "virginia_chronicle_ids": [
+        "TBSC"
+      ],
+      "lccn": [],
+      "place_id": "us-va-blackstone",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TBSC"
+      ],
+      "observed_years": [
+        1911,
+        1916,
+        1921
+      ]
+    },
+    {
+      "id": "us-va-bridgewater-bridgewater-herald",
+      "canonical_title": "Bridgewater Herald",
+      "aliases": [
+        "Bridgewater Herald"
+      ],
+      "virginia_chronicle_ids": [
+        "BRH"
+      ],
+      "lccn": [],
+      "place_id": "us-va-bridgewater",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=BRH"
+      ],
+      "observed_years": [
+        1894,
+        1899
+      ]
+    },
+    {
+      "id": "us-va-bristol-bristol-news",
+      "canonical_title": "Bristol News",
+      "aliases": [
+        "Bristol News"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn85026955"
+      ],
+      "place_id": "us-va-bristol",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85026955/"
+      ],
+      "observed_years": [
+        1874,
+        1878
+      ]
+    },
+    {
+      "id": "us-va-charlotte-court-house-charlotte-gazette",
+      "canonical_title": "Charlotte Gazette",
+      "aliases": [
+        "Charlotte Gazette"
+      ],
+      "virginia_chronicle_ids": [
+        "CHG"
+      ],
+      "lccn": [],
+      "place_id": "us-va-charlotte-court-house",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=CHG"
+      ],
+      "observed_years": [
+        1911
+      ]
+    },
+    {
+      "id": "us-va-charlottesville-college-topics",
+      "canonical_title": "College Topics",
+      "aliases": [
+        "College Topics (Cavalier Daily)"
+      ],
+      "virginia_chronicle_ids": [
+        "CD"
+      ],
+      "lccn": [],
+      "place_id": "us-va-charlottesville",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=CD"
+      ],
+      "observed_years": [
+        1890
+      ]
+    },
+    {
+      "id": "us-va-charlottesville-daily-progress",
+      "canonical_title": "Daily Progress",
+      "aliases": [
+        "Daily Progress (Charlottesville)",
+        "Daily Progress (Charlottesville), quoting the Waynesboro Herald",
+        "The Daily Progress"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-va-charlottesville",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/"
+      ],
+      "observed_years": [
+        1898,
+        1917
+      ]
+    },
+    {
+      "id": "us-va-culpeper-virginia-star",
+      "canonical_title": "Virginia Star",
+      "aliases": [
+        "Virginia Star"
+      ],
+      "virginia_chronicle_ids": [
+        "TVS"
+      ],
+      "lccn": [],
+      "place_id": "us-va-culpeper",
+      "verification_status": "provisional",
+      "authority_urls": [
+        "https://www.oldnews.com/en/newspapers/united-states/virginia/culpeper"
+      ],
+      "observed_years": [
+        1922
+      ]
+    },
+    {
+      "id": "us-va-eastville-eastern-shore-of-virginia-herald",
+      "canonical_title": "Eastern Shore of Virginia Herald",
+      "aliases": [
+        "Eastern Shore of Virginia Herald"
+      ],
+      "virginia_chronicle_ids": [
+        "ESVA"
+      ],
+      "lccn": [],
+      "place_id": "us-va-eastville",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=ESVA"
+      ],
+      "observed_years": [
+        1910
+      ]
+    },
+    {
+      "id": "us-va-fairfax-fairfax-herald",
+      "canonical_title": "Fairfax Herald",
+      "aliases": [
+        "Fairfax Herald"
+      ],
+      "virginia_chronicle_ids": [
+        "FHE"
+      ],
+      "lccn": [],
+      "place_id": "us-va-fairfax",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=FHE"
+      ],
+      "observed_years": [
+        1909
+      ]
+    },
+    {
+      "id": "us-va-franklin-tidewater-news",
+      "canonical_title": "Tidewater News",
+      "aliases": [
+        "TDWNS"
+      ],
+      "virginia_chronicle_ids": [
+        "TDWNS"
+      ],
+      "lccn": [],
+      "place_id": "us-va-franklin",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/results.php?cities=Franklin"
+      ],
+      "observed_years": [
+        1928
+      ],
+      "publication_start": 1905,
+      "publication_end": null
+    },
+    {
+      "id": "us-va-fredericksburg-daily-star",
+      "canonical_title": "Daily Star",
+      "aliases": [
+        "Daily Star",
+        "Daily Star (Fredericksburg)"
+      ],
+      "virginia_chronicle_ids": [
+        "DS"
+      ],
+      "lccn": [],
+      "place_id": "us-va-fredericksburg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=DS"
+      ],
+      "observed_years": [
+        1898,
+        1900,
+        1902,
+        1904,
+        1907
+      ]
+    },
+    {
+      "id": "us-va-fredericksburg-fredericksburg-ledger",
+      "canonical_title": "Fredericksburg Ledger",
+      "aliases": [
+        "Fredericksburg Ledger"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-va-fredericksburg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/"
+      ],
+      "observed_years": [
+        1871
+      ]
+    },
+    {
+      "id": "us-va-fredericksburg-free-lance",
+      "canonical_title": "Free Lance",
+      "aliases": [
+        "Free Lance",
+        "Free Lance (Fredericksburg)"
+      ],
+      "virginia_chronicle_ids": [
+        "FL"
+      ],
+      "lccn": [
+        "sn87060165"
+      ],
+      "place_id": "us-va-fredericksburg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn87060165/"
+      ],
+      "observed_years": [
+        1889,
+        1893,
+        1894,
+        1895,
+        1898,
+        1899,
+        1900,
+        1903,
+        1905,
+        1911,
+        1920
+      ]
+    },
+    {
+      "id": "us-va-front-royal-front-royal-record",
+      "canonical_title": "Front Royal Record",
+      "aliases": [
+        "Front Royal Record"
+      ],
+      "virginia_chronicle_ids": [
+        "FRR"
+      ],
+      "lccn": [],
+      "place_id": "us-va-front-royal",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=FRR"
+      ],
+      "observed_years": [
+        1920
+      ]
+    },
+    {
+      "id": "us-va-harrisonburg-rockingham-register",
+      "canonical_title": "Rockingham Register",
+      "aliases": [
+        "Rockingham Register"
+      ],
+      "virginia_chronicle_ids": [
+        "RKR"
+      ],
+      "lccn": [],
+      "place_id": "us-va-harrisonburg",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=RKR"
+      ],
+      "observed_years": [
+        1885,
+        1907
+      ]
+    },
+    {
+      "id": "us-va-lebanon-lebanon-news",
+      "canonical_title": "Lebanon News",
+      "aliases": [
+        "Lebanon News"
+      ],
+      "virginia_chronicle_ids": [
+        "LN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-lebanon",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=LN"
+      ],
+      "observed_years": [
+        1912,
+        1915
+      ]
+    },
+    {
+      "id": "us-va-leesburg-mirror",
+      "canonical_title": "Mirror",
+      "aliases": [
+        "Mirror"
+      ],
+      "virginia_chronicle_ids": [
+        "MIR"
+      ],
+      "lccn": [],
+      "place_id": "us-va-leesburg",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://uncommonwealth.lva.virginia.gov/blog/2026/03/11/new-news/",
+        "https://www.loc.gov/item/sn85025668/"
+      ],
+      "observed_years": [
+        1885,
+        1894,
+        1895
+      ],
+      "publication_start": 1865,
+      "publication_end": 1903
+    },
+    {
+      "id": "us-va-leesburg-washingtonian-mirror",
+      "canonical_title": "Washingtonian-Mirror",
+      "aliases": [
+        "WM (Virginia Chronicle pubid WM)"
+      ],
+      "virginia_chronicle_ids": [
+        "WM"
+      ],
+      "lccn": [],
+      "place_id": "us-va-leesburg",
+      "verification_status": "provisional",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn95079239/"
+      ],
+      "observed_years": [
+        1904
+      ],
+      "publication_start": 1903,
+      "publication_end": 1906
+    },
+    {
+      "id": "us-va-lexington-gazette-banner",
+      "canonical_title": "Gazette & Banner",
+      "aliases": [
+        "Gazette Banner"
+      ],
+      "virginia_chronicle_ids": [
+        "GBN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-lexington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=GBN"
+      ],
+      "observed_years": [
+        1868
+      ]
+    },
+    {
+      "id": "us-va-lexington-rockbridge-county-news",
+      "canonical_title": "Rockbridge County News",
+      "aliases": [
+        "Rockbridge County News"
+      ],
+      "virginia_chronicle_ids": [
+        "RCN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-lexington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=RCN"
+      ],
+      "observed_years": [
+        1890,
+        1891,
+        1920
+      ]
+    },
+    {
+      "id": "us-va-lexington-virginia-gazette",
+      "canonical_title": "Virginia Gazette",
+      "aliases": [
+        "Virginia Gazette"
+      ],
+      "virginia_chronicle_ids": [
+        "VGZ"
+      ],
+      "lccn": [],
+      "place_id": "us-va-lexington",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=VGZ"
+      ],
+      "observed_years": [
+        1869
+      ]
+    },
+    {
+      "id": "us-va-manassas-manassas-journal",
+      "canonical_title": "Manassas Journal",
+      "aliases": [
+        "Manassas Journal",
+        "The Manassas Journal"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-va-manassas",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/"
+      ],
+      "observed_years": [
+        1913,
+        1922
+      ]
+    },
+    {
+      "id": "us-va-monterey-highland-recorder",
+      "canonical_title": "Highland Recorder",
+      "aliases": [
+        "Highland Recorder"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn95079246"
+      ],
+      "place_id": "us-va-monterey",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn95079246/"
+      ],
+      "observed_years": [
+        1895
+      ]
+    },
+    {
+      "id": "us-va-new-castle-new-castle-news",
+      "canonical_title": "New Castle News",
+      "aliases": [
+        "New Castle News"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-va-new-castle",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/"
+      ],
+      "observed_years": [
+        1921
+      ]
+    },
+    {
+      "id": "us-va-newport-news-daily-press",
+      "canonical_title": "Daily Press",
+      "aliases": [
+        "Daily Press",
+        "Daily Press (Newport News)",
+        "Newport News Daily Press"
+      ],
+      "virginia_chronicle_ids": [
+        "DP"
+      ],
+      "lccn": [
+        "sn83045830"
+      ],
+      "place_id": "us-va-newport-news",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83045830/"
+      ],
+      "observed_years": [
+        1898,
+        1899,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-dispatch",
+      "canonical_title": "Norfolk Dispatch",
+      "aliases": [
+        "Norfolk Dispatch"
+      ],
+      "virginia_chronicle_ids": [
+        "ND"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=ND"
+      ],
+      "observed_years": [
+        1898,
+        1902,
+        1905
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-journal-of-commerce",
+      "canonical_title": "Norfolk Journal of Commerce",
+      "aliases": [
+        "Norfolk Journal of Commerce"
+      ],
+      "virginia_chronicle_ids": [
+        "NJC"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=NJC"
+      ],
+      "observed_years": [
+        1888
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-journal-of-commerce-and-twice-a-week-virginian-pilot",
+      "canonical_title": "Norfolk Journal of Commerce and Twice-a-Week Virginian Pilot",
+      "aliases": [
+        "Norfolk Journal of Commerce and Twice-a-Week Virginian Pilot"
+      ],
+      "virginia_chronicle_ids": [
+        "NJCTWVP"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=NJCTWVP"
+      ],
+      "observed_years": [
+        1907
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-landmark",
+      "canonical_title": "Norfolk Landmark",
+      "aliases": [
+        "Norfolk Landmark"
+      ],
+      "virginia_chronicle_ids": [
+        "TNL"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TNL"
+      ],
+      "observed_years": [
+        1886,
+        1889,
+        1890,
+        1891,
+        1892,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1899,
+        1900,
+        1902,
+        1906,
+        1907,
+        1909
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-ledger-dispatch",
+      "canonical_title": "Norfolk Ledger-Dispatch",
+      "aliases": [
+        "Norfolk Ledger-Dispatch"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://old.lva.virginia.gov/public_test/vnd_G/"
+      ],
+      "observed_years": [
+        1921
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-post",
+      "canonical_title": "Norfolk Post",
+      "aliases": [
+        "Norfolk Post"
+      ],
+      "virginia_chronicle_ids": [
+        "NPO"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=NPO"
+      ],
+      "observed_years": [
+        1921,
+        1922
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-virginian",
+      "canonical_title": "Norfolk Virginian",
+      "aliases": [
+        "Norfolk Virginian"
+      ],
+      "virginia_chronicle_ids": [
+        "NV"
+      ],
+      "lccn": [
+        "sn85025715"
+      ],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85025715/"
+      ],
+      "observed_years": [
+        1895,
+        1896,
+        1897
+      ]
+    },
+    {
+      "id": "us-va-norfolk-norfolk-weekly-landmark",
+      "canonical_title": "Norfolk Weekly Landmark",
+      "aliases": [
+        "Norfolk Weekly Landmark"
+      ],
+      "virginia_chronicle_ids": [
+        "TNWL"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TNWL"
+      ],
+      "observed_years": [
+        1889
+      ]
+    },
+    {
+      "id": "us-va-norfolk-public-ledger",
+      "canonical_title": "Public Ledger",
+      "aliases": [
+        "Public Ledger",
+        "Public Ledger (Norfolk)",
+        "Public Ledger (Norfolk, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "TPL"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TPL"
+      ],
+      "observed_years": [
+        1884,
+        1885,
+        1887,
+        1889,
+        1891,
+        1895,
+        1896,
+        1898,
+        1899,
+        1900,
+        1903
+      ]
+    },
+    {
+      "id": "us-va-norfolk-virginian-pilot",
+      "canonical_title": "Virginian-Pilot",
+      "aliases": [
+        "The Virginian-Pilot",
+        "Virginian-Pilot",
+        "Virginian-Pilot (Norfolk)"
+      ],
+      "virginia_chronicle_ids": [
+        "VP"
+      ],
+      "lccn": [
+        "sn86071779"
+      ],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86071779/"
+      ],
+      "observed_years": [
+        1899,
+        1900,
+        1902,
+        1903,
+        1904,
+        1905,
+        1907,
+        1909,
+        1910,
+        1911,
+        1921
+      ]
+    },
+    {
+      "id": "us-va-norfolk-virginian-pilot-and-the-norfolk-landmark",
+      "canonical_title": "Virginian-Pilot and the Norfolk Landmark",
+      "aliases": [
+        "Virginian-Pilot and the Norfolk Landmark",
+        "Virginian-Pilot and the Norfolk Landmark (Norfolk, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "VPTNL"
+      ],
+      "lccn": [],
+      "place_id": "us-va-norfolk",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=VPTNL"
+      ],
+      "observed_years": [
+        1917,
+        1920,
+        1921,
+        1927
+      ]
+    },
+    {
+      "id": "us-va-orange-court-house-native-virginian",
+      "canonical_title": "Native Virginian",
+      "aliases": [
+        "Native Virginian"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn94051044"
+      ],
+      "place_id": "us-va-orange-court-house",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn94051044/"
+      ],
+      "observed_years": [
+        1868
+      ]
+    },
+    {
+      "id": "us-va-portsmouth-portsmouth-star",
+      "canonical_title": "Portsmouth Star",
+      "aliases": [
+        "Portsmouth Star"
+      ],
+      "virginia_chronicle_ids": [
+        "TPS"
+      ],
+      "lccn": [],
+      "place_id": "us-va-portsmouth",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TPS"
+      ],
+      "observed_years": [
+        1895,
+        1900,
+        1902,
+        1903,
+        1908,
+        1909,
+        1910,
+        1916
+      ]
+    },
+    {
+      "id": "us-va-richmond-daily-dispatch",
+      "canonical_title": "Daily Dispatch",
+      "aliases": [
+        "Daily Dispatch (Richmond)"
+      ],
+      "virginia_chronicle_ids": [
+        "DD"
+      ],
+      "lccn": [
+        "sn84024738"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84024738/"
+      ],
+      "observed_years": [
+        1869,
+        1871,
+        1876,
+        1877,
+        1879,
+        1880,
+        1882,
+        1883
+      ]
+    },
+    {
+      "id": "us-va-richmond-daily-state-journal",
+      "canonical_title": "Daily State Journal",
+      "aliases": [
+        "Daily State Journal"
+      ],
+      "virginia_chronicle_ids": [
+        "DSJ"
+      ],
+      "lccn": [],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=DSJ"
+      ],
+      "observed_years": [
+        1873
+      ]
+    },
+    {
+      "id": "us-va-richmond-daily-times",
+      "canonical_title": "Daily Times",
+      "aliases": [
+        "Daily Times (Richmond)"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn86071854"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86071854/"
+      ],
+      "observed_years": [
+        1887,
+        1888
+      ]
+    },
+    {
+      "id": "us-va-richmond-evening-journal",
+      "canonical_title": "Evening Journal",
+      "aliases": [
+        "Evening Journal (Richmond)",
+        "Evening Journal (Richmond, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "TEJ"
+      ],
+      "lccn": [],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TEJ"
+      ],
+      "observed_years": [
+        1907,
+        1909,
+        1911,
+        1915
+      ]
+    },
+    {
+      "id": "us-va-richmond-news-leader",
+      "canonical_title": "News Leader",
+      "aliases": [
+        "News Leader",
+        "News Leader (Richmond)"
+      ],
+      "virginia_chronicle_ids": [
+        "NEL"
+      ],
+      "lccn": [],
+      "place_id": "us-va-richmond",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=d&d=NEL"
+      ],
+      "observed_years": [
+        1903,
+        1904,
+        1907,
+        1908,
+        1910,
+        1911,
+        1913,
+        1915,
+        1921,
+        1924
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-dispatch",
+      "canonical_title": "Richmond Dispatch",
+      "aliases": [
+        "Richmond Dispatch"
+      ],
+      "virginia_chronicle_ids": [
+        "RD"
+      ],
+      "lccn": [
+        "sn85038614"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85038614/"
+      ],
+      "observed_years": [
+        1884,
+        1885,
+        1886,
+        1887,
+        1888,
+        1889,
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1900,
+        1901,
+        1902
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-planet",
+      "canonical_title": "Richmond Planet",
+      "aliases": [
+        "Richmond Planet",
+        "Richmond Planet via Black Virginia"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84025841"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84025841/"
+      ],
+      "observed_years": [
+        1889,
+        1890,
+        1891,
+        1894,
+        1895,
+        1897,
+        1898,
+        1900,
+        1901,
+        1902,
+        1904,
+        1905,
+        1906,
+        1907,
+        1920,
+        1921,
+        1927,
+        1928
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-star",
+      "canonical_title": "Richmond Star",
+      "aliases": [
+        "Richmond Star"
+      ],
+      "virginia_chronicle_ids": [
+        "RMS"
+      ],
+      "lccn": [],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=RMS"
+      ],
+      "observed_years": [
+        1894
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-times",
+      "canonical_title": "Richmond Times",
+      "aliases": [
+        "Richmond Times",
+        "The Times (Richmond)",
+        "The Times (Richmond, Va.)",
+        "Times (Richmond)",
+        "Times (Richmond, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "T"
+      ],
+      "lccn": [
+        "sn85034438"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85034438/"
+      ],
+      "observed_years": [
+        1890,
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896,
+        1897,
+        1898,
+        1900,
+        1901,
+        1902,
+        1903
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-times-dispatch",
+      "canonical_title": "Richmond Times-Dispatch",
+      "aliases": [
+        "Richmond Times-Dispatch",
+        "Times Dispatch (Richmond, Va.)",
+        "Times-Dispatch (Richmond, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "RTD",
+        "TD"
+      ],
+      "lccn": [
+        "sn83045389",
+        "sn85038615"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn83045389/",
+        "https://www.loc.gov/item/sn85038615/"
+      ],
+      "observed_years": [
+        1903,
+        1904,
+        1905,
+        1906,
+        1907,
+        1908,
+        1909,
+        1910,
+        1911,
+        1912,
+        1914,
+        1915,
+        1916,
+        1917,
+        1920,
+        1921,
+        1922
+      ]
+    },
+    {
+      "id": "us-va-richmond-richmond-virginian",
+      "canonical_title": "Richmond Virginian",
+      "aliases": [
+        "Richmond Virginian"
+      ],
+      "virginia_chronicle_ids": [
+        "RIV"
+      ],
+      "lccn": [
+        "sn90052005"
+      ],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn90052005/"
+      ],
+      "observed_years": [
+        1910,
+        1911,
+        1912,
+        1914,
+        1915
+      ]
+    },
+    {
+      "id": "us-va-richmond-state",
+      "canonical_title": "State",
+      "aliases": [
+        "State (Richmond, Va.)",
+        "The State (Richmond)"
+      ],
+      "virginia_chronicle_ids": [
+        "STATE"
+      ],
+      "lccn": [],
+      "place_id": "us-va-richmond",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=STATE"
+      ],
+      "observed_years": [
+        1876,
+        1882,
+        1883,
+        1884,
+        1887,
+        1888,
+        1889,
+        1890,
+        1892,
+        1893,
+        1894,
+        1895,
+        1896
+      ]
+    },
+    {
+      "id": "us-va-roanoke-evening-news",
+      "canonical_title": "Evening News",
+      "aliases": [
+        "Evening News"
+      ],
+      "virginia_chronicle_ids": [
+        "TVN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-roanoke",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn95079490/"
+      ],
+      "observed_years": [
+        1908,
+        1909
+      ]
+    },
+    {
+      "id": "us-va-roanoke-roanoke-times",
+      "canonical_title": "Roanoke Times",
+      "aliases": [
+        "Roanoke Times",
+        "Roanoke Times (reprint from Richmond Planet)",
+        "The Roanoke Times"
+      ],
+      "virginia_chronicle_ids": [
+        "RT",
+        "TRT"
+      ],
+      "lccn": [
+        "sn86071868",
+        "sn95079490"
+      ],
+      "place_id": "us-va-roanoke",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86071868/",
+        "https://www.loc.gov/item/sn95079490/"
+      ],
+      "observed_years": [
+        1891,
+        1892,
+        1893,
+        1894,
+        1895,
+        1897,
+        1899,
+        1902,
+        1904,
+        1908,
+        1910
+      ]
+    },
+    {
+      "id": "us-va-roanoke-world-news",
+      "canonical_title": "World News",
+      "aliases": [
+        "World News",
+        "World News (Roanoke)"
+      ],
+      "virginia_chronicle_ids": [
+        "TWN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-roanoke",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TWN"
+      ],
+      "observed_years": [
+        1914,
+        1917,
+        1920
+      ]
+    },
+    {
+      "id": "us-va-salem-salem-times-register",
+      "canonical_title": "Salem Times-Register",
+      "aliases": [
+        "Salem Times-Register"
+      ],
+      "virginia_chronicle_ids": [
+        "STR"
+      ],
+      "lccn": [],
+      "place_id": "us-va-salem",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=STR"
+      ],
+      "observed_years": [
+        1900
+      ]
+    },
+    {
+      "id": "us-va-staunton-augusta-county-argus",
+      "canonical_title": "Augusta County Argus",
+      "aliases": [
+        "Augusta County Argus"
+      ],
+      "virginia_chronicle_ids": [
+        "ACA"
+      ],
+      "lccn": [],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=ACA"
+      ],
+      "observed_years": [
+        1889,
+        1890,
+        1910
+      ]
+    },
+    {
+      "id": "us-va-staunton-staunton-daily-news",
+      "canonical_title": "Staunton Daily News",
+      "aliases": [
+        "Staunton Daily News"
+      ],
+      "virginia_chronicle_ids": [
+        "SDN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=SDN"
+      ],
+      "observed_years": [
+        1894,
+        1895,
+        1897,
+        1898,
+        1915
+      ]
+    },
+    {
+      "id": "us-va-staunton-staunton-dispatch-and-news",
+      "canonical_title": "Staunton Dispatch and News",
+      "aliases": [
+        "Staunton Dispatch and News"
+      ],
+      "virginia_chronicle_ids": [
+        "SDAN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=SDAN"
+      ],
+      "observed_years": [
+        1908
+      ]
+    },
+    {
+      "id": "us-va-staunton-staunton-spectator",
+      "canonical_title": "Staunton Spectator",
+      "aliases": [
+        "Staunton Spectator"
+      ],
+      "virginia_chronicle_ids": [
+        "SS"
+      ],
+      "lccn": [
+        "sn84024718"
+      ],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84024718/"
+      ],
+      "observed_years": [
+        1869,
+        1877,
+        1881,
+        1886,
+        1887,
+        1888,
+        1889,
+        1894,
+        1895
+      ]
+    },
+    {
+      "id": "us-va-staunton-staunton-vindicator",
+      "canonical_title": "Staunton Vindicator",
+      "aliases": [
+        "Staunton Vindicator"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn84024653"
+      ],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84024653/"
+      ],
+      "observed_years": [
+        1879,
+        1883
+      ]
+    },
+    {
+      "id": "us-va-staunton-valley-virginian",
+      "canonical_title": "Valley Virginian",
+      "aliases": [
+        "Valley Virginian",
+        "Valley Virginian (Staunton, Va.)"
+      ],
+      "virginia_chronicle_ids": [
+        "TVV"
+      ],
+      "lccn": [
+        "sn84024707"
+      ],
+      "place_id": "us-va-staunton",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn84024707/"
+      ],
+      "observed_years": [
+        1877,
+        1883,
+        1889,
+        1892
+      ]
+    },
+    {
+      "id": "us-va-strasburg-strasburg-news",
+      "canonical_title": "Strasburg News",
+      "aliases": [
+        "STBGN (paper code as harvested)",
+        "Strasburg News"
+      ],
+      "virginia_chronicle_ids": [
+        "STBGN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-strasburg",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=d&d=STBGN"
+      ],
+      "observed_years": [
+        1897,
+        1909
+      ]
+    },
+    {
+      "id": "us-va-suffolk-suffolk-news-herald",
+      "canonical_title": "Suffolk News-Herald",
+      "aliases": [
+        "SNH"
+      ],
+      "virginia_chronicle_ids": [
+        "SNH"
+      ],
+      "lccn": [],
+      "place_id": "us-va-suffolk",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85009663/"
+      ],
+      "observed_years": [
+        1927
+      ],
+      "publication_start": 1927,
+      "publication_end": null
+    },
+    {
+      "id": "us-va-tazewell-clinch-valley-news",
+      "canonical_title": "Clinch Valley News",
+      "aliases": [
+        "Clinch Valley News",
+        "Clinch Valley News (Tazewell)"
+      ],
+      "virginia_chronicle_ids": [
+        "CVN"
+      ],
+      "lccn": [
+        "sn85034357"
+      ],
+      "place_id": "us-va-tazewell",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85034357/"
+      ],
+      "observed_years": [
+        1892,
+        1902,
+        1904,
+        1908,
+        1911,
+        1916,
+        1920,
+        1921,
+        1922,
+        1934
+      ]
+    },
+    {
+      "id": "us-va-tazewell-tazewell-republican",
+      "canonical_title": "Tazewell Republican",
+      "aliases": [
+        "Tazewell Republican"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn95079154"
+      ],
+      "place_id": "us-va-tazewell",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn95079154/"
+      ],
+      "observed_years": [
+        1899,
+        1900,
+        1908,
+        1910
+      ]
+    },
+    {
+      "id": "us-va-warsaw-northern-neck-news",
+      "canonical_title": "Northern Neck News",
+      "aliases": [
+        "Northern Neck News"
+      ],
+      "virginia_chronicle_ids": [
+        "NNN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-warsaw",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=NNN"
+      ],
+      "observed_years": [
+        1886,
+        1888,
+        1893
+      ]
+    },
+    {
+      "id": "us-va-winchester-evening-news-item",
+      "canonical_title": "Evening News-Item",
+      "aliases": [
+        "Evening News-Item"
+      ],
+      "virginia_chronicle_ids": [
+        "TENI"
+      ],
+      "lccn": [],
+      "place_id": "us-va-winchester",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://handleyregionallibrary.advantage-preservation.com/"
+      ],
+      "observed_years": [
+        1898
+      ],
+      "publication_start": 1897,
+      "publication_end": 1906
+    },
+    {
+      "id": "us-va-winchester-winchester-news",
+      "canonical_title": "Winchester News",
+      "aliases": [
+        "Winchester News"
+      ],
+      "virginia_chronicle_ids": [
+        "TWCN"
+      ],
+      "lccn": [],
+      "place_id": "us-va-winchester",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=TWCN"
+      ],
+      "observed_years": [
+        1877
+      ]
+    },
+    {
+      "id": "us-va-winchester-winchester-times",
+      "canonical_title": "Winchester Times",
+      "aliases": [
+        "Winchester Times"
+      ],
+      "virginia_chronicle_ids": [
+        "WIT"
+      ],
+      "lccn": [],
+      "place_id": "us-va-winchester",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=WIT"
+      ],
+      "observed_years": [
+        1902
+      ]
+    },
+    {
+      "id": "us-va-woodstock-shenandoah-herald",
+      "canonical_title": "Shenandoah Herald",
+      "aliases": [
+        "Shenandoah Herald"
+      ],
+      "virginia_chronicle_ids": [
+        "SH"
+      ],
+      "lccn": [
+        "sn85026941"
+      ],
+      "place_id": "us-va-woodstock",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85026941/"
+      ],
+      "observed_years": [
+        1877,
+        1880,
+        1887,
+        1890,
+        1891,
+        1901,
+        1914,
+        1925
+      ]
+    },
+    {
+      "id": "us-wa-seattle-seattle-enterprise",
+      "canonical_title": "Seattle Enterprise",
+      "aliases": [
+        "Seattle Enterprise"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [],
+      "place_id": "us-wa-seattle",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/collections/directory-of-us-newspapers-in-american-libraries/"
+      ],
+      "observed_years": [
+        1927
+      ]
+    },
+    {
+      "id": "us-wi-grand-rapids-now-wisconsin-rapids-wood-county-reporter",
+      "canonical_title": "Wood County Reporter",
+      "aliases": [
+        "Wood County Reporter"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn85033078"
+      ],
+      "place_id": "us-wi-grand-rapids-now-wisconsin-rapids",
+      "verification_status": "catalog_supported",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn85033078/"
+      ],
+      "observed_years": [
+        1883
+      ]
+    },
+    {
+      "id": "us-wv-fairmont-fairmont-west-virginian",
+      "canonical_title": "Fairmont West Virginian",
+      "aliases": [
+        "The Fairmont West Virginian"
+      ],
+      "virginia_chronicle_ids": [],
+      "lccn": [
+        "sn86092557"
+      ],
+      "place_id": "us-wv-fairmont",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://www.loc.gov/item/sn86092557/"
+      ],
+      "observed_years": [
+        1912
+      ]
+    },
+    {
+      "id": "us-wv-shepherdstown-shepherdstown-register",
+      "canonical_title": "Shepherdstown Register",
+      "aliases": [
+        "Shepherdstown Register"
+      ],
+      "virginia_chronicle_ids": [
+        "SR"
+      ],
+      "lccn": [],
+      "place_id": "us-wv-shepherdstown",
+      "verification_status": "inherited",
+      "authority_urls": [
+        "https://virginiachronicle.com/?a=cl&cl=CL1&sp=SR"
+      ],
+      "observed_years": [
+        1883,
+        1885
+      ]
+    }
+  ]
+}
